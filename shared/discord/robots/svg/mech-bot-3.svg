@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="mech-bot-3-mb0" gradientUnits="userSpaceOnUse" x1="110" y1="120" x2="400" y2="410"><stop offset="0" stop-color="#E2E8F0"/><stop offset="1" stop-color="#334155"/></linearGradient><linearGradient id="mech-bot-3-mb1" gradientUnits="userSpaceOnUse" x1="180" y1="76" x2="330" y2="180"><stop offset="0" stop-color="#7BE3C4"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="mech-bot-3-scr" gradientUnits="userSpaceOnUse" x1="132" y1="189" x2="380" y2="355"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="mech-bot-3-ld" gradientUnits="userSpaceOnUse" x1="181.44" y1="238.72" x2="330.56" y2="288.72"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#38BDF8"/></linearGradient><linearGradient id="mech-bot-3-gl" gradientUnits="userSpaceOnUse" x1="132" y1="189" x2="276" y2="312"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs>
+
+    <!-- Angled Side Armor Cheeks -->
+    <polygon points="74,230 108,200 108,334 74,306" fill="#334155"/>
+    <polygon points="438,230 404,200 404,334 438,306" fill="#334155"/>
+    <!-- Chest Core Base -->
+    <rect x="164" y="388" width="184" height="46" rx="18" fill="#334155"/>
+    <polygon points="256,396 276,418 256,430 236,418" fill="#7BE3C4"/>
+    <!-- Octagonal Mecha Helm -->
+    <path d="M148 148 L364 148 L410 194 L410 342 L364 388 L148 388 L102 342 L102 194 Z" fill="url(#mech-bot-3-mb0)"/>
+    <!-- Signature Mecha V-Fin Crest -->
+    <path d="M256 154 L182 88 L204 146 L256 172 L308 146 L330 88 Z" fill="url(#mech-bot-3-mb1)"/>
+    <circle cx="256" cy="156" r="14" fill="#38BDF8"/>
+    <rect x="132" y="189" width="248" height="166" rx="36" fill="url(#mech-bot-3-scr)"/><path d="M181.44 264.72 Q201.44 236.72 221.44 264.72" fill="none" stroke="url(#mech-bot-3-ld)" stroke-width="11" stroke-linecap="round"/><path d="M290.56 264.72 Q310.56 236.72 330.56 264.72" fill="none" stroke="url(#mech-bot-3-ld)" stroke-width="11" stroke-linecap="round"/><path d="M226 309.84 Q256 335.84 286 309.84" fill="none" stroke="#F5C466" stroke-width="9.5" stroke-linecap="round"/><path d="M138 238.8 C138 201 160 193 200 193 L270.88 193 L164 331.76 C144 318.48 138 288.6 138 238.8 Z" fill="url(#mech-bot-3-gl)"/>
+    <g><rect x="174" y="356" width="164" height="66" rx="32" fill="#1E293B" stroke="#6BC4F6" stroke-width="4"/><path d="M212 375 V403 M198 389 H226" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/><circle cx="298" cy="378" r="7" fill="#FB7185"/><circle cx="314" cy="390" r="7" fill="#6BC4F6"/><circle cx="282" cy="390" r="7" fill="#7BE3C4"/><circle cx="298" cy="402" r="7" fill="#FDE047"/></g>
+    
+  
+</svg>

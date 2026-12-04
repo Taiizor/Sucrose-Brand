@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="penguin-3-p" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="360" y2="420"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient><linearGradient id="penguin-3-bn" gradientUnits="userSpaceOnUse" x1="160.8" y1="58" x2="351.2" y2="143"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+</defs>
+
+    
+    <!-- Webbed orange feet -->
+    <ellipse cx="202" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <ellipse cx="310" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <!-- Flippers -->
+    <ellipse cx="118" cy="316" rx="28" ry="68" transform="rotate(24 118 316)" fill="#0F172A"/>
+    <ellipse cx="394" cy="316" rx="28" ry="68" transform="rotate(-24 394 316)" fill="#0F172A"/>
+    <!-- Rounded Egg Body -->
+    <ellipse cx="256" cy="284" rx="132" ry="152" fill="url(#penguin-3-p)"/>
+    <!-- White Face & Belly Heart Shield -->
+    <ellipse cx="256" cy="322" rx="94" ry="104" fill="#F8FAFC"/>
+    <circle cx="212" cy="212" r="46" fill="#F8FAFC"/>
+    <circle cx="300" cy="212" r="46" fill="#F8FAFC"/>
+    <ellipse cx="176" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="336" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <circle cx="206" cy="210" r="16" fill="#0F172A"/><circle cx="200.56" cy="204.56" r="5.44" fill="#FFFFFF"/><circle cx="210.48" cy="214.48" r="2.24" fill="#FFFFFF" opacity="0.7"/><path d="M288 214 Q306 192 324 214" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <!-- Golden Beak -->
+    <path d="M234 228 Q256 218 278 228 L256 254 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    
+    <circle cx="256" cy="62" r="20" fill="#E0F2FE"/><path d="M160.8 136 C160.8 60 351.2 60 351.2 136 Z" fill="url(#penguin-3-bn)"/><rect x="154.8" y="124" width="202.4" height="28" rx="14" fill="#6BC4F6"/><rect x="172.8" y="130" width="166.4" height="6" rx="3" fill="#FFFFFF" opacity="0.35"/>
+    <g transform="translate(0 12)"><path d="M294 374 L322 354 V394 Z" fill="#38BDF8"/><ellipse cx="248" cy="374" rx="50" ry="26" fill="#6BC4F6"/><circle cx="222" cy="368" r="6" fill="#0F172A"/><circle cx="220" cy="366" r="2" fill="#FFFFFF"/></g>
+    
+  
+</svg>

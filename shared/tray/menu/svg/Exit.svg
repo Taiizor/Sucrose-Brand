@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tm-ex-a" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="412" y2="412"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient><linearGradient id="tm-ex-b" gradientUnits="userSpaceOnUse" x1="412" y1="100" x2="100" y2="412"><stop offset="0" stop-color="#F43F5E"/><stop offset="1" stop-color="#BE123C"/></linearGradient>
+</defs>
+
+    <line x1="118" y1="118" x2="394" y2="394" stroke="url(#tm-ex-a)" stroke-width="82" stroke-linecap="round"/>
+    <line x1="394" y1="118" x2="118" y2="394" stroke="url(#tm-ex-b)" stroke-width="82" stroke-linecap="round"/>
+    <line x1="126" y1="126" x2="214" y2="214" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="0.28"/>
+    <line x1="386" y1="126" x2="298" y2="214" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="0.24"/>
+  
+</svg>

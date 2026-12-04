@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "04-sunrise-warm",
+  "id": "sunrise-warm",
+  "name": "Sunrise Warm",
+  "role": "Warm Atmospheric Variant",
+  "description": "Warm sunset harmony merging amber orange, magenta rose, and deep violet.",
+  "colors": {
+    "arm1": {
+      "start": "#FBBF24",
+      "end": "#EA580C"
+    },
+    "arm2": {
+      "start": "#FB7185",
+      "end": "#DB2777"
+    },
+    "arm3": {
+      "start": "#A78BFA",
+      "end": "#6D28D9"
+    },
+    "coreGlow": "#FBBF24",
+    "tileBackground": {
+      "top": "#20192B",
+      "bottom": "#110D19"
+    },
+    "accent": "#DB2777",
+    "accentLight": "#FBBF24"
+  }
+}

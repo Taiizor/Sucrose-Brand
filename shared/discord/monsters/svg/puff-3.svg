@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="puff-3-mpf0" gradientUnits="userSpaceOnUse" x1="130" y1="130" x2="380" y2="400"><stop offset="0" stop-color="#FBCFE8"/><stop offset="1" stop-color="#EC4899"/></linearGradient><linearGradient id="puff-3-scrf" gradientUnits="userSpaceOnUse" x1="169" y1="336" x2="343" y2="416"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+</defs>
+
+    
+    <!-- Little Stubby Feet -->
+    <ellipse cx="204" cy="408" rx="32" ry="18" fill="#EC4899"/>
+    <ellipse cx="308" cy="408" rx="32" ry="18" fill="#EC4899"/>
+    <!-- Scalloped Cloud Fur -->
+    <circle cx="350" cy="262" r="66" fill="url(#puff-3-mpf0)"/><circle cx="332.05" cy="312.55" r="66" fill="url(#puff-3-mpf0)"/><circle cx="285.05" cy="343.79" r="66" fill="url(#puff-3-mpf0)"/><circle cx="226.95" cy="343.79" r="66" fill="url(#puff-3-mpf0)"/><circle cx="179.95" cy="312.55" r="66" fill="url(#puff-3-mpf0)"/><circle cx="162" cy="262" r="66" fill="url(#puff-3-mpf0)"/><circle cx="179.95" cy="211.45" r="66" fill="url(#puff-3-mpf0)"/><circle cx="226.95" cy="180.21" r="66" fill="url(#puff-3-mpf0)"/><circle cx="285.05" cy="180.21" r="66" fill="url(#puff-3-mpf0)"/><circle cx="332.05" cy="211.45" r="66" fill="url(#puff-3-mpf0)"/>
+    <ellipse cx="256" cy="262" rx="120" ry="110" fill="url(#puff-3-mpf0)"/>
+    <ellipse cx="174" cy="286" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="338" cy="286" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <circle cx="206" cy="252" r="18" fill="#0F172A"/><circle cx="306" cy="252" r="18" fill="#0F172A"/><circle cx="199.88" cy="245.88" r="6.12" fill="#FFFFFF"/><circle cx="299.88" cy="245.88" r="6.12" fill="#FFFFFF"/><circle cx="211.04" cy="257.04" r="2.52" fill="#FFFFFF" opacity="0.7"/><circle cx="311.04" cy="257.04" r="2.52" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M236 286 Q256 306 276 286" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    <rect x="274" y="370" width="40" height="68" rx="18" transform="rotate(-8 294 404)" fill="#0D9488"/><path d="M189 358 Q256 380 323 358" fill="none" stroke="url(#puff-3-scrf)" stroke-width="40" stroke-linecap="round"/><path d="M199 351 Q256 373 313 351" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+    
+    
+  
+</svg>

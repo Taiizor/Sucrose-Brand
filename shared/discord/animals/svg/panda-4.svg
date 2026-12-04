@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="panda-4-f" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="360" y2="390"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E8F0"/></linearGradient><linearGradient id="panda-4-scrf" gradientUnits="userSpaceOnUse" x1="173" y1="336" x2="339" y2="416"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+</defs>
+
+    
+    <!-- Round Ears -->
+    <circle cx="152" cy="158" r="42" fill="#1E293B"/>
+    <circle cx="360" cy="158" r="42" fill="#1E293B"/>
+    <circle cx="152" cy="158" r="20" fill="#475569" opacity="0.55"/>
+    <circle cx="360" cy="158" r="20" fill="#475569" opacity="0.55"/>
+    <!-- Body -->
+    <ellipse cx="256" cy="390" rx="98" ry="56" fill="#1E293B"/>
+    <ellipse cx="256" cy="398" rx="64" ry="44" fill="#FFFFFF"/>
+    <!-- Head -->
+    <ellipse cx="256" cy="264" rx="134" ry="104" fill="url(#panda-4-f)"/>
+    <!-- Eye Patches / Red Panda Brows -->
+    <ellipse cx="198" cy="256" rx="34" ry="40" transform="rotate(18 198 256)" fill="#1E293B"/>
+    <ellipse cx="314" cy="256" rx="34" ry="40" transform="rotate(-18 314 256)" fill="#1E293B"/>
+    
+    <!-- Muzzle -->
+    <ellipse cx="256" cy="300" rx="52" ry="34" fill="#FFFFFF"/>
+    <path d="M183 250 Q200 267 217 250" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/><path d="M295 250 Q312 267 329 250" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+    <ellipse cx="256" cy="288" rx="14" ry="10" fill="#0F172A"/>
+    <path d="M238 308 Q247 316 256 306 Q265 316 274 308" fill="none" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+    <ellipse cx="162" cy="290" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="350" cy="290" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <rect x="274" y="370" width="40" height="68" rx="18" transform="rotate(-8 294 404)" fill="#6366F1"/><path d="M193 358 Q256 380 319 358" fill="none" stroke="url(#panda-4-scrf)" stroke-width="40" stroke-linecap="round"/><path d="M203 351 Q256 373 309 351" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+    
+    
+    <g fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-weight="800"><text x="344" y="138" font-size="30" opacity="0.95">Z</text><text x="368" y="114" font-size="22" fill="#A78BFA" opacity="0.88">z</text><text x="386" y="96" font-size="16" fill="#7BE3C4" opacity="0.8">z</text></g>
+  
+</svg>

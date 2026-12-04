@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tm-lf-g" gradientUnits="userSpaceOnUse" x1="156" y1="110" x2="356" y2="350"><stop offset="0" stop-color="#CBD5E1"/><stop offset="0.55" stop-color="#94A3B8"/><stop offset="1" stop-color="#64748B"/></linearGradient><linearGradient id="tm-lf-b" gradientUnits="userSpaceOnUse" x1="196" y1="360" x2="316" y2="448"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+</defs>
+
+    
+    <!-- Sculpted Borderless Bulb Dome -->
+    <path d="M198 350 C198 318 140 284 140 212 C140 146 192 98 256 98 C320 98 372 146 372 212 C372 284 314 318 314 350 Z" fill="url(#tm-lf-g)"/>
+    <!-- Identical Specular & Clean Y-Stem Inside -->
+    <path d="M178 198 C182 154 210 128 248 124" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.52"/>
+    <path d="M256 342 V252 M224 216 L256 252 L288 216" fill="none" stroke="#475569" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Matching Socket Base -->
+    <rect x="194" y="362" width="124" height="26" rx="13" fill="url(#tm-lf-b)"/>
+    <rect x="200" y="396" width="112" height="24" rx="12" fill="url(#tm-lf-b)"/>
+    <rect x="224" y="428" width="64" height="20" rx="10" fill="#312E81"/>
+  
+</svg>

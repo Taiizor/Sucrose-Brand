@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pixel-bot-3-pb0" gradientUnits="userSpaceOnUse" x1="130" y1="96" x2="380" y2="440"><stop offset="0" stop-color="#F3E8FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="pixel-bot-3-scr" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="362" y2="297"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="pixel-bot-3-ld" gradientUnits="userSpaceOnUse" x1="189.36" y1="192.32" x2="322.64" y2="242.32"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#7BE3C4"/></linearGradient><linearGradient id="pixel-bot-3-gl" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="276" y2="264"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><linearGradient id="pixel-bot-3-bb" gradientUnits="userSpaceOnUse" x1="220" y1="326" x2="294" y2="424"><stop offset="0" stop-color="#F5D0FE"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+</defs>
+
+    
+    <!-- Pocket Handheld Vertical Pill Bot -->
+    <rect x="116" y="110" width="280" height="316" rx="64" fill="url(#pixel-bot-3-pb0)"/>
+    <rect x="124" y="118" width="264" height="300" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+    <rect x="150" y="151" width="212" height="146" rx="32" fill="url(#pixel-bot-3-scr)"/><path d="M209.36 230.32 C185.36 214.32 185.36 192.32 209.36 206.32 C233.36 192.32 233.36 214.32 209.36 230.32 Z" fill="#FB7185"/><path d="M302.64 230.32 C278.64 214.32 278.64 192.32 302.64 206.32 C326.64 192.32 326.64 214.32 302.64 230.32 Z" fill="#FB7185"/><path d="M228 259.04 Q256 281.04 284 259.04" fill="none" stroke="#FDA4AF" stroke-width="9" stroke-linecap="round"/><path d="M156 194.8 C156 163 178 155 218 155 L268.72 155 L182 276.56 C162 264.88 156 238.6 156 194.8 Z" fill="url(#pixel-bot-3-gl)"/>
+    
+    <rect x="228" y="394" width="56" height="10" rx="5" fill="#475569" opacity="0.6"/>
+    
+    <g><rect x="266" y="294" width="12" height="54" rx="6" transform="rotate(14 272 320)" fill="#38BDF8"/><path d="M216 334 H296 L286 420 C284 428 276 432 256 432 C236 432 228 428 226 420 Z" fill="url(#pixel-bot-3-bb)"/><ellipse cx="256" cy="334" rx="42" ry="11" fill="#F8FAFC"/><circle cx="238" cy="408" r="8" fill="#1E293B"/><circle cx="256" cy="414" r="8" fill="#1E293B"/><circle cx="274" cy="406" r="8" fill="#1E293B"/></g>
+  
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cyclops-2-mc0" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="370" y2="430"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="cyclops-2-wz" gradientUnits="userSpaceOnUse" x1="200" y1="50" x2="322" y2="138"><stop offset="0" stop-color="#818CF8"/><stop offset="0.6" stop-color="#4F46E5"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+</defs>
+<g transform="translate(0 10)">
+    
+    <!-- Ear antenna knobs (monster-1 tribute) -->
+    <path d="M138 228 L94 218 L94 250 L138 248 Z" fill="#0F766E"/>
+    <ellipse cx="88" cy="234" rx="22" ry="34" fill="#5EEAD4"/>
+    <path d="M374 228 L418 218 L418 250 L374 248 Z" fill="#0F766E"/>
+    <ellipse cx="424" cy="234" rx="22" ry="34" fill="#5EEAD4"/>
+    <!-- Rounded Cyclops Silhouette & Stubby Feet -->
+    <ellipse cx="192" cy="414" rx="40" ry="24" fill="#0F766E"/>
+    <ellipse cx="320" cy="414" rx="40" ry="24" fill="#0F766E"/>
+    <path d="M132 246 C132 140 190 112 256 112 C322 112 380 140 380 246 C380 340 400 398 358 410 C320 420 302 396 256 396 C210 396 192 420 154 410 C112 398 132 340 132 246 Z" fill="url(#cyclops-2-mc0)"/>
+    <circle cx="256" cy="214" r="56" fill="#FFFFFF"/><circle cx="256" cy="214" r="34" fill="#A855F7"/><circle cx="256" cy="214" r="19" fill="#0F172A"/><circle cx="242" cy="198" r="9" fill="#FFFFFF"/><circle cx="268" cy="226" r="4" fill="#FFFFFF" opacity="0.75"/>
+    <ellipse cx="168" cy="272" rx="21" ry="12" fill="#FB7185" opacity="0.4"/><ellipse cx="344" cy="272" rx="21" ry="12" fill="#FB7185" opacity="0.4"/>
+    <!-- Friendly Tooth Grin -->
+    <path d="M198 294 Q256 334 314 294" fill="none" stroke="#0F172A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M214 302 L226 322 L238 308 Z" fill="#FFFFFF"/>
+    <path d="M274 308 L286 322 L298 302 Z" fill="#FFFFFF"/>
+    <ellipse cx="256" cy="136" rx="108" ry="22" fill="#312E81"/><path d="M192 132 L264 48 L320 132 Z" fill="url(#cyclops-2-wz)"/><path d="M200 116 Q256 130 312 116" fill="none" stroke="#F5C466" stroke-width="11" stroke-linecap="round"/><path d="M246 79 Q248.52 85.48 255 88 Q248.52 90.52 246 97 Q243.48 90.52 237 88 Q243.48 85.48 246 79Z" fill="#FDE047" opacity="0.92"/><path d="M278 97 Q279.96 102.04 285 104 Q279.96 105.96 278 111 Q276.04 105.96 271 104 Q276.04 102.04 278 97Z" fill="#7BE3C4" opacity="0.92"/>
+    <g><path d="M352 306 L312 418" stroke="#F59E0B" stroke-width="11" stroke-linecap="round"/><path d="M354 266 Q361.28 284.72 380 292 Q361.28 299.28 354 318 Q346.72 299.28 328 292 Q346.72 284.72 354 266Z" fill="#7BE3C4" opacity="0.92"/><path d="M354 279 Q357.64 288.36 367 292 Q357.64 295.64 354 305 Q350.36 295.64 341 292 Q350.36 288.36 354 279Z" fill="#FFFFFF" opacity="0.92"/></g>
+    
+  </g>
+</svg>

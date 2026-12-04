@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "08-pastel-silk",
+  "id": "pastel-silk",
+  "name": "Pastel Silk",
+  "role": "Soft Aesthetic Variant",
+  "description": "Silky pastel refraction uniting periwinkle blue, sage mint, and peach rose.",
+  "colors": {
+    "arm1": {
+      "start": "#93C5FD",
+      "end": "#6366F1"
+    },
+    "arm2": {
+      "start": "#86EFAC",
+      "end": "#34D399"
+    },
+    "arm3": {
+      "start": "#FDBA74",
+      "end": "#F472B6"
+    },
+    "coreGlow": "#93C5FD",
+    "tileBackground": {
+      "top": "#1E2030",
+      "bottom": "#11131E"
+    },
+    "accent": "#6366F1",
+    "accentLight": "#93C5FD"
+  }
+}

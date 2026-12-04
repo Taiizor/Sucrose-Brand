@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="axolotl-4-gl" gradientUnits="userSpaceOnUse" x1="70" y1="160" x2="170" y2="320"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="axolotl-4-hd" gradientUnits="userSpaceOnUse" x1="150" y1="130" x2="360" y2="380"><stop offset="0" stop-color="#CCFBF1"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient><linearGradient id="axolotl-4-st" gradientUnits="userSpaceOnUse" x1="212" y1="340" x2="300" y2="430"><stop offset="0" stop-color="#FEF08A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+</defs>
+
+    
+    <g fill="url(#axolotl-4-gl)">
+      <rect x="64" y="182" width="94" height="30" rx="15" transform="rotate(18 111 197)"/>
+      <rect x="52" y="236" width="100" height="32" rx="16" transform="rotate(2 102 252)"/>
+      <rect x="66" y="290" width="92" height="30" rx="15" transform="rotate(-16 112 305)"/>
+      <rect x="354" y="182" width="94" height="30" rx="15" transform="rotate(-18 401 197)"/>
+      <rect x="360" y="236" width="100" height="32" rx="16" transform="rotate(-2 410 252)"/>
+      <rect x="354" y="290" width="92" height="30" rx="15" transform="rotate(16 400 305)"/>
+    </g>
+    <path d="M312 376 C392 384 426 340 400 314 C380 296 362 332 326 344 Z" fill="#5EEAD4"/>
+    <ellipse cx="256" cy="378" rx="90" ry="62" fill="#14B8A6"/>
+    <ellipse cx="256" cy="382" rx="58" ry="44" fill="#CCFBF1" opacity="0.75"/>
+    <ellipse cx="164" cy="368" rx="28" ry="20" transform="rotate(-24 164 368)" fill="#5EEAD4"/>
+    <ellipse cx="348" cy="368" rx="28" ry="20" transform="rotate(24 348 368)" fill="#5EEAD4"/>
+    <ellipse cx="256" cy="242" rx="132" ry="104" fill="url(#axolotl-4-hd)"/>
+    <ellipse cx="166" cy="272" rx="21" ry="12" fill="#38BDF8" opacity="0.35"/><ellipse cx="346" cy="272" rx="21" ry="12" fill="#38BDF8" opacity="0.35"/>
+    <circle cx="184" cy="236" r="20" fill="#0F172A"/><circle cx="177.2" cy="229.2" r="6.8" fill="#FFFFFF"/><circle cx="189.6" cy="241.6" r="2.8" fill="#FFFFFF" opacity="0.7"/><path d="M310 240 Q328 218 346 240" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M220 264 Q256 290 292 264" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    
+    <path d="M256 338 L271 370 L306 375 L280 400 L287 434 L256 418 L225 434 L232 400 L206 375 L241 370 Z" fill="url(#axolotl-4-st)" stroke="#FDE047" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="176" cy="104" r="13" fill="#7DD3FC" opacity="0.75"/>
+    <circle cx="344" cy="96" r="10" fill="#7BE3C4" opacity="0.78"/>
+  
+</svg>

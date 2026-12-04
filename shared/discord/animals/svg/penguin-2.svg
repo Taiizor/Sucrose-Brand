@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="penguin-2-p" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="360" y2="420"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient><linearGradient id="penguin-2-hp" gradientUnits="userSpaceOnUse" x1="120" y1="118" x2="392" y2="238"><stop offset="0" stop-color="#6BC4F6"/><stop offset="0.5" stop-color="#7BE3C4"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+</defs>
+
+    <path d="M120 233 C120 80 392 80 392 233" fill="none" stroke="url(#penguin-2-hp)" stroke-width="20" stroke-linecap="round"/>
+    <!-- Webbed orange feet -->
+    <ellipse cx="202" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <ellipse cx="310" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <!-- Flippers -->
+    <ellipse cx="118" cy="316" rx="28" ry="68" transform="rotate(24 118 316)" fill="#0F172A"/>
+    <ellipse cx="394" cy="316" rx="28" ry="68" transform="rotate(-24 394 316)" fill="#0F172A"/>
+    <!-- Rounded Egg Body -->
+    <ellipse cx="256" cy="284" rx="132" ry="152" fill="url(#penguin-2-p)"/>
+    <!-- White Face & Belly Heart Shield -->
+    <ellipse cx="256" cy="322" rx="94" ry="104" fill="#F8FAFC"/>
+    <circle cx="212" cy="212" r="46" fill="#F8FAFC"/>
+    <circle cx="300" cy="212" r="46" fill="#F8FAFC"/>
+    <ellipse cx="176" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="336" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <path d="M188 214 Q206 192 224 214" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><path d="M288 214 Q306 192 324 214" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <!-- Golden Beak -->
+    <path d="M234 228 Q256 218 278 228 L256 254 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    
+    <rect x="102" y="198" width="38" height="78" rx="19" fill="url(#penguin-2-hp)"/><rect x="372" y="198" width="38" height="78" rx="19" fill="url(#penguin-2-hp)"/><rect x="112" y="214" width="12" height="44" rx="6" fill="#FFFFFF" opacity="0.35"/><rect x="388" y="214" width="12" height="44" rx="6" fill="#FFFFFF" opacity="0.35"/>
+    
+    <path d="M392 120 Q395.92 130.08 406 134 Q395.92 137.92 392 148 Q388.08 137.92 378 134 Q388.08 130.08 392 120Z" fill="#6BC4F6" opacity="0.92"/>
+  
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cyclops-1-mc0" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="370" y2="430"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+</defs>
+
+    
+    <!-- Ear antenna knobs (monster-1 tribute) -->
+    <path d="M138 228 L94 218 L94 250 L138 248 Z" fill="#059669"/>
+    <ellipse cx="88" cy="234" rx="22" ry="34" fill="#6EE7B7"/>
+    <path d="M374 228 L418 218 L418 250 L374 248 Z" fill="#059669"/>
+    <ellipse cx="424" cy="234" rx="22" ry="34" fill="#6EE7B7"/>
+    <!-- Rounded Cyclops Silhouette & Stubby Feet -->
+    <ellipse cx="192" cy="414" rx="40" ry="24" fill="#059669"/>
+    <ellipse cx="320" cy="414" rx="40" ry="24" fill="#059669"/>
+    <path d="M132 246 C132 140 190 112 256 112 C322 112 380 140 380 246 C380 340 400 398 358 410 C320 420 302 396 256 396 C210 396 192 420 154 410 C112 398 132 340 132 246 Z" fill="url(#cyclops-1-mc0)"/>
+    <circle cx="256" cy="214" r="56" fill="#FFFFFF"/><circle cx="256" cy="214" r="34" fill="#38BDF8"/><circle cx="256" cy="214" r="19" fill="#0F172A"/><circle cx="242" cy="198" r="9" fill="#FFFFFF"/><circle cx="268" cy="226" r="4" fill="#FFFFFF" opacity="0.75"/>
+    <ellipse cx="168" cy="272" rx="21" ry="12" fill="#FB7185" opacity="0.4"/><ellipse cx="344" cy="272" rx="21" ry="12" fill="#FB7185" opacity="0.4"/>
+    <!-- Friendly Tooth Grin -->
+    <path d="M198 294 Q256 334 314 294" fill="none" stroke="#0F172A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M214 302 L226 322 L238 308 Z" fill="#FFFFFF"/>
+    <path d="M274 308 L286 322 L298 302 Z" fill="#FFFFFF"/>
+    
+    
+    
+  
+</svg>

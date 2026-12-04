@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sc-in-lp" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="380" y2="380"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#4F46E5"/></linearGradient><linearGradient id="sc-in-dp" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="460" y2="460"><stop offset="0" stop-color="#3730A3"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient><clipPath id="sc-in-clip"><circle cx="256" cy="256" r="244"/></clipPath>
+</defs>
+
+    <g clip-path="url(#sc-in-clip)">
+      <!-- Upper-Left Illuminated Kinetic Plane -->
+      <circle cx="256" cy="256" r="244" fill="url(#sc-in-lp)"/>
+      <!-- Lower-Right Stepped Tonal Plane (60-deg architectural fold, zero blur) -->
+      <path d="M-20 420 L532 60 V532 H-20 Z" fill="url(#sc-in-dp)"/>
+      <!-- Crisp Architectural Plane Edge Subtle Catch -->
+      <line x1="-20" y1="420" x2="532" y2="60" stroke="#090D1A" stroke-opacity="0.14" stroke-width="4"/>
+      <!-- Precision Foreground Mark -->
+      
+    <circle cx="170" cy="166" r="27" fill="#FFFFFF"/>
+    <rect x="144" y="216" width="52" height="146" rx="14" fill="#FFFFFF"/>
+    <path d="M224 228 Q224 216 236 216 H258 Q268 216 268 226 V236 C278 218 298 208 320 208 C358 208 378 234 378 278 V350 Q378 362 366 362 H338 Q326 362 326 350 V284 C326 264 314 252 296 252 C278 252 268 264 268 286 V350 Q268 362 256 362 H236 Q224 362 224 350 Z" fill="#FFFFFF"/>
+  
+      <!-- Subtle Architectural Chamfer Ring (zero fake blur/glow) -->
+      <circle cx="256" cy="256" r="241" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="6"/>
+    </g>
+  
+</svg>

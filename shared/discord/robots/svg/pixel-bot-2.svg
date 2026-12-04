@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pixel-bot-2-pb0" gradientUnits="userSpaceOnUse" x1="130" y1="96" x2="380" y2="440"><stop offset="0" stop-color="#FEF3C7"/><stop offset="1" stop-color="#D97706"/></linearGradient><linearGradient id="pixel-bot-2-scr" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="362" y2="297"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="pixel-bot-2-ld" gradientUnits="userSpaceOnUse" x1="189.36" y1="192.32" x2="322.64" y2="242.32"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#7BE3C4"/></linearGradient><linearGradient id="pixel-bot-2-gl" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="276" y2="264"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><linearGradient id="pixel-bot-2-cr" gradientUnits="userSpaceOnUse" x1="202" y1="54" x2="310" y2="116"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+</defs>
+
+    
+    <!-- Pocket Handheld Vertical Pill Bot -->
+    <rect x="116" y="110" width="280" height="316" rx="64" fill="url(#pixel-bot-2-pb0)"/>
+    <rect x="124" y="118" width="264" height="300" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+    <rect x="150" y="151" width="212" height="146" rx="32" fill="url(#pixel-bot-2-scr)"/><path d="M189.36 218.32 Q209.36 190.32 229.36 218.32" fill="none" stroke="url(#pixel-bot-2-ld)" stroke-width="11" stroke-linecap="round"/><path d="M282.64 218.32 Q302.64 190.32 322.64 218.32" fill="none" stroke="url(#pixel-bot-2-ld)" stroke-width="11" stroke-linecap="round"/><path d="M226 257.04 Q256 283.04 286 257.04" fill="none" stroke="#F5C466" stroke-width="9.5" stroke-linecap="round"/><path d="M156 194.8 C156 163 178 155 218 155 L268.72 155 L182 276.56 C162 264.88 156 238.6 156 194.8 Z" fill="url(#pixel-bot-2-gl)"/>
+    <rect x="156" y="346" width="44" height="14" rx="7" fill="#334155"/><rect x="171" y="331" width="14" height="44" rx="7" fill="#334155"/><circle cx="332" cy="340" r="14" fill="#FB7185"/><circle cx="302" cy="364" r="14" fill="#38BDF8"/>
+    <rect x="228" y="394" width="56" height="10" rx="5" fill="#475569" opacity="0.6"/>
+    <g transform="rotate(-7 256 96)"><path d="M204 112 L196 62 L232 86 L256 52 L280 86 L316 62 L308 112 Z" fill="url(#pixel-bot-2-cr)" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/><circle cx="256" cy="94" r="7" fill="#38BDF8"/><circle cx="228" cy="98" r="5" fill="#FB7185"/><circle cx="284" cy="98" r="5" fill="#7BE3C4"/></g>
+    
+  
+</svg>

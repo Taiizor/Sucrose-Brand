@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="owl-4-ow" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="360" y2="420"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+</defs>
+
+    
+    <!-- Little Talon Feet -->
+    <path d="M204 426 L192 440 M204 426 L204 444 M204 426 L216 440" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M308 426 L296 440 M308 426 L308 444 M308 426 L320 440" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+    <!-- Feathered Ear Tufts -->
+    <path d="M138 192 L120 122 L192 152 Z" fill="#38BDF8"/>
+    <path d="M374 192 L392 122 L320 152 Z" fill="#38BDF8"/>
+    <!-- Round Plumage Body -->
+    <ellipse cx="256" cy="284" rx="134" ry="148" fill="url(#owl-4-ow)"/>
+    <!-- Side Wing Folds -->
+    <ellipse cx="132" cy="316" rx="28" ry="68" transform="rotate(14 132 316)" fill="#1D4ED8"/>
+    <ellipse cx="380" cy="316" rx="28" ry="68" transform="rotate(-14 380 316)" fill="#1D4ED8"/>
+    <!-- Belly & Chest Scallops -->
+    <ellipse cx="256" cy="338" rx="84" ry="86" fill="#E0F2FE"/>
+    <path d="M214 328 Q228 342 242 328 M242 328 Q256 342 270 328 M270 328 Q284 342 298 328" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" opacity="0.45"/><path d="M226 356 Q241 368 256 356 M256 356 Q271 368 286 356" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Overlapping Facial Disc -->
+    <circle cx="204" cy="224" r="56" fill="#E0F2FE"/>
+    <circle cx="308" cy="224" r="56" fill="#E0F2FE"/>
+    <path d="M187 222 Q204 239 221 222" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/><path d="M291 222 Q308 239 325 222" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Golden Owl Beak -->
+    <path d="M242 238 Q256 230 270 238 L256 266 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    
+    
+    <g fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-weight="800"><text x="348" y="134" font-size="30" opacity="0.95">Z</text><text x="372" y="110" font-size="22" fill="#A78BFA" opacity="0.88">z</text><text x="390" y="92" font-size="16" fill="#7BE3C4" opacity="0.8">z</text></g>
+  
+</svg>

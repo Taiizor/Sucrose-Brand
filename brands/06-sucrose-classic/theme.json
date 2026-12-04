@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "06-sucrose-classic",
+  "id": "sucrose-classic",
+  "name": "Sucrose Classic",
+  "role": "Heritage Vivid Tribute",
+  "description": "Sky blue, fresh leaf green, and bright sun gold honoring classic Sucrose roots.",
+  "colors": {
+    "arm1": {
+      "start": "#38BDF8",
+      "end": "#2563EB"
+    },
+    "arm2": {
+      "start": "#4ADE80",
+      "end": "#16A34A"
+    },
+    "arm3": {
+      "start": "#FDE047",
+      "end": "#EAB308"
+    },
+    "coreGlow": "#4ADE80",
+    "tileBackground": {
+      "top": "#171E2C",
+      "bottom": "#0D121B"
+    },
+    "accent": "#16A34A",
+    "accentLight": "#4ADE80"
+  }
+}

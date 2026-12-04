@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="neko-bot-3-bd" gradientUnits="userSpaceOnUse" x1="120" y1="150" x2="390" y2="410"><stop offset="0" stop-color="#E2E8F0"/><stop offset="1" stop-color="#64748B"/></linearGradient><linearGradient id="neko-bot-3-eg" gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="360" y2="200"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#6366F1"/></linearGradient><linearGradient id="neko-bot-3-scr" gradientUnits="userSpaceOnUse" x1="130" y1="187" x2="382" y2="361"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="neko-bot-3-ld" gradientUnits="userSpaceOnUse" x1="180.56" y1="240.08" x2="331.44" y2="290.08"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#7BE3C4"/></linearGradient><linearGradient id="neko-bot-3-gl" gradientUnits="userSpaceOnUse" x1="130" y1="187" x2="276" y2="314"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs>
+
+    <!-- Cyber Tail Wire -->
+    <path d="M168 398 C108 398 92 362 118 342" fill="none" stroke="#6366F1" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="118" cy="342" r="12" fill="#38BDF8"/>
+    <!-- Stand -->
+    <rect x="216" y="380" width="80" height="34" rx="14" fill="#64748B"/>
+    <rect x="174" y="406" width="164" height="32" rx="16" fill="#475569"/>
+    <!-- Holographic Metallic Cat Ears -->
+    <path d="M126 220 L144 126 Q148 110 166 122 L218 172 Z" fill="url(#neko-bot-3-eg)"/>
+    <path d="M386 220 L368 126 Q364 110 346 122 L294 172 Z" fill="url(#neko-bot-3-eg)"/>
+    <path d="M150 198 L160 144 L200 182 Z" fill="#0F172A" opacity="0.65"/>
+    <path d="M362 198 L352 144 L312 182 Z" fill="#0F172A" opacity="0.65"/>
+    <!-- Chassis & Screen -->
+    <rect x="102" y="156" width="308" height="236" rx="84" fill="url(#neko-bot-3-bd)"/>
+    <rect x="130" y="187" width="252" height="174" rx="52" fill="url(#neko-bot-3-scr)"/><path d="M180.56 266.08 Q200.56 238.08 220.56 266.08" fill="none" stroke="url(#neko-bot-3-ld)" stroke-width="11" stroke-linecap="round"/><path d="M291.44 266.08 Q311.44 238.08 331.44 266.08" fill="none" stroke="url(#neko-bot-3-ld)" stroke-width="11" stroke-linecap="round"/><path d="M226 313.76 Q256 339.76 286 313.76" fill="none" stroke="#F5C466" stroke-width="9.5" stroke-linecap="round"/><path d="M136 239.2 C136 199 158 191 198 191 L271.12 191 L162 336.64 C142 322.72 136 291.4 136 239.2 Z" fill="url(#neko-bot-3-gl)"/>
+    <!-- Glowing Whisker Strips -->
+    <line x1="112" y1="268" x2="128" y2="270" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="384" y1="270" x2="400" y2="268" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+    <g><rect x="174" y="356" width="164" height="66" rx="32" fill="#1E293B" stroke="#6BC4F6" stroke-width="4"/><path d="M212 375 V403 M198 389 H226" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/><circle cx="298" cy="378" r="7" fill="#FB7185"/><circle cx="314" cy="390" r="7" fill="#6BC4F6"/><circle cx="282" cy="390" r="7" fill="#7BE3C4"/><circle cx="298" cy="402" r="7" fill="#FDE047"/></g>
+  
+</svg>

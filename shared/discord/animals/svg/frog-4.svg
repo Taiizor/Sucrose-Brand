@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="frog-4-b" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="360" y2="410"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#22C55E"/></linearGradient>
+</defs>
+<g transform="translate(0 -14)">
+    
+    <!-- Plump Frog Torso -->
+    <ellipse cx="256" cy="378" rx="110" ry="66" fill="url(#frog-4-b)"/>
+    <ellipse cx="256" cy="388" rx="76" ry="48" fill="#ECFDF5"/>
+    <!-- Top Frog Eye Domes -->
+    <circle cx="174" cy="194" r="44" fill="#86EFAC"/>
+    <circle cx="338" cy="194" r="44" fill="#86EFAC"/>
+    <circle cx="174" cy="194" r="30" fill="#FFFFFF"/>
+    <circle cx="338" cy="194" r="30" fill="#FFFFFF"/>
+    <!-- Wide Happy Head -->
+    <ellipse cx="256" cy="276" rx="142" ry="86" fill="url(#frog-4-b)"/>
+    <ellipse cx="256" cy="304" rx="112" ry="48" fill="#BBF7D0" opacity="0.45"/>
+    <ellipse cx="160" cy="284" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="352" cy="284" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <g><rect x="117.06" y="172" width="101.68" height="44" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><rect x="293.26" y="172" width="101.68" height="44" rx="14" fill="#0F172A" stroke="#A855F7" stroke-width="4"/><rect x="240" y="182" width="32" height="8" rx="4" fill="#64748B"/><path d="M133.33 180 L184.17 180 L153.66 206 Z" fill="#6BC4F6" opacity="0.45"/><path d="M327.83 180 L378.67 180 L358.34 206 Z" fill="#FB7185" opacity="0.45"/></g>
+    <path d="M188 276 Q256 326 324 276" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="238" cy="260" r="4" fill="#0F172A" opacity="0.45"/>
+    <circle cx="274" cy="260" r="4" fill="#0F172A" opacity="0.45"/>
+    
+    
+    <g><path d="M244 345 Q239 337 245 330 M268 344 Q263 336 269 329" fill="none" stroke="#7BE3C4" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M292 370 H308 C320 370 320 402 308 402 H292" fill="none" stroke="#6366F1" stroke-width="10" stroke-linecap="round"/><rect x="216" y="356" width="80" height="62" rx="18" fill="#6366F1"/><ellipse cx="256" cy="356" rx="40" ry="11" fill="#E0E7FF"/><ellipse cx="256" cy="356" rx="31" ry="6.5" fill="#92400E"/><circle cx="256" cy="390" r="12" fill="#FFFFFF" opacity="0.22"/></g>
+  </g>
+</svg>

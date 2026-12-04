@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "01-satin-spectrum",
+  "id": "satin-spectrum",
+  "name": "Satin Spectrum",
+  "role": "Primary Brand Default",
+  "description": "Balanced satin spectrum pairing sky cobalt, fresh mint, and warm amber-coral.",
+  "colors": {
+    "arm1": {
+      "start": "#6BC4F6",
+      "end": "#4472DF"
+    },
+    "arm2": {
+      "start": "#7BE3C4",
+      "end": "#3ABA98"
+    },
+    "arm3": {
+      "start": "#F5C466",
+      "end": "#E27E66"
+    },
+    "coreGlow": "#6BC4F6",
+    "tileBackground": {
+      "top": "#1B2030",
+      "bottom": "#10131D"
+    },
+    "accent": "#4472DF",
+    "accentLight": "#6BC4F6"
+  }
+}

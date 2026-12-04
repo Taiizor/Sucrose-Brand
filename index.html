@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noai, noimageai">
+<script>
+try {
+  document.querySelector('meta[name="color-scheme"]').content =
+    localStorage.getItem('sucrose-brand-scheme') ?? 'light dark';
+} catch {}
+</script>
+<title>Sucrose Wallpaper Engine — Brand Kit</title>
+<style>
+  :root {
+    --bg: light-dark(#f3f5fa, #0b0e17);
+    --surface: light-dark(#ffffff, #121726);
+    --surface-alt: light-dark(#eef2f8, #192034);
+    --text: light-dark(#0f172a, #f1f5f9);
+    --muted: light-dark(#475569, #94a3b8);
+    --border: light-dark(#cbd5e1, #263149);
+    --accent: light-dark(#2563eb, #60a5fa);
+    --accent-fg: light-dark(#ffffff, #081120);
+    --success: light-dark(#15803d, #4ade80);
+    --danger: light-dark(#b91c1c, #f87171);
+
+    color-scheme: light dark;
+    scrollbar-color: light-dark(#94a3b8, #334155) light-dark(#e2e8f0, #0f172a);
+    accent-color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e17;
+      --surface: #121726;
+      --surface-alt: #192034;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263149;
+      --accent: #60a5fa;
+      --accent-fg: #081120;
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg: #0b0e17;
+    --surface: #121726;
+    --surface-alt: #192034;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #263149;
+    --accent: #60a5fa;
+    --accent-fg: #081120;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --bg: #f3f5fa;
+    --surface: #ffffff;
+    --surface-alt: #eef2f8;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #2563eb;
+    --accent-fg: #ffffff;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html::-webkit-scrollbar { width: 12px; height: 12px; }
+    html::-webkit-scrollbar-thumb { background: var(--border); }
+    html::-webkit-scrollbar-track { background: var(--bg); }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scrollbar-gutter: stable; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  img, svg { display: block; max-inline-size: 100%; }
+
+  .shell {
+    inline-size: min(1400px, 100%);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.25rem);
+    padding-block: 1.75rem 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .shell > *,
+  .panel-surface,
+  .panel-surface > *,
+  .tablist-wrap,
+  .showcase-grid > *,
+  .token-block {
+    min-inline-size: 0;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand-head h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    letter-spacing: -0.025em;
+  }
+
+  .brand-head p {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .btn, .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-inline-size: 24px;
+    min-block-size: 36px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .btn:hover, .copy-button:hover { border-color: var(--accent); }
+  .btn:focus-visible, .copy-button:focus-visible, .theme-tab:focus-visible, .overview-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .scheme-toggle .label-light { display: none; }
+  .scheme-toggle .label-dark { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    .scheme-toggle .label-light { display: inline; }
+    .scheme-toggle .label-dark { display: none; }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-light { display: inline; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-dark { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-light { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-dark { display: inline; }
+
+  .tablist-wrap {
+    position: relative;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .tablist {
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    padding-block: 0.25rem 0;
+    scrollbar-width: thin;
+  }
+
+  .theme-tab {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.54rem 0.48rem;
+    border: 1px solid transparent;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.785rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .theme-tab:hover { color: var(--text); background: var(--surface-alt); }
+
+  .theme-tab[aria-selected="true"] {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border) var(--border) transparent;
+  }
+
+  .theme-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .tab-dots {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .tab-dots span {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 99px;
+  }
+
+  .panel-surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem 1.5rem;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+  }
+
+  .panel-head p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+
+  .badge-role {
+    display: inline-block;
+    margin-block-end: 0.45rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .stage-card {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .stage-light { background: #F4F6FA; color: #0f172a; }
+  .stage-dark { background: #0D111A; color: #f8fafc; border-color: #232c42; }
+
+  .stage-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .stage-title .locale-code {
+    text-transform: none;
+  }
+
+  .stage-marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    min-block-size: 168px;
+  }
+
+  .stage-scales {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    padding-inline: 0.25rem;
+  }
+
+  .scale-item {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    opacity: 0.75;
+  }
+
+  .lockup-frame {
+    padding-block-start: 0.9rem;
+    border-block-start: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .banner-card {
+    border-radius: 14px;
+    overflow: clip;
+    border: 1px solid var(--border);
+    background: #0d111a;
+  }
+
+  .banner-card img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1280 / 640;
+    object-fit: cover;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .swatch-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .swatch-chip {
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 10px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    forced-color-adjust: none;
+  }
+
+  .swatch-info { min-inline-size: 0; flex: 1; }
+  .swatch-info strong { display: block; font-size: 0.85rem; }
+  .swatch-info code { font-size: 0.8rem; color: var(--muted); }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .dl-box {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .dl-box h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .dl-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .dl-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Localized Store Badges */
+  .badges-section {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .badges-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .badges-head h3 { margin: 0; font-size: 1rem; }
+
+  .locale-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .locale-pill {
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .locale-pill[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+
+  .badge-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+  }
+
+  .badge-stage {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .badge-item {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .badge-item img {
+    inline-size: min(260px, 100%);
+    block-size: auto;
+  }
+
+  .badge-stage-dark .dl-chip {
+    background: #171e30;
+    border-color: #2b3754;
+    color: #e2e8f0;
+  }
+
+  .badge-stage-light .dl-chip {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  .token-block {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .token-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tip {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--success);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .copy-button[data-copied] + .tip { opacity: 1; }
+  .copy-button[data-failed] + .tip { opacity: 1; color: var(--danger); }
+
+  pre.code-box {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    color: var(--text);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .section-head h2 { margin: 0; font-size: 1.25rem; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1rem;
+  }
+
+  .overview-card {
+    text-align: start;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: 0.85rem;
+    transition: border-color 0.15s;
+  }
+
+  .overview-card:hover { border-color: var(--accent); }
+  .overview-card[data-active="true"] { border-color: var(--accent); border-width: 2px; }
+
+  .overview-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: var(--surface-alt);
+  }
+
+  .overview-meta strong { display: block; font-size: 0.95rem; }
+  .overview-meta span { display: block; font-size: 0.8rem; color: var(--muted); margin-block: 0.15rem 0.5rem; }
+
+  .swatch-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    block-size: 8px;
+  }
+  .swatch-bar i { display: block; border-radius: 4px; }
+
+  .shared-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .shared-card {
+    padding: 1.1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .shared-preview {
+    inline-size: 100%;
+    min-block-size: 136px;
+    padding: 1.25rem;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+  }
+
+  .tray-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .tray-menu-card {
+    padding: 0.9rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.65rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .tray-dual-preview {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .tray-half {
+    border-radius: 10px;
+    padding: 0.7rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .tray-half-light {
+    background: #f8f8f8;
+    border: 1px solid #e2e8f0;
+  }
+
+  .tray-half-dark {
+    background: #323232;
+    border: 1px solid #475569;
+  }
+
+  .tray-card-meta {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .tray-card-meta strong { font-size: 0.9rem; }
+  .tray-card-meta span { font-size: 0.75rem; color: var(--muted); }
+  .tray-card-meta code { font-size: 0.72rem; }
+
+  .theme-tab[data-discord-cat] {
+    padding-inline: 0.95rem;
+    font-size: 0.85rem;
+  }
+
+  .critter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+    gap: 0.85rem;
+  }
+
+  .critter-card {
+    padding: 0.85rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.45rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .critter-preview {
+    inline-size: 100%;
+    min-block-size: 112px;
+    border-radius: 10px;
+    background: #2b2d31;
+    display: grid;
+    place-items: center;
+    padding: 0.65rem;
+  }
+
+  .critter-card strong { font-size: 0.85rem; }
+  .critter-card code { font-size: 0.72rem; color: var(--muted); }
+
+  .portal-footer {
+    margin-block-start: 0.5rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .portal-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .portal-footer a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+
+  @media (forced-colors: active) {
+    .theme-tab[aria-selected="true"]::after { border-block-end-color: Highlight; }
+    .locale-pill[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 1px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-head">
+      <img id="hdr-emblem" src="brands/01-satin-spectrum/svg/mark.svg" alt="Sucrose mark" width="52" height="52">
+      <div>
+        <h1>Sucrose Wallpaper Engine — Brand Kit</h1>
+        <p>Kinetic Notch identity system across 9 color themes for Windows, macOS &amp; Linux</p>
+      </div>
+    </div>
+    <div class="controls">
+      <a class="btn" href="overview-9-themes.svg" download="sucrose-overview-9-themes.svg">Overview SVG</a>
+      <a class="btn" href="overview-9-themes.png" download="sucrose-overview-9-themes.png">Overview PNG</a>
+      <a class="btn" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
+      <button type="button" class="btn scheme-toggle" id="scheme-toggle">
+        <span class="label-light">Light Mode</span>
+        <span class="label-dark">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <section aria-label="Brand Theme Explorer">
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="9 Brand Color Themes">
+        
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-01-satin-spectrum"
+          data-theme-slug="01-satin-spectrum"
+          aria-selected="true"
+          focusgroupstart
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#6BC4F6"></span>
+            <span style="background:#7BE3C4"></span>
+            <span style="background:#F5C466"></span>
+          </span>
+          <span class="tab-label">01. Satin Spectrum</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-02-ocean-mint"
+          data-theme-slug="02-ocean-mint"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#60A5FA"></span>
+            <span style="background:#38BDF8"></span>
+            <span style="background:#34D399"></span>
+          </span>
+          <span class="tab-label">02. Ocean & Mint</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-03-prism-vivid"
+          data-theme-slug="03-prism-vivid"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#38BDF8"></span>
+            <span style="background:#FCD34D"></span>
+            <span style="background:#FB7185"></span>
+          </span>
+          <span class="tab-label">03. Prism Vivid</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-04-sunrise-warm"
+          data-theme-slug="04-sunrise-warm"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#FBBF24"></span>
+            <span style="background:#FB7185"></span>
+            <span style="background:#A78BFA"></span>
+          </span>
+          <span class="tab-label">04. Sunrise Warm</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-05-aurora-nordic"
+          data-theme-slug="05-aurora-nordic"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#5EEAD4"></span>
+            <span style="background:#60A5FA"></span>
+            <span style="background:#A5B4FC"></span>
+          </span>
+          <span class="tab-label">05. Aurora Nordic</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-06-sucrose-classic"
+          data-theme-slug="06-sucrose-classic"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#38BDF8"></span>
+            <span style="background:#4ADE80"></span>
+            <span style="background:#FDE047"></span>
+          </span>
+          <span class="tab-label">06. Sucrose Classic</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-07-slate-ice"
+          data-theme-slug="07-slate-ice"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#38BDF8"></span>
+            <span style="background:#E2E8F0"></span>
+            <span style="background:#64748B"></span>
+          </span>
+          <span class="tab-label">07. Slate Ice</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-08-pastel-silk"
+          data-theme-slug="08-pastel-silk"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#93C5FD"></span>
+            <span style="background:#86EFAC"></span>
+            <span style="background:#FDBA74"></span>
+          </span>
+          <span class="tab-label">08. Pastel Silk</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-09-royal-gold"
+          data-theme-slug="09-royal-gold"
+          aria-selected="false"
+          
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:#60A5FA"></span>
+            <span style="background:#2DD4BF"></span>
+            <span style="background:#FCD34D"></span>
+          </span>
+          <span class="tab-label">09. Royal Gold</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-surface" id="active-panel" role="tabpanel" aria-labelledby="tab-01-satin-spectrum" tabindex="0">
+      <div class="panel-head">
+        <div>
+          <span class="badge-role" id="p-role"></span>
+          <h2 id="p-title"></h2>
+          <p id="p-desc"></p>
+        </div>
+        <div class="controls">
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="css-tokens-code" aria-label="Copy CSS color variables">Copy CSS Tokens</button>
+            <span class="tip" role="status"></span>
+          </span>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="svg-mark-code" aria-label="Copy mark SVG source">Copy Mark SVG</button>
+            <span class="tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="stage-card stage-light">
+          <div class="stage-title">Light Surface · Primary Mark &amp; Lockup</div>
+          <div class="stage-marks">
+            <img id="p-mark-light" alt="Light background mark" width="156" height="156">
+            <div class="stage-scales">
+              <div class="scale-item"><img id="p-fav-48" alt="48px" width="48" height="48"><span>48px</span></div>
+              <div class="scale-item"><img id="p-fav-32" alt="32px" width="32" height="32"><span>32px</span></div>
+              <div class="scale-item"><img id="p-fav-24" alt="24px" width="24" height="24"><span>24px</span></div>
+              <div class="scale-item"><img id="p-fav-16" alt="16px" width="16" height="16"><span>16px</span></div>
+            </div>
+          </div>
+          <div class="lockup-frame">
+            <img id="p-wordmark-light" alt="Light wordmark" width="360" height="101">
+          </div>
+        </div>
+
+        <div class="stage-card stage-dark">
+          <div class="stage-title">Dark Surface · App Icon &amp; Lockup</div>
+          <div class="stage-marks">
+            <img id="p-app-icon" alt="Squircle app icon" width="148" height="148">
+            <img id="p-mark-dark" alt="Dark background mark" width="144" height="144">
+          </div>
+          <div class="lockup-frame">
+            <img id="p-wordmark-dark" alt="Dark wordmark" width="360" height="101">
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-card">
+        <img id="p-banner" alt="GitHub social preview banner" width="1280" height="640">
+      </div>
+
+      <div class="spec-row" id="p-swatches"></div>
+
+      <div class="dl-grid" id="p-downloads"></div>
+
+      <div class="badges-section">
+        <div class="badges-head">
+          <h3>Localized Store Badges (Dark &amp; Light)</h3>
+          <div class="locale-pills" id="badge-locales" role="group" aria-label="Badge locales"></div>
+        </div>
+        <div class="badge-stages" id="p-badges"></div>
+      </div>
+
+      <div class="token-block">
+        <div class="token-bar">
+          <strong>Selected Theme CSS Variables</strong>
+        </div>
+        <pre class="code-box"><code id="css-tokens-code"></code></pre>
+        <pre class="code-box" hidden><code id="svg-mark-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-themes-title">
+    <div class="section-head">
+      <h2 id="all-themes-title">All 9 Brand Color Themes</h2>
+      <p>Select any card to inspect its icons, lockups, banners, and platform containers</p>
+    </div>
+    <div class="overview-grid">
+      
+        <button type="button" class="overview-card" data-jump-theme="01-satin-spectrum">
+          <div class="overview-stage">
+            <img src="brands/01-satin-spectrum/svg/mark.svg" alt="Satin Spectrum mark" width="112" height="112" loading="lazy">
+            <img src="brands/01-satin-spectrum/svg/app-icon.svg" alt="Satin Spectrum app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>01. Satin Spectrum</strong>
+            <span>Primary Brand Default</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#6BC4F6,#4472DF)"></i>
+              <i style="background:linear-gradient(135deg,#7BE3C4,#3ABA98)"></i>
+              <i style="background:linear-gradient(135deg,#F5C466,#E27E66)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="02-ocean-mint">
+          <div class="overview-stage">
+            <img src="brands/02-ocean-mint/svg/mark.svg" alt="Ocean & Mint mark" width="112" height="112" loading="lazy">
+            <img src="brands/02-ocean-mint/svg/app-icon.svg" alt="Ocean & Mint app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>02. Ocean & Mint</strong>
+            <span>Cool Hydro Variant</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#60A5FA,#2563EB)"></i>
+              <i style="background:linear-gradient(135deg,#38BDF8,#0284C7)"></i>
+              <i style="background:linear-gradient(135deg,#34D399,#0D9488)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="03-prism-vivid">
+          <div class="overview-stage">
+            <img src="brands/03-prism-vivid/svg/mark.svg" alt="Prism Vivid mark" width="112" height="112" loading="lazy">
+            <img src="brands/03-prism-vivid/svg/app-icon.svg" alt="Prism Vivid app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>03. Prism Vivid</strong>
+            <span>High-Energy Primary Triad</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#38BDF8,#1D4ED8)"></i>
+              <i style="background:linear-gradient(135deg,#FCD34D,#F59E0B)"></i>
+              <i style="background:linear-gradient(135deg,#FB7185,#E11D48)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="04-sunrise-warm">
+          <div class="overview-stage">
+            <img src="brands/04-sunrise-warm/svg/mark.svg" alt="Sunrise Warm mark" width="112" height="112" loading="lazy">
+            <img src="brands/04-sunrise-warm/svg/app-icon.svg" alt="Sunrise Warm app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>04. Sunrise Warm</strong>
+            <span>Warm Atmospheric Variant</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#FBBF24,#EA580C)"></i>
+              <i style="background:linear-gradient(135deg,#FB7185,#DB2777)"></i>
+              <i style="background:linear-gradient(135deg,#A78BFA,#6D28D9)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="05-aurora-nordic">
+          <div class="overview-stage">
+            <img src="brands/05-aurora-nordic/svg/mark.svg" alt="Aurora Nordic mark" width="112" height="112" loading="lazy">
+            <img src="brands/05-aurora-nordic/svg/app-icon.svg" alt="Aurora Nordic app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>05. Aurora Nordic</strong>
+            <span>Nordic Polar Variant</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#5EEAD4,#0F766E)"></i>
+              <i style="background:linear-gradient(135deg,#60A5FA,#2563EB)"></i>
+              <i style="background:linear-gradient(135deg,#A5B4FC,#4F46E5)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="06-sucrose-classic">
+          <div class="overview-stage">
+            <img src="brands/06-sucrose-classic/svg/mark.svg" alt="Sucrose Classic mark" width="112" height="112" loading="lazy">
+            <img src="brands/06-sucrose-classic/svg/app-icon.svg" alt="Sucrose Classic app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>06. Sucrose Classic</strong>
+            <span>Heritage Vivid Tribute</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#38BDF8,#2563EB)"></i>
+              <i style="background:linear-gradient(135deg,#4ADE80,#16A34A)"></i>
+              <i style="background:linear-gradient(135deg,#FDE047,#EAB308)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="07-slate-ice">
+          <div class="overview-stage">
+            <img src="brands/07-slate-ice/svg/mark.svg" alt="Slate Ice mark" width="112" height="112" loading="lazy">
+            <img src="brands/07-slate-ice/svg/app-icon.svg" alt="Slate Ice app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>07. Slate Ice</strong>
+            <span>Minimal Monochrome-Accent</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#38BDF8,#0284C7)"></i>
+              <i style="background:linear-gradient(135deg,#E2E8F0,#94A3B8)"></i>
+              <i style="background:linear-gradient(135deg,#64748B,#334155)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="08-pastel-silk">
+          <div class="overview-stage">
+            <img src="brands/08-pastel-silk/svg/mark.svg" alt="Pastel Silk mark" width="112" height="112" loading="lazy">
+            <img src="brands/08-pastel-silk/svg/app-icon.svg" alt="Pastel Silk app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>08. Pastel Silk</strong>
+            <span>Soft Aesthetic Variant</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#93C5FD,#6366F1)"></i>
+              <i style="background:linear-gradient(135deg,#86EFAC,#34D399)"></i>
+              <i style="background:linear-gradient(135deg,#FDBA74,#F472B6)"></i>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="overview-card" data-jump-theme="09-royal-gold">
+          <div class="overview-stage">
+            <img src="brands/09-royal-gold/svg/mark.svg" alt="Royal Gold mark" width="112" height="112" loading="lazy">
+            <img src="brands/09-royal-gold/svg/app-icon.svg" alt="Royal Gold app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>09. Royal Gold</strong>
+            <span>Deep Dark Edition</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,#60A5FA,#1E40AF)"></i>
+              <i style="background:linear-gradient(135deg,#2DD4BF,#0F766E)"></i>
+              <i style="background:linear-gradient(135deg,#FCD34D,#D97706)"></i>
+            </div>
+          </div>
+        </button>
+    </div>
+  </section>
+
+  <section aria-labelledby="shared-title">
+    <div class="section-head">
+      <h2 id="shared-title">Shared Monochrome &amp; System Tray Assets</h2>
+      <p>Color-neutral templates and paused indicators — <code>shared/</code></p>
+    </div>
+    <div class="shared-grid">
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/svg/mark-mono-dark.svg" alt="Monochrome dark mark" width="96" height="96">
+        </div>
+        <strong>Monochrome Dark (#0F172A)</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/svg/mark-mono-dark.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/png/mark-mono-dark-1024.png" download>1024 PNG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-dark">
+          <img src="shared/svg/mark-mono-light.svg" alt="Monochrome white mark" width="96" height="96">
+        </div>
+        <strong>Monochrome Light (#FFFFFF)</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/svg/mark-mono-light.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/png/mark-mono-light-1024.png" download>1024 PNG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/svg/mark-mono-paused.svg" alt="Paused tray icon" width="96" height="96">
+        </div>
+        <strong>Paused State (Tray)</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/TrayIconGray.ico" download>TrayIconGray.ico</a>
+          <a class="dl-chip" href="shared/svg/mark-mono-paused.svg" download>SVG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/tray/TrayIconTemplate@2x.png" alt="macOS menu bar template" width="64" height="64">
+        </div>
+        <strong>macOS Menu Bar Template</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/TrayIconTemplate.png" download>@1x (32px)</a>
+          <a class="dl-chip" href="shared/tray/TrayIconTemplate@2x.png" download>@2x (64px)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section aria-labelledby="tray-menu-title">
+    <div class="section-head">
+      <div>
+        <h2 id="tray-menu-title">Shared Launcher Tray Menu Icons (13)</h2>
+        <p>Unified replacements for <code>Sucrose.Shared.Launcher/Assets</code> (excluding TrayIcon logos) — <code>shared/tray/menu/</code></p>
+      </div>
+      <a class="btn" href="shared/tray/menu/contact-sheet.png" download="sucrose-tray-menu-icons.png">Contact Sheet PNG</a>
+    </div>
+    <div class="tray-menu-grid">
+      
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/DashboardLayout.svg" alt="Open Sucrose (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/DashboardLayout.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/DashboardLayout.svg" alt="Open Sucrose (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/DashboardLayout.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Open Sucrose</strong>
+          <span><code>Launcher.OpenIcon</code> · CommandInterface</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/DashboardLayout.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/DashboardLayout.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/DashboardLayout.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/LightOn.svg" alt="Open Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/LightOn.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/LightOn.svg" alt="Open Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/LightOn.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Open Wallpaper</strong>
+          <span><code>Launcher.WallOpenIcon</code> · CommandEngine (Start)</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/LightOn.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/LightOn.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/LightOn.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/LightOff.svg" alt="Close Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/LightOff.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/LightOff.svg" alt="Close Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/LightOff.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Close Wallpaper</strong>
+          <span><code>Launcher.WallCloseIcon</code> · CommandEngine (Stop)</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/LightOff.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/LightOff.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/LightOff.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Fire.svg" alt="Reload Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Fire.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Fire.svg" alt="Reload Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Fire.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Reload Wallpaper</strong>
+          <span><code>Launcher.WallReloadIcon</code> · CommandReload</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Fire.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Fire.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Fire.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Change.svg" alt="Change Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Change.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Change.svg" alt="Change Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Change.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Change Wallpaper</strong>
+          <span><code>Launcher.WallChangeIcon</code> · SSSHC.Change</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Change.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Change.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Change.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/ColorPalette.svg" alt="Customize Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/ColorPalette.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/ColorPalette.svg" alt="Customize Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/ColorPalette.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Customize Wallpaper</strong>
+          <span><code>Launcher.WallCustomizeIcon</code> · CommandProperty</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/ColorPalette.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/ColorPalette.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/ColorPalette.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Engineering.svg" alt="Settings (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Engineering.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Engineering.svg" alt="Settings (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Engineering.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Settings</strong>
+          <span><code>Launcher.SettingIcon</code> · CommandSetting</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Engineering.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Engineering.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Engineering.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/TestTube.svg" alt="Report Issue (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/TestTube.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/TestTube.svg" alt="Report Issue (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/TestTube.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Report Issue</strong>
+          <span><code>Launcher.ReportIcon</code> · CommandReport</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/TestTube.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/TestTube.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/TestTube.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Sent.svg" alt="Send Feedback (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Sent.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Sent.svg" alt="Send Feedback (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Sent.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Send Feedback</strong>
+          <span><code>Launcher.FeedbackIcon</code> · CommandFeedback</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Sent.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Sent.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Sent.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Reload.svg" alt="Check for Updates (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Reload.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Reload.svg" alt="Check for Updates (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Reload.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Check for Updates</strong>
+          <span><code>Launcher.UpdateIcon</code> · CommandUpdate</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Reload.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Reload.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Reload.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/Exit.svg" alt="Exit (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Exit.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/Exit.svg" alt="Exit (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/Exit.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Exit</strong>
+          <span><code>Launcher.ExitIcon</code> · CommandClose</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/Exit.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/Exit.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/Exit.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/UpdateCheck.svg" alt="App Update Check (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/UpdateCheck.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/UpdateCheck.svg" alt="App Update Check (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/UpdateCheck.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>App Update Check</strong>
+          <span><code>Launcher.UpdateIcon (Dedicated)</code> · CommandUpdate (Dedicated)</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/UpdateCheck.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/UpdateCheck.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/UpdateCheck.ico" download>.ico</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/WallpaperChange.svg" alt="Change Wallpaper (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/WallpaperChange.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/WallpaperChange.svg" alt="Change Wallpaper (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/WallpaperChange.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Change Wallpaper</strong>
+          <span><code>Launcher.WallChangeIcon (Dedicated)</code> · SSSHC.Change (Dedicated)</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/WallpaperChange.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/WallpaperChange.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/WallpaperChange.ico" download>.ico</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section aria-labelledby="social-title">
+    <div class="section-head">
+      <div>
+        <h2 id="social-title">Shared Portal Social Icons (7)</h2>
+        <p>Unified circular Soft Glass coins for <code>Sucrose.Portal/Assets/Social</code> — <code>shared/social/</code></p>
+      </div>
+      <a class="btn" href="shared/social/contact-sheet.png" download="sucrose-social-icons.png">Contact Sheet PNG</a>
+    </div>
+    <div class="tray-menu-grid">
+      
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/Email.svg" alt="Email (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Email.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/Email.svg" alt="Email (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Email.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Email</strong>
+          <span><code>mailto:taiizor@vegalya.com</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/Email.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/Email.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/YouTube.svg" alt="YouTube (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/YouTube.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/YouTube.svg" alt="YouTube (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/YouTube.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>YouTube</strong>
+          <span><code>youtube.com/@iTaiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/YouTube.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/YouTube.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/Facebook.svg" alt="Facebook (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Facebook.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/Facebook.svg" alt="Facebook (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Facebook.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Facebook</strong>
+          <span><code>facebook.com/iTaiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/Facebook.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/Facebook.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/Instagram.svg" alt="Instagram (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Instagram.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/Instagram.svg" alt="Instagram (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Instagram.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Instagram</strong>
+          <span><code>instagram.com/Taiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/Instagram.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/Instagram.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/Twitter.svg" alt="Twitter (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Twitter.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/Twitter.svg" alt="Twitter (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Twitter.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Twitter</strong>
+          <span><code>twitter.com/iTaiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/Twitter.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/Twitter.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/Reddit.svg" alt="Reddit (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Reddit.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/Reddit.svg" alt="Reddit (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/Reddit.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>Reddit</strong>
+          <span><code>reddit.com/user/iTaiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/Reddit.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/Reddit.png" download>64 PNG</a>
+        </div>
+      </div>
+
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/LinkedIn.svg" alt="LinkedIn (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/LinkedIn.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/LinkedIn.svg" alt="LinkedIn (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/LinkedIn.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>LinkedIn</strong>
+          <span><code>linkedin.com/in/Taiizor</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/LinkedIn.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/LinkedIn.png" download>64 PNG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section aria-labelledby="discord-title">
+    <div class="section-head">
+      <div>
+        <h2 id="discord-title">Shared Discord Rich Presence Assets (108)</h2>
+        <p>Theme-independent 512×512 circle-safe vectors — <code id="discord-subpath">shared/discord/animals/</code></p>
+      </div>
+      <a class="btn" id="discord-sheet-dl" href="shared/discord/animals/contact-sheet.png" download="sucrose-discord-animals.png">Contact Sheet PNG</a>
+    </div>
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Discord Rich Presence Categories">
+        
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="dtab-animals"
+          data-discord-cat="animals"
+          aria-controls="discord-panel"
+          aria-selected="true"
+          focusgroupstart
+        >
+          <span class="tab-label">Animals (36)</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="dtab-robots"
+          data-discord-cat="robots"
+          aria-controls="discord-panel"
+          aria-selected="false"
+          
+        >
+          <span class="tab-label">Robots (36)</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="dtab-monsters"
+          data-discord-cat="monsters"
+          aria-controls="discord-panel"
+          aria-selected="false"
+          
+        >
+          <span class="tab-label">Monsters (36)</span>
+        </button>
+      </div>
+    </div>
+    <div id="discord-panel" role="tabpanel" aria-labelledby="dtab-animals" tabindex="0">
+      <div class="panel-surface">
+        <div class="critter-grid" id="discord-critter-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="portal-footer">
+    <span>© 2023–2026 Taiizor · <strong>Sucrose Wallpaper Engine</strong> Brand Assets — All Rights Reserved. No redistribution, derivative branding, or AI training permitted.</span>
+    <a href="LICENSE">Brand License (All Rights Reserved)</a>
+  </footer>
+</div>
+
+<script type="application/json" id="brand-payload">{"meta":{"defaultTheme":"01-satin-spectrum","iconBaseName":"sucrose","brandName":"Sucrose","productName":"Sucrose Wallpaper Engine","subtitle":"Wallpaper Engine","emblemName":"Kinetic Notch","tagline":"Brings your desktop to life","platforms":["Windows","macOS","Linux"],"version":"2.0.0"},"portalConfig":{"defaultSlug":"01-satin-spectrum","iconBase":"sucrose","cssVarPrefix":"sucrose","bannerSocialName":"banner-1280x640.png","bannerHeroName":"banner-1920x1080.png","badgeLocales":[{"code":"en-GB","label":"English (UK)","providers":["github","microsoft"]},{"code":"ja-JP","label":"Japanese","providers":["github","microsoft"]},{"code":"tr-TR","label":"Turkish","providers":["github","microsoft"]},{"code":"zh-CN","label":"Chinese (Simplified)","providers":["github","microsoft"]}],"badgeModes":["dark","light"]},"themes":[{"index":1,"slug":"01-satin-spectrum","id":"satin-spectrum","name":"Satin Spectrum","role":"Primary Brand Default","description":"Balanced satin spectrum pairing sky cobalt, fresh mint, and warm amber-coral.","arms":[["#6BC4F6","#4472DF"],["#7BE3C4","#3ABA98"],["#F5C466","#E27E66"]],"core":"#6BC4F6","tileBg":["#1B2030","#10131D"],"accent":"#4472DF","accentLight":"#6BC4F6"},{"index":2,"slug":"02-ocean-mint","id":"ocean-mint","name":"Ocean & Mint","role":"Cool Hydro Variant","description":"Cool aquatic spectrum blending sapphire blue, cyan sky, and deep teal mint.","arms":[["#60A5FA","#2563EB"],["#38BDF8","#0284C7"],["#34D399","#0D9488"]],"core":"#38BDF8","tileBg":["#151D2E","#0B101C"],"accent":"#0284C7","accentLight":"#38BDF8"},{"index":3,"slug":"03-prism-vivid","id":"prism-vivid","name":"Prism Vivid","role":"High-Energy Primary Triad","description":"Energetic primary triad contrasting electric blue, sunlit gold, and crimson coral.","arms":[["#38BDF8","#1D4ED8"],["#FCD34D","#F59E0B"],["#FB7185","#E11D48"]],"core":"#38BDF8","tileBg":["#1A1D2B","#0E1019"],"accent":"#1D4ED8","accentLight":"#38BDF8"},{"index":4,"slug":"04-sunrise-warm","id":"sunrise-warm","name":"Sunrise Warm","role":"Warm Atmospheric Variant","description":"Warm sunset harmony merging amber orange, magenta rose, and deep violet.","arms":[["#FBBF24","#EA580C"],["#FB7185","#DB2777"],["#A78BFA","#6D28D9"]],"core":"#FBBF24","tileBg":["#20192B","#110D19"],"accent":"#DB2777","accentLight":"#FBBF24"},{"index":5,"slug":"05-aurora-nordic","id":"aurora-nordic","name":"Aurora Nordic","role":"Nordic Polar Variant","description":"Glacial turquoise, cobalt indigo, and soft periwinkle inspired by northern lights.","arms":[["#5EEAD4","#0F766E"],["#60A5FA","#2563EB"],["#A5B4FC","#4F46E5"]],"core":"#5EEAD4","tileBg":["#131B2B","#0A0F19"],"accent":"#2563EB","accentLight":"#5EEAD4"},{"index":6,"slug":"06-sucrose-classic","id":"sucrose-classic","name":"Sucrose Classic","role":"Heritage Vivid Tribute","description":"Sky blue, fresh leaf green, and bright sun gold honoring classic Sucrose roots.","arms":[["#38BDF8","#2563EB"],["#4ADE80","#16A34A"],["#FDE047","#EAB308"]],"core":"#4ADE80","tileBg":["#171E2C","#0D121B"],"accent":"#16A34A","accentLight":"#4ADE80"},{"index":7,"slug":"07-slate-ice","id":"slate-ice","name":"Slate Ice","role":"Minimal Monochrome-Accent","description":"Architectural enterprise tone pairing ice blue, silver frost, and dark slate.","arms":[["#38BDF8","#0284C7"],["#E2E8F0","#94A3B8"],["#64748B","#334155"]],"core":"#38BDF8","tileBg":["#181B24","#0C0E14"],"accent":"#0284C7","accentLight":"#E2E8F0"},{"index":8,"slug":"08-pastel-silk","id":"pastel-silk","name":"Pastel Silk","role":"Soft Aesthetic Variant","description":"Silky pastel refraction uniting periwinkle blue, sage mint, and peach rose.","arms":[["#93C5FD","#6366F1"],["#86EFAC","#34D399"],["#FDBA74","#F472B6"]],"core":"#93C5FD","tileBg":["#1E2030","#11131E"],"accent":"#6366F1","accentLight":"#93C5FD"},{"index":9,"slug":"09-royal-gold","id":"royal-gold","name":"Royal Gold","role":"Deep Dark Edition","description":"Deep sapphire blue, rich emerald teal, and champagne gold tuned for dark UI.","arms":[["#60A5FA","#1E40AF"],["#2DD4BF","#0F766E"],["#FCD34D","#D97706"]],"core":"#FCD34D","tileBg":["#141828","#0A0D18"],"accent":"#D97706","accentLight":"#FCD34D"}],"svgs":{"01-satin-spectrum":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-satin-spectrum-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#6BC4F6\"/>\u003cstop offset=\"1\" stop-color=\"#4472DF\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-satin-spectrum-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-satin-spectrum-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#7BE3C4\"/>\u003cstop offset=\"1\" stop-color=\"#3ABA98\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-satin-spectrum-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-satin-spectrum-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#F5C466\"/>\u003cstop offset=\"1\" stop-color=\"#E27E66\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-satin-spectrum-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-satin-spectrum-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-satin-spectrum-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-satin-spectrum-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-satin-spectrum-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-satin-spectrum-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","02-ocean-mint":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-ocean-mint-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#60A5FA\"/>\u003cstop offset=\"1\" stop-color=\"#2563EB\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-ocean-mint-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-ocean-mint-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#38BDF8\"/>\u003cstop offset=\"1\" stop-color=\"#0284C7\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-ocean-mint-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-ocean-mint-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#34D399\"/>\u003cstop offset=\"1\" stop-color=\"#0D9488\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-ocean-mint-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-ocean-mint-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-ocean-mint-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-ocean-mint-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-ocean-mint-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-ocean-mint-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","03-prism-vivid":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-prism-vivid-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#38BDF8\"/>\u003cstop offset=\"1\" stop-color=\"#1D4ED8\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-prism-vivid-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-prism-vivid-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#FCD34D\"/>\u003cstop offset=\"1\" stop-color=\"#F59E0B\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-prism-vivid-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-prism-vivid-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#FB7185\"/>\u003cstop offset=\"1\" stop-color=\"#E11D48\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-prism-vivid-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-prism-vivid-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-prism-vivid-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-prism-vivid-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-prism-vivid-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-prism-vivid-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","04-sunrise-warm":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-sunrise-warm-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#FBBF24\"/>\u003cstop offset=\"1\" stop-color=\"#EA580C\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sunrise-warm-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-sunrise-warm-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#FB7185\"/>\u003cstop offset=\"1\" stop-color=\"#DB2777\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sunrise-warm-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-sunrise-warm-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#A78BFA\"/>\u003cstop offset=\"1\" stop-color=\"#6D28D9\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sunrise-warm-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-sunrise-warm-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-sunrise-warm-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-sunrise-warm-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-sunrise-warm-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sunrise-warm-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","05-aurora-nordic":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-aurora-nordic-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#5EEAD4\"/>\u003cstop offset=\"1\" stop-color=\"#0F766E\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-aurora-nordic-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-aurora-nordic-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#60A5FA\"/>\u003cstop offset=\"1\" stop-color=\"#2563EB\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-aurora-nordic-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-aurora-nordic-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#A5B4FC\"/>\u003cstop offset=\"1\" stop-color=\"#4F46E5\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-aurora-nordic-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-aurora-nordic-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-aurora-nordic-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-aurora-nordic-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-aurora-nordic-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-aurora-nordic-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","06-sucrose-classic":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-sucrose-classic-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#38BDF8\"/>\u003cstop offset=\"1\" stop-color=\"#2563EB\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sucrose-classic-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-sucrose-classic-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#4ADE80\"/>\u003cstop offset=\"1\" stop-color=\"#16A34A\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sucrose-classic-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-sucrose-classic-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#FDE047\"/>\u003cstop offset=\"1\" stop-color=\"#EAB308\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-sucrose-classic-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-sucrose-classic-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-sucrose-classic-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-sucrose-classic-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-sucrose-classic-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-sucrose-classic-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","07-slate-ice":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-slate-ice-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#38BDF8\"/>\u003cstop offset=\"1\" stop-color=\"#0284C7\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-slate-ice-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-slate-ice-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#E2E8F0\"/>\u003cstop offset=\"1\" stop-color=\"#94A3B8\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-slate-ice-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-slate-ice-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#64748B\"/>\u003cstop offset=\"1\" stop-color=\"#334155\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-slate-ice-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-slate-ice-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-slate-ice-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-slate-ice-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-slate-ice-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-slate-ice-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","08-pastel-silk":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-pastel-silk-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#93C5FD\"/>\u003cstop offset=\"1\" stop-color=\"#6366F1\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-pastel-silk-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-pastel-silk-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#86EFAC\"/>\u003cstop offset=\"1\" stop-color=\"#34D399\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-pastel-silk-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-pastel-silk-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#FDBA74\"/>\u003cstop offset=\"1\" stop-color=\"#F472B6\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-pastel-silk-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-pastel-silk-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-pastel-silk-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-pastel-silk-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-pastel-silk-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-pastel-silk-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n","09-royal-gold":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003clinearGradient id=\"sucrose-royal-gold-mark-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"-216.51\" x2=\"125\" y2=\"216.51\">\u003cstop offset=\"0\" stop-color=\"#60A5FA\"/>\u003cstop offset=\"1\" stop-color=\"#1E40AF\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-royal-gold-mark-c0\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-royal-gold-mark-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"250\" y1=\"0\" x2=\"-250\" y2=\"0\">\u003cstop offset=\"0\" stop-color=\"#2DD4BF\"/>\u003cstop offset=\"1\" stop-color=\"#0F766E\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-royal-gold-mark-c1\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\"/>\u003c/clipPath>\u003clinearGradient id=\"sucrose-royal-gold-mark-g2\" gradientUnits=\"userSpaceOnUse\" x1=\"-125\" y1=\"216.51\" x2=\"125\" y2=\"-216.51\">\u003cstop offset=\"0\" stop-color=\"#FCD34D\"/>\u003cstop offset=\"1\" stop-color=\"#D97706\"/>\u003c/linearGradient>\u003cclipPath id=\"sucrose-royal-gold-mark-c2\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\"/>\u003c/clipPath>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.06)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-royal-gold-mark-g0)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"url(#sucrose-royal-gold-mark-g1)\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"url(#sucrose-royal-gold-mark-g2)\"/>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"url(#sucrose-royal-gold-mark-g0)\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c0)\">\u003cg transform=\"translate(-8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c1)\">\u003cg transform=\"translate(0 -10)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c2)\">\u003cg transform=\"translate(8.66 5)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#0B1024\" fill-opacity=\"0.18\"/>\u003c/g>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c0)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c1)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003cg clip-path=\"url(#sucrose-royal-gold-mark-c2)\">\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.46\" stroke-width=\"6\"/>\u003c/g>\u003c/g>\n\u003c/svg>\n"},"mono":{"current":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003cmask id=\"sucrose-mono-mo\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#000\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\"/>\u003c/mask>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.19)\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"currentColor\" mask=\"url(#sucrose-mono-mo)\"/>\u003c/g>\n\u003c/svg>\n","dark":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003cmask id=\"sucrose-mono-dark-mo\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#000\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\"/>\u003c/mask>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.19)\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#0F172A\" mask=\"url(#sucrose-mono-dark-mo)\"/>\u003c/g>\n\u003c/svg>\n","light":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003cmask id=\"sucrose-mono-light-mo\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#000\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\"/>\u003c/mask>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.19)\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#FFFFFF\" mask=\"url(#sucrose-mono-light-mo)\"/>\u003c/g>\n\u003c/svg>\n","paused":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n\u003cdefs>\n\u003cmask id=\"sucrose-mono-paused-mo\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#000\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(0)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(120)\" fill=\"#fff\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"32\"/>\u003cpath d=\"M-168.55 117.78C-227.45 117.78 -266.03 69.05 -235.57 14.22L-64.98 -282.28C-26.4 -349.29 62.95 -349.29 101.54 -282.28L199.02 -113.72C164.49 -154.34 113.72 -164.49 62.95 -160.43L-97.48 117.78Z\" transform=\"rotate(240)\" fill=\"#fff\"/>\u003c/mask>\n\u003c/defs>\n\u003cg transform=\"translate(512 548) scale(1.19)\">\u003crect x=\"-512\" y=\"-512\" width=\"1024\" height=\"1024\" fill=\"#64748B\" fill-opacity=\"0.85\" mask=\"url(#sucrose-mono-paused-mo)\"/>\u003c/g>\n\u003c/svg>\n"},"discordCategories":[{"id":"animals","label":"Animals","subPath":"shared/discord/animals","dlName":"sucrose-discord-animals.png","items":[{"id":"cat-1","species":"cat","label":"Astro Cat","eyeStyle":"normal","helmet":true},{"id":"cat-2","species":"cat","label":"DJ Cat","eyeStyle":"wink","hat":"headphones","note":true,"furStops":["#FFFBEB","#CBD5E1"],"earDark":"#475569","tux":true},{"id":"cat-3","species":"cat","label":"Sleepy Cat","eyeStyle":"sleepy","hat":"nightcap","zzz":true,"furStops":["#E2E8F0","#94A3B8"],"earDark":"#64748B"},{"id":"cat-4","species":"cat","label":"Dev Laptop Cat","eyeStyle":"glasses","prop":"laptop","furStops":["#FDE68A","#FB923C"],"earDark":"#EA580C"},{"id":"axolotl-1","species":"axolotl","label":"Sakura Axolotl","eyeStyle":"normal","headStops":["#FFE4E6","#FDA4AF"],"gillStops":["#FB7185","#A855F7"],"bodyFill":"#FB7185"},{"id":"axolotl-2","species":"axolotl","label":"Boba Axolotl","eyeStyle":"happy","prop":"boba","headStops":["#F3E8FF","#D8B4FE"],"gillStops":["#C084FC","#6366F1"],"bodyFill":"#A855F7"},{"id":"axolotl-3","species":"axolotl","label":"Royal Axolotl","eyeStyle":"normal","hat":"crown","headStops":["#FFEDD5","#FDBA74"],"gillStops":["#FB7185","#F59E0B"],"bodyFill":"#FB923C"},{"id":"axolotl-4","species":"axolotl","label":"Star Axolotl","eyeStyle":"wink","prop":"star","headStops":["#CCFBF1","#5EEAD4"],"gillStops":["#38BDF8","#0D9488"],"bodyFill":"#14B8A6"},{"id":"fox-1","species":"fox","label":"Cozy Fox","eyeStyle":"normal","scarf":["#38BDF8","#0D9488"],"furStops":["#FDBA74","#EA580C"],"earOuter":"#9A3412"},{"id":"fox-2","species":"fox","label":"Arctic Beanie Fox","eyeStyle":"happy","hat":"beanie","furStops":["#F8FAFC","#CBD5E1"],"earOuter":"#94A3B8","cheekColor":"#FFFFFF"},{"id":"fox-3","species":"fox","label":"Neon Shade Fox","eyeStyle":"shades","furStops":["#FDE047","#F97316"],"earOuter":"#C2410C"},{"id":"fox-4","species":"fox","label":"Cafe Fox","eyeStyle":"normal","prop":"coffee","furStops":["#FDBA74","#DC2626"],"earOuter":"#991B1B"},{"id":"frog-1","species":"frog","label":"Mushroom Frog","eyeStyle":"normal","hat":"mushroom","bodyStops":["#6EE7B7","#10B981"]},{"id":"frog-2","species":"frog","label":"King Frog","eyeStyle":"happy","hat":"crown","bodyStops":["#4ADE80","#16A34A"]},{"id":"frog-3","species":"frog","label":"Wizard Frog","eyeStyle":"normal","hat":"wizard","prop":"wand","bodyStops":["#5EEAD4","#0F766E"]},{"id":"frog-4","species":"frog","label":"Chill Frog","eyeStyle":"shades","prop":"coffee","bodyStops":["#86EFAC","#22C55E"]},{"id":"panda-1","species":"panda","label":"Bamboo Panda","eyeStyle":"happy","prop":"bamboo"},{"id":"panda-2","species":"panda","label":"Artist Panda","eyeStyle":"wink","hat":"beret"},{"id":"panda-3","species":"panda","label":"Cyber Red Panda","eyeStyle":"vr","redPanda":true},{"id":"panda-4","species":"panda","label":"Sleepy Panda","eyeStyle":"sleepy","scarf":["#A78BFA","#6366F1"],"zzz":true},{"id":"penguin-1","species":"penguin","label":"Cozy Penguin","eyeStyle":"normal","scarf":["#FB7185","#E11D48"]},{"id":"penguin-2","species":"penguin","label":"Music Penguin","eyeStyle":"happy","hat":"headphones","note":true},{"id":"penguin-3","species":"penguin","label":"Winter Penguin","eyeStyle":"wink","hat":"beanie","prop":"fish"},{"id":"penguin-4","species":"penguin","label":"Cool King Penguin","eyeStyle":"shades","hat":"crown"},{"id":"bunny-1","species":"bunny","label":"Carrot Bunny","eyeStyle":"normal","prop":"carrot","furStops":["#FFFFFF","#E2E8F0"]},{"id":"bunny-2","species":"bunny","label":"Sakura Bunny","eyeStyle":"happy","hat":"flowers","furStops":["#FFF1F2","#FBCFE8"]},{"id":"bunny-3","species":"bunny","label":"Lunar Bunny","eyeStyle":"normal","helmet":true,"furStops":["#E0E7FF","#A5B4FC"]},{"id":"bunny-4","species":"bunny","label":"Gamer Lop Bunny","eyeStyle":"wink","earLop":true,"prop":"gamepad","furStops":["#FFEDD5","#FDBA74"]},{"id":"shiba-1","species":"shiba","label":"Heart Shiba","eyeStyle":"happy","prop":"heart"},{"id":"shiba-2","species":"shiba","label":"Detective Shiba","eyeStyle":"glasses","hat":"detective"},{"id":"shiba-3","species":"shiba","label":"Gamer Shiba","eyeStyle":"wink","hat":"headphones","prop":"gamepad"},{"id":"shiba-4","species":"shiba","label":"Winter Shiba","eyeStyle":"normal","scarf":["#6BC4F6","#4472DF"],"hat":"beanie"},{"id":"owl-1","species":"owl","label":"Scholar Owl","eyeStyle":"glasses","prop":"book","bodyStops":["#6366F1","#312E81"],"bellyColor":"#E0E7FF"},{"id":"owl-2","species":"owl","label":"Wizard Owl","eyeStyle":"normal","hat":"wizard","prop":"wand","bodyStops":["#A855F7","#581C87"],"bellyColor":"#F3E8FF"},{"id":"owl-3","species":"owl","label":"Midnight Coffee Owl","eyeStyle":"wink","prop":"coffee","bodyStops":["#B45309","#78350F"],"bellyColor":"#FEF3C7"},{"id":"owl-4","species":"owl","label":"Sleepy Owlet","eyeStyle":"sleepy","zzz":true,"bodyStops":["#38BDF8","#1D4ED8"],"bellyColor":"#E0F2FE"}]},{"id":"robots","label":"Robots","subPath":"shared/discord/robots","dlName":"sucrose-discord-robots.png","items":[{"id":"cyber-bot-1","species":"cyber-bot","label":"Classic Cyber Bot","expr":"pill","orb":"#3ABA98"},{"id":"cyber-bot-2","species":"cyber-bot","label":"Love Heart Bot","expr":"love","heart":true,"chassis":["#FFF1F2","#FDA4AF"],"ear":["#FB7185","#DB2777"],"orb":"#F43F5E"},{"id":"cyber-bot-3","species":"cyber-bot","label":"DJ Glitch Bot","expr":"eq","chassis":["#CBD5E1","#475569"],"ear":["#38BDF8","#A855F7"],"orb":"#6BC4F6","led":["#38BDF8","#A855F7"]},{"id":"cyber-bot-4","species":"cyber-bot","label":"Standby Bot","expr":"sleepy","zzz":true,"chassis":["#E0E7FF","#94A3B8"],"ear":["#818CF8","#4F46E5"],"orb":"#F5C466"},{"id":"neko-bot-1","species":"neko-bot","label":"Mint Neko Bot","expr":"pill","earGlow":["#7BE3C4","#38BDF8"],"led":["#7BE3C4","#6BC4F6"]},{"id":"neko-bot-2","species":"neko-bot","label":"Sakura Neko Bot","expr":"wink","chassis":["#FFF1F2","#FBCFE8"],"earGlow":["#FB7185","#A855F7"],"led":["#FDA4AF","#F472B6"]},{"id":"neko-bot-3","species":"neko-bot","label":"Gamer Neko Bot","expr":"happy","prop":"gamepad","chassis":["#E2E8F0","#64748B"],"earGlow":["#38BDF8","#6366F1"]},{"id":"neko-bot-4","species":"neko-bot","label":"Laptop Neko Bot","expr":"pill","prop":"laptop","earGlow":["#FDE047","#F59E0B"]},{"id":"crt-bot-1","species":"crt-bot","label":"Retro Pixel CRT","expr":"happy","accent":"#38BDF8"},{"id":"crt-bot-2","species":"crt-bot","label":"Sunset Synth CRT","expr":"shades","chassis":["#FEF3C7","#FDBA74"],"accent":"#F43F5E","led":["#FB7185","#FDE047"]},{"id":"crt-bot-3","species":"crt-bot","label":"Cafe Coder CRT","expr":"wink","prop":"coffee","chassis":["#E0E7FF","#94A3B8"],"accent":"#7BE3C4"},{"id":"crt-bot-4","species":"crt-bot","label":"Wizard Holo CRT","expr":"pill","hat":"wizard","prop":"wand","chassis":["#F3E8FF","#A78BFA"],"accent":"#A855F7"},{"id":"astro-bot-1","species":"astro-bot","label":"Bubble EVA Bot","expr":"pill"},{"id":"astro-bot-2","species":"astro-bot","label":"Jetpack Bot","expr":"happy","jet":true,"shell":["#FFEDD5","#94A3B8"],"ring":["#F59E0B","#FB7185"]},{"id":"astro-bot-3","species":"astro-bot","label":"Cyclops Radar Bot","expr":"cyclops","radar":true,"shell":["#E0F2FE","#475569"]},{"id":"astro-bot-4","species":"astro-bot","label":"Halo King Bot","expr":"wink","halo":true,"hat":"crown","shell":["#F1F5F9","#6366F1"]},{"id":"sprout-bot-1","species":"sprout-bot","label":"Leaf Sprout Bot","expr":"happy","chassis":["#ECFDF5","#86EFAC"],"led":["#4ADE80","#2DD4BF"]},{"id":"sprout-bot-2","species":"sprout-bot","label":"Toadstool Bot","expr":"pill","hat":"mushroom","chassis":["#FFF1F2","#CBD5E1"]},{"id":"sprout-bot-3","species":"sprout-bot","label":"Sakura Bloom Bot","expr":"love","hat":"flowers","chassis":["#FDF2F8","#CBD5E1"]},{"id":"sprout-bot-4","species":"sprout-bot","label":"Tea Time Bot","expr":"wink","prop":"coffee","chassis":["#CCFBF1","#64748B"],"led":["#5EEAD4","#38BDF8"]},{"id":"music-bot-1","species":"music-bot","label":"Boombox EQ Bot","expr":"eq","note":true},{"id":"music-bot-2","species":"music-bot","label":"Propeller Chibi Bot","expr":"happy","propeller":true,"chassis":["#FEF9C3","#94A3B8"],"spk":["#38BDF8","#FB7185"]},{"id":"music-bot-3","species":"music-bot","label":"Prism Core Bot","expr":"pill","prism":true,"chassis":["#CBD5E1","#334155"],"spk":["#6BC4F6","#7BE3C4"]},{"id":"music-bot-4","species":"music-bot","label":"Winter Beanie Bot","expr":"wink","hat":"beanie","scarf":["#FB7185","#E11D48"]},{"id":"mech-bot-1","species":"mech-bot","label":"Cobalt Mecha Bot","expr":"pill"},{"id":"mech-bot-2","species":"mech-bot","label":"Crimson Striker Bot","expr":"shades","armor":["#FCA5A5","#991B1B"],"fin":["#FDE047","#F59E0B"],"led":["#FB7185","#FDE047"]},{"id":"mech-bot-3","species":"mech-bot","label":"Gamer Mecha Bot","expr":"happy","prop":"gamepad","armor":["#E2E8F0","#334155"],"fin":["#7BE3C4","#0D9488"],"led":["#4ADE80","#38BDF8"]},{"id":"mech-bot-4","species":"mech-bot","label":"Standby Mecha Bot","expr":"sleepy","zzz":true,"armor":["#E0E7FF","#475569"],"fin":["#A78BFA","#6366F1"]},{"id":"dino-bot-1","species":"dino-bot","label":"Mint Dino Bot","expr":"happy"},{"id":"dino-bot-2","species":"dino-bot","label":"Lava Mech Dino","expr":"wink","prop":"star","chassis":["#FDBA74","#C2410C"],"ridge":["#FDE047","#E11D48"],"led":["#FDE047","#FB7185"]},{"id":"dino-bot-3","species":"dino-bot","label":"Arcade EQ Dino","expr":"eq","hat":"headphones","chassis":["#E0E7FF","#4F46E5"],"ridge":["#6BC4F6","#7BE3C4"]},{"id":"dino-bot-4","species":"dino-bot","label":"Sleepy Dino Bot","expr":"sleepy","hat":"nightcap","zzz":true,"chassis":["#F3E8FF","#7E22CE"]},{"id":"pixel-bot-1","species":"pixel-bot","label":"Pocket Arcade Bot","expr":"pill"},{"id":"pixel-bot-2","species":"pixel-bot","label":"Crown Arcade Bot","expr":"happy","hat":"crown","shell":["#FEF3C7","#D97706"],"btn":"#FB7185"},{"id":"pixel-bot-3","species":"pixel-bot","label":"Boba Pocket Bot","expr":"love","prop":"boba","shell":["#F3E8FF","#7C3AED"]},{"id":"pixel-bot-4","species":"pixel-bot","label":"Dev Pocket Bot","expr":"wink","prop":"coffee","shell":["#E2E8F0","#334155"]}]},{"id":"monsters","label":"Monsters","subPath":"shared/discord/monsters","dlName":"sucrose-discord-monsters.png","items":[{"id":"cyclops-1","species":"cyclops","label":"Happy Cyclops","eyeStyle":"normal"},{"id":"cyclops-2","species":"cyclops","label":"Wizard Cyclops","eyeStyle":"normal","hat":"wizard","prop":"wand","bodyStops":["#5EEAD4","#0F766E"],"irisColor":"#A855F7"},{"id":"cyclops-3","species":"cyclops","label":"Gamer Cyclops","eyeStyle":"normal","hat":"headphones","prop":"gamepad","bodyStops":["#86EFAC","#15803D"],"irisColor":"#F59E0B"},{"id":"cyclops-4","species":"cyclops","label":"Sleepy Cyclops","eyeStyle":"sleepy","hat":"nightcap","zzz":true,"bodyStops":["#A7F3D0","#0D9488"]},{"id":"horn-1","species":"horn","label":"Cozy Plum Yeti","eyeStyle":"normal","scarf":["#38BDF8","#0D9488"]},{"id":"horn-2","species":"horn","label":"Snow Beanie Yeti","eyeStyle":"happy","hat":"beanie","furStops":["#BAE6FD","#0284C7"],"belly":"#F8FAFC"},{"id":"horn-3","species":"horn","label":"Cafe Horn Monster","eyeStyle":"wink","prop":"coffee","furStops":["#FDA4AF","#BE123C"],"belly":"#FFF1F2"},{"id":"horn-4","species":"horn","label":"King Yeti Monster","eyeStyle":"normal","hat":"crown","furStops":["#FDBA74","#B45309"],"belly":"#FFFBEB"},{"id":"slime-1","species":"slime","label":"Satin Prism Slime","eyeStyle":"normal","prismCore":true},{"id":"slime-2","species":"slime","label":"Sakura Boba Slime","eyeStyle":"happy","prop":"boba","jellyStops":["#FDA4AF","#E11D48"]},{"id":"slime-3","species":"slime","label":"Mushroom Slime","eyeStyle":"wink","hat":"mushroom","jellyStops":["#5EEAD4","#0D9488"]},{"id":"slime-4","species":"slime","label":"Starlight Slime","eyeStyle":"normal","prop":"star","jellyStops":["#C4B5FD","#6D28D9"]},{"id":"ghost-1","species":"ghost","label":"Cozy Boo Ghost","eyeStyle":"normal","prop":"heart"},{"id":"ghost-2","species":"ghost","label":"Gamer Ghost","eyeStyle":"shades","prop":"gamepad","sheetStops":["#CCFBF1","#5EEAD4"]},{"id":"ghost-3","species":"ghost","label":"Wizard Ghost","eyeStyle":"happy","hat":"wizard","prop":"wand","sheetStops":["#F3E8FF","#C4B5FD"]},{"id":"ghost-4","species":"ghost","label":"Dev Laptop Ghost","eyeStyle":"wink","prop":"laptop","sheetStops":["#E0F2FE","#93C5FD"]},{"id":"tentacle-1","species":"tentacle","label":"Coral Kraken","eyeStyle":"happy"},{"id":"tentacle-2","species":"tentacle","label":"DJ Octo Monster","eyeStyle":"wink","hat":"headphones","octoStops":["#A78BFA","#6D28D9"]},{"id":"tentacle-3","species":"tentacle","label":"Royal Kraken","eyeStyle":"normal","hat":"crown","octoStops":["#5EEAD4","#0F766E"]},{"id":"tentacle-4","species":"tentacle","label":"Cafe Kraken","eyeStyle":"normal","prop":"coffee","octoStops":["#FDBA74","#EA580C"]},{"id":"triclops-1","species":"triclops","label":"Cosmic Triclops","eyeStyle":"normal"},{"id":"triclops-2","species":"triclops","label":"Astro Triclops","eyeStyle":"normal","helmet":true,"bodyStops":["#5EEAD4","#0D9488"]},{"id":"triclops-3","species":"triclops","label":"Sakura Triclops","eyeStyle":"happy","hat":"flowers","bodyStops":["#FDA4AF","#DB2777"]},{"id":"triclops-4","species":"triclops","label":"Sleepy Triclops","eyeStyle":"sleepy","zzz":true,"bodyStops":["#A5B4FC","#4338CA"]},{"id":"golem-1","species":"golem","label":"Prism Golem","expr":"pill"},{"id":"golem-2","species":"golem","label":"Amethyst Golem","expr":"happy","stone":["#DDD6FE","#5B21B6"],"crystal":["#F472B6","#A855F7"]},{"id":"golem-3","species":"golem","label":"Moss Sprout Golem","expr":"wink","hat":"sprout","stone":["#D6D3D1","#57534E"],"crystal":["#4ADE80","#22C55E"]},{"id":"golem-4","species":"golem","label":"Magma Cafe Golem","expr":"pill","prop":"coffee","stone":["#64748B","#1E293B"],"crystal":["#F59E0B","#EF4444"]},{"id":"imp-1","species":"imp","label":"Ruby Baby Dragon","eyeStyle":"happy"},{"id":"imp-2","species":"imp","label":"Sky Dragon Imp","eyeStyle":"normal","prop":"star","bodyStops":["#6BC4F6","#2563EB"],"wing":"#38BDF8","belly":"#E0F2FE"},{"id":"imp-3","species":"imp","label":"Artist Imp","eyeStyle":"wink","hat":"beret","bodyStops":["#F472B6","#9D174D"],"wing":"#C084FC","belly":"#FCE7F3"},{"id":"imp-4","species":"imp","label":"Gamer Imp","eyeStyle":"shades","prop":"gamepad","bodyStops":["#818CF8","#4338CA"],"wing":"#6366F1","belly":"#E0E7FF"},{"id":"puff-1","species":"puff","label":"Sunny Cloud Puff","eyeStyle":"happy"},{"id":"puff-2","species":"puff","label":"Spark Nimbus Puff","eyeStyle":"shades","horns":true,"puffStops":["#A78BFA","#4F46E5"]},{"id":"puff-3","species":"puff","label":"Cotton Candy Puff","eyeStyle":"normal","scarf":["#38BDF8","#0D9488"],"puffStops":["#FBCFE8","#EC4899"]},{"id":"puff-4","species":"puff","label":"Sleepy Cloud Puff","eyeStyle":"sleepy","zzz":true,"puffStops":["#BAE6FD","#3B82F6"]}]}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('brand-payload').textContent);
+const tabs = [...document.querySelectorAll('[data-theme-slug]')];
+const discordTabs = [...document.querySelectorAll('[data-discord-cat]')];
+const quickCards = [...document.querySelectorAll('[data-jump-theme]')];
+const panel = document.getElementById('active-panel');
+let activeSlug = DATA.portalConfig.defaultSlug;
+let activeLocale = DATA.portalConfig.badgeLocales[0]?.code || 'en-GB';
+let activeDiscordCat = DATA.discordCategories[0]?.id || 'animals';
+
+function renderDiscordCategory(catId) {
+  const cat = DATA.discordCategories.find(c => c.id === catId) || DATA.discordCategories[0];
+  if (!cat) return;
+  activeDiscordCat = cat.id;
+
+  const gridEl = document.getElementById('discord-critter-grid');
+  const panelEl = document.getElementById('discord-panel');
+  const subPathEl = document.getElementById('discord-subpath');
+  const sheetDlEl = document.getElementById('discord-sheet-dl');
+  if (panelEl) panelEl.setAttribute('aria-labelledby', 'dtab-' + cat.id);
+  if (subPathEl) subPathEl.textContent = cat.subPath + '/';
+  if (sheetDlEl) {
+    sheetDlEl.href = cat.subPath + '/contact-sheet.png';
+    sheetDlEl.download = cat.dlName;
+  }
+
+  if (gridEl) {
+    gridEl.replaceChildren(...cat.items.map(c => {
+      const card = document.createElement('div');
+      card.className = 'critter-card';
+
+      const prev = document.createElement('div');
+      prev.className = 'critter-preview';
+      const img = document.createElement('img');
+      img.src = cat.subPath + '/svg/' + c.id + '.svg';
+      img.alt = c.label;
+      img.width = 84;
+      img.height = 84;
+      img.loading = 'lazy';
+      prev.append(img);
+
+      const title = document.createElement('strong');
+      title.textContent = c.label;
+      const code = document.createElement('code');
+      code.textContent = c.id + '.png';
+
+      const links = document.createElement('div');
+      links.className = 'dl-links';
+      const aSvg = document.createElement('a');
+      aSvg.className = 'dl-chip';
+      aSvg.href = cat.subPath + '/svg/' + c.id + '.svg';
+      aSvg.download = '';
+      aSvg.textContent = 'SVG';
+
+      const aPng = document.createElement('a');
+      aPng.className = 'dl-chip';
+      aPng.href = cat.subPath + '/png/' + c.id + '.png';
+      aPng.download = '';
+      aPng.textContent = '512 PNG';
+
+      links.append(aSvg, aPng);
+      card.append(prev, title, code, links);
+      return card;
+    }));
+  }
+
+  for (const tab of discordTabs) {
+    const isSel = tab.dataset.discordCat === cat.id;
+    tab.setAttribute('aria-selected', String(isSel));
+    tab.toggleAttribute('focusgroupstart', isSel);
+  }
+}
+
+function renderBadges(slug, localeCode) {
+  const cfg = DATA.portalConfig;
+  const locObj = cfg.badgeLocales.find(l => l.code === localeCode) || cfg.badgeLocales[0];
+  if (!locObj) return;
+  activeLocale = locObj.code;
+
+  const pillsEl = document.getElementById('badge-locales');
+  pillsEl.replaceChildren(...cfg.badgeLocales.map(l => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'locale-pill';
+    btn.setAttribute('aria-pressed', String(l.code === activeLocale));
+    btn.textContent = l.code + ' · ' + l.label;
+    btn.addEventListener('click', () => renderBadges(activeSlug, l.code));
+    return btn;
+  }));
+
+  const stagesEl = document.getElementById('p-badges');
+  const modes = cfg.badgeModes || ['dark', 'light'];
+  stagesEl.replaceChildren(...modes.map(mode => {
+    const stage = document.createElement('div');
+    stage.className = 'badge-stage ' + (mode === 'dark' ? 'stage-dark badge-stage-dark' : 'stage-light badge-stage-light');
+    const stTitle = document.createElement('div');
+    stTitle.className = 'stage-title';
+    const locSpan = document.createElement('span');
+    locSpan.className = 'locale-code';
+    locSpan.textContent = locObj.code;
+    stTitle.append((mode === 'dark' ? 'Dark Mode' : 'Light Mode') + ' · ', locSpan);
+    stage.append(stTitle);
+
+    for (const pid of locObj.providers) {
+      const stem = pid + '-' + locObj.code + '-' + mode;
+      const svgPath = 'brands/' + slug + '/badges/svg/' + stem + '.svg';
+      const pngPath = 'brands/' + slug + '/badges/png/' + stem + '.png';
+
+      const item = document.createElement('div');
+      item.className = 'badge-item';
+      const img = document.createElement('img');
+      img.src = svgPath;
+      img.alt = pid + ' badge (' + locObj.code + ', ' + mode + ')';
+      img.width = 260;
+
+      const row = document.createElement('div');
+      row.className = 'dl-links';
+      const aSvg = document.createElement('a');
+      aSvg.className = 'dl-chip';
+      aSvg.href = svgPath;
+      aSvg.download = '';
+      aSvg.textContent = stem + '.svg';
+
+      const aPng = document.createElement('a');
+      aPng.className = 'dl-chip';
+      aPng.href = pngPath;
+      aPng.download = '';
+      aPng.textContent = stem + '.png';
+
+      row.append(aSvg, aPng);
+      item.append(img, row);
+      stage.append(item);
+    }
+    return stage;
+  }));
+}
+
+function renderTheme(slug) {
+  const theme = DATA.themes.find(t => t.slug === slug);
+  if (!theme) return;
+  activeSlug = slug;
+
+  const base = 'brands/' + theme.slug;
+  document.getElementById('hdr-emblem').src = base + '/svg/mark.svg';
+  document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role;
+  document.getElementById('p-title').textContent = theme.name;
+  document.getElementById('p-desc').textContent = theme.description;
+  panel.setAttribute('aria-labelledby', 'tab-' + theme.slug);
+
+  document.getElementById('p-mark-light').src = base + '/svg/mark.svg';
+  document.getElementById('p-mark-dark').src = base + '/svg/mark.svg';
+  document.getElementById('p-app-icon').src = base + '/svg/app-icon.svg';
+  document.getElementById('p-wordmark-light').src = base + '/svg/wordmark-horizontal-light.svg';
+  document.getElementById('p-wordmark-dark').src = base + '/svg/wordmark-horizontal-dark.svg';
+  document.getElementById('p-banner').src = base + '/svg/banner-social.svg';
+
+  for (const px of [48, 32, 24, 16]) {
+    document.getElementById('p-fav-' + px).src = base + '/png/mark/mark-' + px + '.png';
+  }
+
+  const swatches = [
+    { label: 'Arm 1 (Top / Left)', val: theme.arms[0].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[0][0] + ',' + theme.arms[0][1] + ')' },
+    { label: 'Arm 2 (Right)', val: theme.arms[1].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[1][0] + ',' + theme.arms[1][1] + ')' },
+    { label: 'Arm 3 (Bottom)', val: theme.arms[2].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[2][0] + ',' + theme.arms[2][1] + ')' },
+    { label: 'Tile Bg & Glow', val: theme.tileBg[0] + ' / ' + theme.core, bg: 'radial-gradient(circle at 50% 45%,' + theme.core + '55,' + theme.tileBg[1] + ')' },
+  ];
+
+  const swEl = document.getElementById('p-swatches');
+  swEl.replaceChildren(...swatches.map(s => {
+    const card = document.createElement('div');
+    card.className = 'swatch-card';
+    const chip = document.createElement('span');
+    chip.className = 'swatch-chip';
+    chip.style.background = s.bg;
+    const info = document.createElement('div');
+    info.className = 'swatch-info';
+    const strong = document.createElement('strong');
+    strong.textContent = s.label;
+    const code = document.createElement('code');
+    code.textContent = s.val;
+    info.append(strong, code);
+    card.append(chip, info);
+    return card;
+  }));
+
+  const cfg = DATA.portalConfig;
+  const downloads = [
+    {
+      title: 'Windows Platform',
+      links: [
+        { label: cfg.iconBase + '.ico', href: base + '/platforms/windows/' + cfg.iconBase + '.ico' },
+        { label: cfg.iconBase + '-tile.ico', href: base + '/platforms/windows/' + cfg.iconBase + '-tile.ico' },
+        { label: 'TrayIcon.ico', href: base + '/platforms/windows/TrayIcon.ico' },
+      ],
+    },
+    {
+      title: 'macOS & Linux',
+      links: [
+        { label: cfg.iconBase + '.icns', href: base + '/platforms/macos/' + cfg.iconBase + '.icns' },
+        { label: 'hicolor 512px', href: base + '/platforms/linux/hicolor/512x512/apps/' + cfg.iconBase + '.png' },
+        { label: 'hicolor scalable.svg', href: base + '/platforms/linux/hicolor/scalable/apps/' + cfg.iconBase + '.svg' },
+      ],
+    },
+    {
+      title: 'Vectors (SVG)',
+      links: [
+        { label: 'mark.svg', href: base + '/svg/mark.svg' },
+        { label: 'app-icon.svg', href: base + '/svg/app-icon.svg' },
+        { label: 'favicon.svg', href: base + '/svg/favicon.svg' },
+        { label: 'banner-social.svg', href: base + '/svg/banner-social.svg' },
+      ],
+    },
+    {
+      title: 'Banners & Tokens',
+      links: [
+        { label: 'preview-sheet.png', href: base + '/preview-sheet.png' },
+        { label: cfg.bannerSocialName, href: base + '/png/banners/' + cfg.bannerSocialName },
+        { label: cfg.bannerHeroName, href: base + '/png/banners/' + cfg.bannerHeroName },
+        { label: 'theme.json', href: base + '/theme.json' },
+      ],
+    },
+  ];
+
+  const dlEl = document.getElementById('p-downloads');
+  dlEl.replaceChildren(...downloads.map(group => {
+    const box = document.createElement('div');
+    box.className = 'dl-box';
+    const h3 = document.createElement('h3');
+    h3.textContent = group.title;
+    const row = document.createElement('div');
+    row.className = 'dl-links';
+    for (const l of group.links) {
+      const a = document.createElement('a');
+      a.className = 'dl-chip';
+      a.href = l.href;
+      a.download = '';
+      a.textContent = l.label;
+      row.append(a);
+    }
+    box.append(h3, row);
+    return box;
+  }));
+
+  const pfx = '--' + cfg.cssVarPrefix + '-';
+  renderBadges(slug, activeLocale);
+  document.getElementById('css-tokens-code').textContent =
+    ':root { /* ' + DATA.meta.productName + ' — ' + theme.name + ' */\n' +
+    '  ' + pfx + 'arm-1-start: ' + theme.arms[0][0] + '; ' + pfx + 'arm-1-end: ' + theme.arms[0][1] + ';\n' +
+    '  ' + pfx + 'arm-2-start: ' + theme.arms[1][0] + '; ' + pfx + 'arm-2-end: ' + theme.arms[1][1] + ';\n' +
+    '  ' + pfx + 'arm-3-start: ' + theme.arms[2][0] + '; ' + pfx + 'arm-3-end: ' + theme.arms[2][1] + ';\n' +
+    '  ' + pfx + 'core: ' + theme.core + '; ' + pfx + 'accent: ' + theme.accent + ';\n' +
+    '  ' + pfx + 'tile-top: ' + theme.tileBg[0] + '; ' + pfx + 'tile-bottom: ' + theme.tileBg[1] + ';\n' +
+    '}';
+
+  document.getElementById('svg-mark-code').textContent = DATA.svgs[theme.slug];
+
+  for (const tab of tabs) {
+    const isSel = tab.dataset.themeSlug === slug;
+    tab.setAttribute('aria-selected', String(isSel));
+    tab.toggleAttribute('focusgroupstart', isSel);
+  }
+  for (const card of quickCards) {
+    card.dataset.active = String(card.dataset.jumpTheme === slug);
+  }
+}
+
+function wireTablist(tabList, onActivate) {
+  tabList.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      onActivate(tab);
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    });
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabList.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabList[nextIdx].focus();
+        onActivate(tabList[nextIdx]);
+        tabList[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      }
+    });
+  });
+}
+
+wireTablist(tabs, (tab) => renderTheme(tab.dataset.themeSlug));
+wireTablist(discordTabs, (tab) => renderDiscordCategory(tab.dataset.discordCat));
+
+quickCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const slug = card.dataset.jumpTheme;
+    renderTheme(slug);
+    document.querySelector('.tablist-wrap').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.getElementById('scheme-toggle').addEventListener('click', () => {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const curDark = meta.content === 'dark' || (meta.content === 'light dark' && sysDark);
+  const target = curDark ? 'light' : 'dark';
+  const matchesSys = (target === 'dark') === sysDark;
+  try {
+    if (matchesSys) localStorage.removeItem('sucrose-brand-scheme');
+    else localStorage.setItem('sucrose-brand-scheme', target);
+  } catch {}
+  meta.content = matchesSys ? 'light dark' : target;
+});
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'sucrose-brand-scheme') {
+    document.querySelector('meta[name="color-scheme"]').content = e.newValue ?? 'light dark';
+  }
+});
+
+const copyTimers = new WeakMap();
+let lastAnnouncement = '';
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastAnnouncement) message += '\u00A0';
+  lastAnnouncement = message;
+  tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => (tip.textContent = message));
+  copyTimers.set(button, setTimeout(() => {
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    tip.textContent = '';
+  }, 2000));
+}
+
+async function handleCopy(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.textContent.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    reportCopy(button, true);
+  } catch {
+    reportCopy(button, false);
+  }
+}
+
+document.addEventListener('command', (e) => {
+  if (e.command.startsWith('--copy')) handleCopy(e.source, e.target);
+}, true);
+
+if (!('CommandEvent' in window)) {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented) return;
+    const btn = e.target.closest('button[command^="--copy"]');
+    if (!btn) return;
+    const target = document.getElementById(btn.getAttribute('commandfor'));
+    if (target) handleCopy(btn, target);
+  });
+}
+
+renderTheme(activeSlug);
+renderDiscordCategory(activeDiscordCat);
+</script>
+</body>
+</html>

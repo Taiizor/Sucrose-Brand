@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "05-aurora-nordic",
+  "id": "aurora-nordic",
+  "name": "Aurora Nordic",
+  "role": "Nordic Polar Variant",
+  "description": "Glacial turquoise, cobalt indigo, and soft periwinkle inspired by northern lights.",
+  "colors": {
+    "arm1": {
+      "start": "#5EEAD4",
+      "end": "#0F766E"
+    },
+    "arm2": {
+      "start": "#60A5FA",
+      "end": "#2563EB"
+    },
+    "arm3": {
+      "start": "#A5B4FC",
+      "end": "#4F46E5"
+    },
+    "coreGlow": "#5EEAD4",
+    "tileBackground": {
+      "top": "#131B2B",
+      "bottom": "#0A0F19"
+    },
+    "accent": "#2563EB",
+    "accentLight": "#5EEAD4"
+  }
+}

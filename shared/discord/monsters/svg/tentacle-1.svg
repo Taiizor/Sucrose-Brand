@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tentacle-1-mt0" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="360" y2="410"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+</defs>
+
+    
+    <!-- Side Octo Fins -->
+    <ellipse cx="122" cy="240" rx="30" ry="20" transform="rotate(-24 122 240)" fill="#FB7185"/>
+    <ellipse cx="390" cy="240" rx="30" ry="20" transform="rotate(24 390 240)" fill="#FB7185"/>
+    <!-- 4 Curled Bottom Tentacles -->
+    <path d="M168 332 C126 376 112 406 140 416 C162 424 180 392 198 354" fill="#E11D48"/>
+    <path d="M220 342 C204 390 202 424 226 424 C244 424 246 390 250 350" fill="#E11D48"/>
+    <path d="M292 342 C308 390 310 424 286 424 C268 424 266 390 262 350" fill="#E11D48"/>
+    <path d="M344 332 C386 376 400 406 372 416 C350 424 332 392 314 354" fill="#E11D48"/>
+    <!-- Bubbly Kraken Head -->
+    <circle cx="256" cy="242" r="126" fill="url(#tentacle-1-mt0)"/>
+    <ellipse cx="216" cy="176" rx="52" ry="26" transform="rotate(-20 216 176)" fill="#FFFFFF" opacity="0.24"/>
+    <ellipse cx="166" cy="266" rx="21" ry="12" fill="#FFE4E6" opacity="0.55"/><ellipse cx="346" cy="266" rx="21" ry="12" fill="#FFE4E6" opacity="0.55"/>
+    <path d="M182 236 Q200 214 218 236" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><path d="M294 236 Q312 214 330 236" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M236 270 Q256 286 276 270" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    
+    
+  
+</svg>

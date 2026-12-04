@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pixel-bot-1-pb0" gradientUnits="userSpaceOnUse" x1="130" y1="96" x2="380" y2="440"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#64748B"/></linearGradient><linearGradient id="pixel-bot-1-scr" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="362" y2="297"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="pixel-bot-1-ld" gradientUnits="userSpaceOnUse" x1="189.36" y1="192.32" x2="322.64" y2="242.32"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#7BE3C4"/></linearGradient><linearGradient id="pixel-bot-1-gl" gradientUnits="userSpaceOnUse" x1="150" y1="151" x2="276" y2="264"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs>
+
+    
+    <!-- Pocket Handheld Vertical Pill Bot -->
+    <rect x="116" y="110" width="280" height="316" rx="64" fill="url(#pixel-bot-1-pb0)"/>
+    <rect x="124" y="118" width="264" height="300" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+    <rect x="150" y="151" width="212" height="146" rx="32" fill="url(#pixel-bot-1-scr)"/><rect x="190.36" y="184.32" width="38" height="54" rx="19" fill="#6BC4F6"/><rect x="283.64" y="184.32" width="38" height="54" rx="19" fill="#7BE3C4"/><circle cx="202.36" cy="198.32" r="7.5" fill="#FFFFFF" opacity="0.8"/><circle cx="295.64" cy="198.32" r="7.5" fill="#FFFFFF" opacity="0.8"/><circle cx="171.36" cy="252.32" r="9" fill="#FB7185" opacity="0.65"/><circle cx="340.64" cy="252.32" r="9" fill="#FB7185" opacity="0.65"/><path d="M228 259.04 Q256 281.04 284 259.04" fill="none" stroke="#F5C466" stroke-width="9.5" stroke-linecap="round"/><path d="M156 194.8 C156 163 178 155 218 155 L268.72 155 L182 276.56 C162 264.88 156 238.6 156 194.8 Z" fill="url(#pixel-bot-1-gl)"/>
+    <rect x="156" y="346" width="44" height="14" rx="7" fill="#334155"/><rect x="171" y="331" width="14" height="44" rx="7" fill="#334155"/><circle cx="332" cy="340" r="14" fill="#F43F5E"/><circle cx="302" cy="364" r="14" fill="#38BDF8"/>
+    <rect x="228" y="394" width="56" height="10" rx="5" fill="#475569" opacity="0.6"/>
+    
+    
+  
+</svg>

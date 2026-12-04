@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="imp-1-mi0" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="370" y2="410"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+</defs>
+
+    
+    <!-- Bat / Dragon Wings -->
+    <path d="M148 264 C88 214 66 236 74 284 Q96 276 108 302 Q128 292 146 318 Z" fill="#F43F5E"/>
+    <path d="M364 264 C424 214 446 236 438 284 Q416 276 404 302 Q384 292 366 318 Z" fill="#F43F5E"/>
+    <!-- Small Dragon Horns -->
+    <path d="M188 182 L158 118 Q186 124 212 164 Z" fill="#FDE047"/>
+    <path d="M324 182 L354 118 Q326 124 300 164 Z" fill="#FDE047"/>
+    <!-- Tail -->
+    <path d="M314 405 C372 418 410 390 417 345 L408 343 C396 380 364 398 314 387 Z" fill="#E11D48"/>
+    <g transform="translate(411.5 348) rotate(14.7)">
+      <path d="M0 -27 C5 -14 14 -6 15 3 C15 8 8 5 0 1 C-8 5 -15 8 -15 3 C-14 -6 -5 -14 0 -27 Z" fill="#FDE047"/>
+    </g>
+    <!-- Body & Head -->
+    <ellipse cx="256" cy="376" rx="92" ry="58" fill="#E11D48"/>
+    <ellipse cx="256" cy="384" rx="58" ry="44" fill="#FFE4E6"/>
+    <ellipse cx="256" cy="264" rx="122" ry="96" fill="url(#imp-1-mi0)"/>
+    <ellipse cx="174" cy="286" rx="21" ry="12" fill="#FFF1F2" opacity="0.55"/><ellipse cx="338" cy="286" rx="21" ry="12" fill="#FFF1F2" opacity="0.55"/>
+    <path d="M186 254 Q204 232 222 254" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><path d="M290 254 Q308 232 326 254" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M234 286 Q256 306 278 286" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    
+    
+  
+</svg>

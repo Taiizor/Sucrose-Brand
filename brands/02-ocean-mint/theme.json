@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "02-ocean-mint",
+  "id": "ocean-mint",
+  "name": "Ocean & Mint",
+  "role": "Cool Hydro Variant",
+  "description": "Cool aquatic spectrum blending sapphire blue, cyan sky, and deep teal mint.",
+  "colors": {
+    "arm1": {
+      "start": "#60A5FA",
+      "end": "#2563EB"
+    },
+    "arm2": {
+      "start": "#38BDF8",
+      "end": "#0284C7"
+    },
+    "arm3": {
+      "start": "#34D399",
+      "end": "#0D9488"
+    },
+    "coreGlow": "#38BDF8",
+    "tileBackground": {
+      "top": "#151D2E",
+      "bottom": "#0B101C"
+    },
+    "accent": "#0284C7",
+    "accentLight": "#38BDF8"
+  }
+}

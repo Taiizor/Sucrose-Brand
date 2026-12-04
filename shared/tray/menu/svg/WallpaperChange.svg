@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tm-wc-sky" gradientUnits="userSpaceOnUse" x1="68" y1="76" x2="384" y2="344"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="tm-wc-hill" gradientUnits="userSpaceOnUse" x1="80" y1="210" x2="380" y2="350"><stop offset="0" stop-color="#7BE3C4"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="tm-wc-sun" gradientUnits="userSpaceOnUse" x1="120" y1="128" x2="192" y2="200"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="tm-wc-arw" gradientUnits="userSpaceOnUse" x1="200" y1="290" x2="444" y2="440"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient><clipPath id="tm-wc-clip"><rect x="68" y="80" width="312" height="264" rx="52"/></clipPath>
+</defs>
+
+    <!-- Primary Scenic Wallpaper Tile (same 52px corner language & borderless fills) -->
+    <g clip-path="url(#tm-wc-clip)">
+      <rect x="68" y="80" width="312" height="264" fill="url(#tm-wc-sky)"/>
+      <circle cx="156" cy="166" r="34" fill="url(#tm-wc-sun)"/>
+      <path d="M56 344 L190 218 Q224 186 258 218 L392 344 Z" fill="url(#tm-wc-hill)"/>
+      <rect x="90" y="98" width="150" height="14" rx="7" fill="#FFFFFF" opacity="0.28"/>
+    </g>
+    <!-- Bold Next/Swap Arrow Overlapping Bottom-Right at Sibling Stroke Gauge -->
+    <path d="M214 336 H344 V302 C344 288 360 282 372 292 L446 356 C458 365 458 379 446 388 L372 452 C360 462 344 456 344 442 V408 H214 C194 408 184 392 184 372 C184 352 194 336 214 336 Z" fill="url(#tm-wc-arw)"/>
+    <rect x="208" y="352" width="130" height="14" rx="7" fill="#FFFFFF" opacity="0.28"/>
+  
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="owl-2-ow" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="360" y2="420"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#581C87"/></linearGradient><linearGradient id="owl-2-wz" gradientUnits="userSpaceOnUse" x1="200" y1="66" x2="322" y2="154"><stop offset="0" stop-color="#818CF8"/><stop offset="0.6" stop-color="#4F46E5"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+</defs>
+
+    
+    <!-- Little Talon Feet -->
+    <path d="M204 426 L192 440 M204 426 L204 444 M204 426 L216 440" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M308 426 L296 440 M308 426 L308 444 M308 426 L320 440" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+    <!-- Feathered Ear Tufts -->
+    <path d="M138 192 L120 122 L192 152 Z" fill="#A855F7"/>
+    <path d="M374 192 L392 122 L320 152 Z" fill="#A855F7"/>
+    <!-- Round Plumage Body -->
+    <ellipse cx="256" cy="284" rx="134" ry="148" fill="url(#owl-2-ow)"/>
+    <!-- Side Wing Folds -->
+    <ellipse cx="132" cy="316" rx="28" ry="68" transform="rotate(14 132 316)" fill="#581C87"/>
+    <ellipse cx="380" cy="316" rx="28" ry="68" transform="rotate(-14 380 316)" fill="#581C87"/>
+    <!-- Belly & Chest Scallops -->
+    <ellipse cx="256" cy="338" rx="84" ry="86" fill="#F3E8FF"/>
+    <path d="M214 302 Q228 314 242 302 M242 302 Q256 314 270 302 M270 302 Q284 314 298 302" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Overlapping Facial Disc -->
+    <circle cx="204" cy="224" r="56" fill="#F3E8FF"/>
+    <circle cx="308" cy="224" r="56" fill="#F3E8FF"/>
+    <circle cx="204" cy="224" r="21" fill="#0F172A"/><circle cx="308" cy="224" r="21" fill="#0F172A"/><circle cx="196.86" cy="216.86" r="7.14" fill="#FFFFFF"/><circle cx="300.86" cy="216.86" r="7.14" fill="#FFFFFF"/><circle cx="209.88" cy="229.88" r="2.94" fill="#FFFFFF" opacity="0.7"/><circle cx="313.88" cy="229.88" r="2.94" fill="#FFFFFF" opacity="0.7"/>
+    <!-- Golden Owl Beak -->
+    <path d="M242 238 Q256 230 270 238 L256 266 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="256" cy="152" rx="108" ry="22" fill="#312E81"/><path d="M192 148 L264 64 L320 148 Z" fill="url(#owl-2-wz)"/><path d="M200 132 Q256 146 312 132" fill="none" stroke="#F5C466" stroke-width="11" stroke-linecap="round"/><path d="M246 95 Q248.52 101.48 255 104 Q248.52 106.52 246 113 Q243.48 106.52 237 104 Q243.48 101.48 246 95Z" fill="#FDE047" opacity="0.92"/><path d="M278 113 Q279.96 118.04 285 120 Q279.96 121.96 278 127 Q276.04 121.96 271 120 Q276.04 118.04 278 113Z" fill="#7BE3C4" opacity="0.92"/>
+    <g><path d="M352 306 L312 418" stroke="#F59E0B" stroke-width="11" stroke-linecap="round"/><path d="M354 266 Q361.28 284.72 380 292 Q361.28 299.28 354 318 Q346.72 299.28 328 292 Q346.72 284.72 354 266Z" fill="#7BE3C4" opacity="0.92"/><path d="M354 279 Q357.64 288.36 367 292 Q357.64 295.64 354 305 Q350.36 295.64 341 292 Q350.36 288.36 354 279Z" fill="#FFFFFF" opacity="0.92"/></g>
+    
+  
+</svg>

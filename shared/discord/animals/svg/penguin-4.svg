@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="penguin-4-p" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="360" y2="420"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient><linearGradient id="penguin-4-cr" gradientUnits="userSpaceOnUse" x1="202" y1="64" x2="310" y2="126"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+</defs>
+
+    
+    <!-- Webbed orange feet -->
+    <ellipse cx="202" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <ellipse cx="310" cy="432" rx="34" ry="16" fill="#F59E0B"/>
+    <!-- Flippers -->
+    <ellipse cx="118" cy="316" rx="28" ry="68" transform="rotate(24 118 316)" fill="#0F172A"/>
+    <ellipse cx="394" cy="316" rx="28" ry="68" transform="rotate(-24 394 316)" fill="#0F172A"/>
+    <!-- Rounded Egg Body -->
+    <ellipse cx="256" cy="284" rx="132" ry="152" fill="url(#penguin-4-p)"/>
+    <!-- White Face & Belly Heart Shield -->
+    <ellipse cx="256" cy="322" rx="94" ry="104" fill="#F8FAFC"/>
+    <circle cx="212" cy="212" r="46" fill="#F8FAFC"/>
+    <circle cx="300" cy="212" r="46" fill="#F8FAFC"/>
+    <ellipse cx="176" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="336" cy="240" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <g><rect x="171.28" y="188" width="62" height="44" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><rect x="278.72" y="188" width="62" height="44" rx="14" fill="#0F172A" stroke="#A855F7" stroke-width="4"/><rect x="240" y="198" width="32" height="8" rx="4" fill="#64748B"/><path d="M181.2 196 L212.2 196 L193.6 222 Z" fill="#6BC4F6" opacity="0.45"/><path d="M299.8 196 L330.8 196 L318.4 222 Z" fill="#FB7185" opacity="0.45"/></g>
+    <!-- Golden Beak -->
+    <path d="M234 228 Q256 218 278 228 L256 254 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    
+    <g transform="rotate(-7 256 106)"><path d="M204 122 L196 72 L232 96 L256 62 L280 96 L316 72 L308 122 Z" fill="url(#penguin-4-cr)" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/><circle cx="256" cy="104" r="7" fill="#38BDF8"/><circle cx="228" cy="108" r="5" fill="#FB7185"/><circle cx="284" cy="108" r="5" fill="#7BE3C4"/></g>
+    
+    
+  
+</svg>

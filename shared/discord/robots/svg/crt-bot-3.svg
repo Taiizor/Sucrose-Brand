@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="crt-bot-3-bd" gradientUnits="userSpaceOnUse" x1="100" y1="140" x2="412" y2="390"><stop offset="0" stop-color="#E0E7FF"/><stop offset="1" stop-color="#94A3B8"/></linearGradient><linearGradient id="crt-bot-3-scr" gradientUnits="userSpaceOnUse" x1="127" y1="171" x2="385" y2="345"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#090D1A"/></linearGradient><linearGradient id="crt-bot-3-ld" gradientUnits="userSpaceOnUse" x1="179.24" y1="224.08" x2="332.76" y2="274.08"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#7BE3C4"/></linearGradient><linearGradient id="crt-bot-3-gl" gradientUnits="userSpaceOnUse" x1="127" y1="171" x2="276" y2="298"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs>
+
+    
+    <line x1="256" y1="152" x2="196" y2="96" stroke="#64748B" stroke-width="11" stroke-linecap="round"/><line x1="256" y1="152" x2="316" y2="96" stroke="#64748B" stroke-width="11" stroke-linecap="round"/><circle cx="196" cy="94" r="14" fill="#7BE3C4"/><circle cx="316" cy="94" r="14" fill="#7BE3C4"/>
+    <!-- Monitor Pedestal Stand -->
+    <rect x="218" y="384" width="76" height="30" rx="8" fill="#64748B"/>
+    <path d="M168 416 C168 402 344 402 344 416 C344 428 168 428 168 416 Z" fill="#475569"/>
+    <!-- Square-Bevel CRT Chassis -->
+    <rect x="96" y="148" width="320" height="242" rx="46" fill="url(#crt-bot-3-bd)"/>
+    <rect x="102" y="154" width="308" height="230" rx="40" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+    <rect x="127" y="171" width="258" height="174" rx="34" fill="url(#crt-bot-3-scr)"/><rect x="181.24" y="218.08" width="36" height="52" rx="18" fill="url(#crt-bot-3-ld)"/><circle cx="193.24" cy="232.08" r="7" fill="#FFFFFF" opacity="0.8"/><path d="M292.76 250.08 Q312.76 224.08 332.76 250.08" fill="none" stroke="url(#crt-bot-3-ld)" stroke-width="11" stroke-linecap="round"/><path d="M228 299.76 Q256 319.76 284 299.76" fill="none" stroke="#F5C466" stroke-width="9" stroke-linecap="round"/><path d="M133 223.2 C133 183 155 175 195 175 L271.48 175 L159 320.64 C139 306.72 133 275.4 133 223.2 Z" fill="url(#crt-bot-3-gl)"/>
+    <!-- Power indicator button on bezel chin -->
+    <circle cx="256" cy="366" r="8" fill="#7BE3C4"/>
+    <rect x="334" y="362" width="38" height="8" rx="4" fill="#64748B" opacity="0.55"/>
+    
+    <g><path d="M244 345 Q239 337 245 330 M268 344 Q263 336 269 329" fill="none" stroke="#7BE3C4" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M292 370 H308 C320 370 320 402 308 402 H292" fill="none" stroke="#6366F1" stroke-width="10" stroke-linecap="round"/><rect x="216" y="356" width="80" height="62" rx="18" fill="#6366F1"/><ellipse cx="256" cy="356" rx="40" ry="11" fill="#E0E7FF"/><ellipse cx="256" cy="356" rx="31" ry="6.5" fill="#92400E"/><circle cx="256" cy="390" r="12" fill="#FFFFFF" opacity="0.22"/></g>
+  
+</svg>

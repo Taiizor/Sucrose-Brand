@@ -1,0 +1,1527 @@
+/**
+ * Generates the interactive offline-capable Brand Kit & Theme Explorer (`index.html`)
+ * driven by `tokens.json` (`meta`, `rendering`, `themes`) and built per Modern Web Guidance.
+ */
+
+import { DISCORD_CRITTER_SPECS, DISCORD_ROBOT_SPECS, DISCORD_MONSTER_SPECS } from './discord-factory.mjs';
+import { TRAY_MENU_ICON_SPECS } from './tray-menu-factory.mjs';
+import { SOCIAL_ICON_SPECS } from './social-factory.mjs';
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, monoSvgs }) {
+  const safeJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+  const pCfg = rendering.portal;
+  const defaultSlug = themes.some((t) => t.slug === meta.defaultTheme) ? meta.defaultTheme : themes[0].slug;
+  const iconBase = meta.iconBaseName || 'sucrose';
+  const [sw, sh] = rendering.banner.socialSize || [1280, 640];
+  const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
+  const badgesCfg = rendering.badges || {};
+  const badgeLocales = Object.entries(badgesCfg.locales || {}).map(([code, data]) => ({
+    code,
+    label: data.label,
+    providers: Object.keys(badgesCfg.providers || {}).filter((pid) => Boolean(data[pid])),
+  }));
+  const defaultMode = pCfg.defaultColorMode === 'dark' ? 'dark' : pCfg.defaultColorMode === 'light' ? 'light' : 'light dark';
+
+  const tmCfg = rendering.trayMenu || {};
+  const allowedTray = new Set(tmCfg.items || TRAY_MENU_ICON_SPECS.map((s) => s.id));
+  const trayMenuItems = tmCfg.enabled === false ? [] : TRAY_MENU_ICON_SPECS.filter((s) => allowedTray.has(s.id));
+  const trayMenuCardsHtml = trayMenuItems
+    .map(
+      (item) => `
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light ContextMenuStrip (#F8F8F8)">
+            <img src="shared/tray/menu/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/${item.id}.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark ContextMenuStrip (#323232)">
+            <img src="shared/tray/menu/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/tray/menu/svg/${item.id}.svg" alt="" width="20" height="20" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>${escapeHtml(item.label)}</strong>
+          <span><code>${escapeHtml(item.resourceKey)}</code> · ${escapeHtml(item.command)}</span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/menu/svg/${item.id}.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/tray/menu/png/${item.id}.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/tray/menu/ico/${item.id}.ico" download>.ico</a>
+        </div>
+      </div>`
+    )
+    .join('\n');
+  const trayMenuHtml = trayMenuItems.length
+    ? `
+  <section aria-labelledby="tray-menu-title">
+    <div class="section-head">
+      <div>
+        <h2 id="tray-menu-title">Shared Launcher Tray Menu Icons (${trayMenuItems.length})</h2>
+        <p>Unified replacements for <code>Sucrose.Shared.Launcher/Assets</code> (excluding TrayIcon logos) — <code>shared/tray/menu/</code></p>
+      </div>
+      <a class="btn" href="shared/tray/menu/contact-sheet.png" download="sucrose-tray-menu-icons.png">Contact Sheet PNG</a>
+    </div>
+    <div class="tray-menu-grid">
+      ${trayMenuCardsHtml}
+    </div>
+  </section>`
+    : '';
+
+  const scCfg = rendering.social || {};
+  const allowedSocial = new Set(scCfg.items || SOCIAL_ICON_SPECS.map((s) => s.id));
+  const socialItems = scCfg.enabled === false ? [] : SOCIAL_ICON_SPECS.filter((s) => allowedSocial.has(s.id));
+  const socialCardsHtml = socialItems
+    .map(
+      (item) => `
+      <div class="tray-menu-card">
+        <div class="tray-dual-preview">
+          <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
+            <img src="shared/social/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
+            <img src="shared/social/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+        </div>
+        <div class="tray-card-meta">
+          <strong>${escapeHtml(item.label)}</strong>
+          <span><code>${escapeHtml(item.target)}</code></span>
+        </div>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/social/svg/${item.id}.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social/png/${item.id}.png" download>64 PNG</a>
+        </div>
+      </div>`
+    )
+    .join('\n');
+  const socialHtml = socialItems.length
+    ? `
+  <section aria-labelledby="social-title">
+    <div class="section-head">
+      <div>
+        <h2 id="social-title">Shared Portal Social Icons (${socialItems.length})</h2>
+        <p>Unified circular Soft Glass coins for <code>Sucrose.Portal/Assets/Social</code> — <code>shared/social/</code></p>
+      </div>
+      <a class="btn" href="shared/social/contact-sheet.png" download="sucrose-social-icons.png">Contact Sheet PNG</a>
+    </div>
+    <div class="tray-menu-grid">
+      ${socialCardsHtml}
+    </div>
+  </section>`
+    : '';
+
+  const dcCfg = rendering.discord || {};
+  const filterDiscord = (catalog, grpCfg) => {
+    if (dcCfg.enabled === false || grpCfg?.enabled === false) return [];
+    const allowed = new Set(grpCfg?.collections || catalog.map((s) => s.species));
+    return catalog.filter((s) => allowed.has(s.species));
+  };
+  const discordAnimals = filterDiscord(DISCORD_CRITTER_SPECS, dcCfg.animals);
+  const discordRobots = filterDiscord(DISCORD_ROBOT_SPECS, dcCfg.robots);
+  const discordMonsters = filterDiscord(DISCORD_MONSTER_SPECS, dcCfg.monsters);
+
+  const discordCategories = [
+    { id: 'animals', label: 'Animals', subPath: 'shared/discord/animals', dlName: 'sucrose-discord-animals.png', items: discordAnimals },
+    { id: 'robots', label: 'Robots', subPath: 'shared/discord/robots', dlName: 'sucrose-discord-robots.png', items: discordRobots },
+    { id: 'monsters', label: 'Monsters', subPath: 'shared/discord/monsters', dlName: 'sucrose-discord-monsters.png', items: discordMonsters },
+  ].filter((c) => c.items.length > 0);
+  const totalDiscordCount = discordCategories.reduce((sum, c) => sum + c.items.length, 0);
+  const defaultDiscordCat = discordCategories[0] || null;
+  const discordTabButtons = discordCategories
+    .map(
+      (cat, idx) => `
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="dtab-${cat.id}"
+          data-discord-cat="${cat.id}"
+          aria-controls="discord-panel"
+          aria-selected="${idx === 0 ? 'true' : 'false'}"
+          ${idx === 0 ? 'focusgroupstart' : ''}
+        >
+          <span class="tab-label">${escapeHtml(cat.label)} (${cat.items.length})</span>
+        </button>`
+    )
+    .join('\n');
+  const discordHtml = defaultDiscordCat
+    ? `
+  <section aria-labelledby="discord-title">
+    <div class="section-head">
+      <div>
+        <h2 id="discord-title">Shared Discord Rich Presence Assets (${totalDiscordCount})</h2>
+        <p>Theme-independent 512×512 circle-safe vectors — <code id="discord-subpath">${defaultDiscordCat.subPath}/</code></p>
+      </div>
+      <a class="btn" id="discord-sheet-dl" href="${defaultDiscordCat.subPath}/contact-sheet.png" download="${defaultDiscordCat.dlName}">Contact Sheet PNG</a>
+    </div>
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Discord Rich Presence Categories">
+        ${discordTabButtons}
+      </div>
+    </div>
+    <div id="discord-panel" role="tabpanel" aria-labelledby="dtab-${defaultDiscordCat.id}" tabindex="0">
+      <div class="panel-surface">
+        <div class="critter-grid" id="discord-critter-grid"></div>
+      </div>
+    </div>
+  </section>`
+    : '';
+
+  const payload = {
+    meta,
+    portalConfig: {
+      defaultSlug,
+      iconBase,
+      cssVarPrefix: pCfg.cssVarPrefix || 'sucrose',
+      bannerSocialName: `banner-${sw}x${sh}.png`,
+      bannerHeroName: `banner-${hw}x${hh}.png`,
+      badgeLocales,
+      badgeModes: badgesCfg.modes || ['dark', 'light'],
+    },
+    themes,
+    svgs: svgsBySlug,
+    mono: monoSvgs,
+    discordCategories,
+  };
+
+  const tabButtons = themes
+    .map(
+      (t) => {
+        const isDef = t.slug === defaultSlug;
+        return `
+        <button
+          type="button"
+          class="theme-tab"
+          role="tab"
+          id="tab-${t.slug}"
+          data-theme-slug="${t.slug}"
+          aria-selected="${isDef ? 'true' : 'false'}"
+          ${isDef ? 'focusgroupstart' : ''}
+        >
+          <span class="tab-dots" aria-hidden="true" style="forced-color-adjust:none">
+            <span style="background:${t.arms[0][0]}"></span>
+            <span style="background:${t.arms[1][0]}"></span>
+            <span style="background:${t.arms[2][0]}"></span>
+          </span>
+          <span class="tab-label">0${t.index}. ${t.name}</span>
+        </button>`;
+      }
+    )
+    .join('\n');
+
+  const quickGridCards = themes
+    .map(
+      (t) => `
+        <button type="button" class="overview-card" data-jump-theme="${t.slug}">
+          <div class="overview-stage">
+            <img src="brands/${t.slug}/svg/mark.svg" alt="${t.name} mark" width="112" height="112" loading="lazy">
+            <img src="brands/${t.slug}/svg/app-icon.svg" alt="${t.name} app icon" width="84" height="84" loading="lazy">
+          </div>
+          <div class="overview-meta">
+            <strong>0${t.index}. ${t.name}</strong>
+            <span>${t.role}</span>
+            <div class="swatch-bar" aria-hidden="true" style="forced-color-adjust:none">
+              <i style="background:linear-gradient(135deg,${t.arms[0][0]},${t.arms[0][1]})"></i>
+              <i style="background:linear-gradient(135deg,${t.arms[1][0]},${t.arms[1][1]})"></i>
+              <i style="background:linear-gradient(135deg,${t.arms[2][0]},${t.arms[2][1]})"></i>
+            </div>
+          </div>
+        </button>`
+    )
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="${defaultMode}">
+<meta name="robots" content="noai, noimageai">
+<script>
+try {
+  document.querySelector('meta[name="color-scheme"]').content =
+    localStorage.getItem('sucrose-brand-scheme') ?? '${defaultMode}';
+} catch {}
+</script>
+<title>${escapeHtml(rendering.portal.title)}</title>
+<style>
+  :root {
+    --bg: light-dark(#f3f5fa, #0b0e17);
+    --surface: light-dark(#ffffff, #121726);
+    --surface-alt: light-dark(#eef2f8, #192034);
+    --text: light-dark(#0f172a, #f1f5f9);
+    --muted: light-dark(#475569, #94a3b8);
+    --border: light-dark(#cbd5e1, #263149);
+    --accent: light-dark(#2563eb, #60a5fa);
+    --accent-fg: light-dark(#ffffff, #081120);
+    --success: light-dark(#15803d, #4ade80);
+    --danger: light-dark(#b91c1c, #f87171);
+
+    color-scheme: light dark;
+    scrollbar-color: light-dark(#94a3b8, #334155) light-dark(#e2e8f0, #0f172a);
+    accent-color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e17;
+      --surface: #121726;
+      --surface-alt: #192034;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263149;
+      --accent: #60a5fa;
+      --accent-fg: #081120;
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg: #0b0e17;
+    --surface: #121726;
+    --surface-alt: #192034;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #263149;
+    --accent: #60a5fa;
+    --accent-fg: #081120;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --bg: #f3f5fa;
+    --surface: #ffffff;
+    --surface-alt: #eef2f8;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #2563eb;
+    --accent-fg: #ffffff;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html::-webkit-scrollbar { width: 12px; height: 12px; }
+    html::-webkit-scrollbar-thumb { background: var(--border); }
+    html::-webkit-scrollbar-track { background: var(--bg); }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scrollbar-gutter: stable; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  img, svg { display: block; max-inline-size: 100%; }
+
+  .shell {
+    inline-size: min(1400px, 100%);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.25rem);
+    padding-block: 1.75rem 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .shell > *,
+  .panel-surface,
+  .panel-surface > *,
+  .tablist-wrap,
+  .showcase-grid > *,
+  .token-block {
+    min-inline-size: 0;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand-head h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    letter-spacing: -0.025em;
+  }
+
+  .brand-head p {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .btn, .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-inline-size: 24px;
+    min-block-size: 36px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .btn:hover, .copy-button:hover { border-color: var(--accent); }
+  .btn:focus-visible, .copy-button:focus-visible, .theme-tab:focus-visible, .overview-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .scheme-toggle .label-light { display: none; }
+  .scheme-toggle .label-dark { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    .scheme-toggle .label-light { display: inline; }
+    .scheme-toggle .label-dark { display: none; }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-light { display: inline; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-dark { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-light { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-dark { display: inline; }
+
+  .tablist-wrap {
+    position: relative;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .tablist {
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    padding-block: 0.25rem 0;
+    scrollbar-width: thin;
+  }
+
+  .theme-tab {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.54rem 0.48rem;
+    border: 1px solid transparent;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.785rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .theme-tab:hover { color: var(--text); background: var(--surface-alt); }
+
+  .theme-tab[aria-selected="true"] {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border) var(--border) transparent;
+  }
+
+  .theme-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .tab-dots {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .tab-dots span {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 99px;
+  }
+
+  .panel-surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem 1.5rem;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+  }
+
+  .panel-head p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+
+  .badge-role {
+    display: inline-block;
+    margin-block-end: 0.45rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .stage-card {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .stage-light { background: ${pCfg.lightStageBg || '#f4f6fa'}; color: #0f172a; }
+  .stage-dark { background: ${pCfg.darkStageBg || '#0d111a'}; color: #f8fafc; border-color: #232c42; }
+
+  .stage-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .stage-title .locale-code {
+    text-transform: none;
+  }
+
+  .stage-marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    min-block-size: 168px;
+  }
+
+  .stage-scales {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    padding-inline: 0.25rem;
+  }
+
+  .scale-item {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    opacity: 0.75;
+  }
+
+  .lockup-frame {
+    padding-block-start: 0.9rem;
+    border-block-start: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .banner-card {
+    border-radius: 14px;
+    overflow: clip;
+    border: 1px solid var(--border);
+    background: #0d111a;
+  }
+
+  .banner-card img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: ${sw} / ${sh};
+    object-fit: cover;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .swatch-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .swatch-chip {
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 10px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    forced-color-adjust: none;
+  }
+
+  .swatch-info { min-inline-size: 0; flex: 1; }
+  .swatch-info strong { display: block; font-size: 0.85rem; }
+  .swatch-info code { font-size: 0.8rem; color: var(--muted); }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .dl-box {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .dl-box h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .dl-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .dl-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Localized Store Badges */
+  .badges-section {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .badges-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .badges-head h3 { margin: 0; font-size: 1rem; }
+
+  .locale-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .locale-pill {
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .locale-pill[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+
+  .badge-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+  }
+
+  .badge-stage {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .badge-item {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .badge-item img {
+    inline-size: min(260px, 100%);
+    block-size: auto;
+  }
+
+  .badge-stage-dark .dl-chip {
+    background: #171e30;
+    border-color: #2b3754;
+    color: #e2e8f0;
+  }
+
+  .badge-stage-light .dl-chip {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  .token-block {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .token-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tip {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--success);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .copy-button[data-copied] + .tip { opacity: 1; }
+  .copy-button[data-failed] + .tip { opacity: 1; color: var(--danger); }
+
+  pre.code-box {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    color: var(--text);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .section-head h2 { margin: 0; font-size: 1.25rem; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1rem;
+  }
+
+  .overview-card {
+    text-align: start;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: 0.85rem;
+    transition: border-color 0.15s;
+  }
+
+  .overview-card:hover { border-color: var(--accent); }
+  .overview-card[data-active="true"] { border-color: var(--accent); border-width: 2px; }
+
+  .overview-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: var(--surface-alt);
+  }
+
+  .overview-meta strong { display: block; font-size: 0.95rem; }
+  .overview-meta span { display: block; font-size: 0.8rem; color: var(--muted); margin-block: 0.15rem 0.5rem; }
+
+  .swatch-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    block-size: 8px;
+  }
+  .swatch-bar i { display: block; border-radius: 4px; }
+
+  .shared-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .shared-card {
+    padding: 1.1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .shared-preview {
+    inline-size: 100%;
+    min-block-size: 136px;
+    padding: 1.25rem;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+  }
+
+  .tray-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .tray-menu-card {
+    padding: 0.9rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.65rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .tray-dual-preview {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .tray-half {
+    border-radius: 10px;
+    padding: 0.7rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .tray-half-light {
+    background: #f8f8f8;
+    border: 1px solid #e2e8f0;
+  }
+
+  .tray-half-dark {
+    background: #323232;
+    border: 1px solid #475569;
+  }
+
+  .tray-card-meta {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .tray-card-meta strong { font-size: 0.9rem; }
+  .tray-card-meta span { font-size: 0.75rem; color: var(--muted); }
+  .tray-card-meta code { font-size: 0.72rem; }
+
+  .theme-tab[data-discord-cat] {
+    padding-inline: 0.95rem;
+    font-size: 0.85rem;
+  }
+
+  .critter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+    gap: 0.85rem;
+  }
+
+  .critter-card {
+    padding: 0.85rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    gap: 0.45rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .critter-preview {
+    inline-size: 100%;
+    min-block-size: 112px;
+    border-radius: 10px;
+    background: #2b2d31;
+    display: grid;
+    place-items: center;
+    padding: 0.65rem;
+  }
+
+  .critter-card strong { font-size: 0.85rem; }
+  .critter-card code { font-size: 0.72rem; color: var(--muted); }
+
+  .portal-footer {
+    margin-block-start: 0.5rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .portal-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .portal-footer a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+
+  @media (forced-colors: active) {
+    .theme-tab[aria-selected="true"]::after { border-block-end-color: Highlight; }
+    .locale-pill[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 1px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-head">
+      <img id="hdr-emblem" src="brands/${defaultSlug}/svg/mark.svg" alt="${escapeHtml(meta.brandName)} mark" width="52" height="52">
+      <div>
+        <h1>${escapeHtml(rendering.portal.title)}</h1>
+        <p>${escapeHtml(rendering.portal.subtitle)}</p>
+      </div>
+    </div>
+    <div class="controls">
+      <a class="btn" href="overview-9-themes.svg" download="sucrose-overview-9-themes.svg">Overview SVG</a>
+      <a class="btn" href="overview-9-themes.png" download="sucrose-overview-9-themes.png">Overview PNG</a>
+      <a class="btn" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
+      <button type="button" class="btn scheme-toggle" id="scheme-toggle">
+        <span class="label-light">Light Mode</span>
+        <span class="label-dark">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <section aria-label="Brand Theme Explorer">
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="9 Brand Color Themes">
+        ${tabButtons}
+      </div>
+    </div>
+
+    <div class="panel-surface" id="active-panel" role="tabpanel" aria-labelledby="tab-${defaultSlug}" tabindex="0">
+      <div class="panel-head">
+        <div>
+          <span class="badge-role" id="p-role"></span>
+          <h2 id="p-title"></h2>
+          <p id="p-desc"></p>
+        </div>
+        <div class="controls">
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="css-tokens-code" aria-label="Copy CSS color variables">Copy CSS Tokens</button>
+            <span class="tip" role="status"></span>
+          </span>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="svg-mark-code" aria-label="Copy mark SVG source">Copy Mark SVG</button>
+            <span class="tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="stage-card stage-light">
+          <div class="stage-title">Light Surface · Primary Mark &amp; Lockup</div>
+          <div class="stage-marks">
+            <img id="p-mark-light" alt="Light background mark" width="156" height="156">
+            <div class="stage-scales">
+              <div class="scale-item"><img id="p-fav-48" alt="48px" width="48" height="48"><span>48px</span></div>
+              <div class="scale-item"><img id="p-fav-32" alt="32px" width="32" height="32"><span>32px</span></div>
+              <div class="scale-item"><img id="p-fav-24" alt="24px" width="24" height="24"><span>24px</span></div>
+              <div class="scale-item"><img id="p-fav-16" alt="16px" width="16" height="16"><span>16px</span></div>
+            </div>
+          </div>
+          <div class="lockup-frame">
+            <img id="p-wordmark-light" alt="Light wordmark" width="360" height="101">
+          </div>
+        </div>
+
+        <div class="stage-card stage-dark">
+          <div class="stage-title">Dark Surface · App Icon &amp; Lockup</div>
+          <div class="stage-marks">
+            <img id="p-app-icon" alt="Squircle app icon" width="148" height="148">
+            <img id="p-mark-dark" alt="Dark background mark" width="144" height="144">
+          </div>
+          <div class="lockup-frame">
+            <img id="p-wordmark-dark" alt="Dark wordmark" width="360" height="101">
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-card">
+        <img id="p-banner" alt="GitHub social preview banner" width="${sw}" height="${sh}">
+      </div>
+
+      <div class="spec-row" id="p-swatches"></div>
+
+      <div class="dl-grid" id="p-downloads"></div>
+
+      <div class="badges-section">
+        <div class="badges-head">
+          <h3>Localized Store Badges (Dark &amp; Light)</h3>
+          <div class="locale-pills" id="badge-locales" role="group" aria-label="Badge locales"></div>
+        </div>
+        <div class="badge-stages" id="p-badges"></div>
+      </div>
+
+      <div class="token-block">
+        <div class="token-bar">
+          <strong>Selected Theme CSS Variables</strong>
+        </div>
+        <pre class="code-box"><code id="css-tokens-code"></code></pre>
+        <pre class="code-box" hidden><code id="svg-mark-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-themes-title">
+    <div class="section-head">
+      <h2 id="all-themes-title">All 9 Brand Color Themes</h2>
+      <p>Select any card to inspect its icons, lockups, banners, and platform containers</p>
+    </div>
+    <div class="overview-grid">
+      ${quickGridCards}
+    </div>
+  </section>
+
+  <section aria-labelledby="shared-title">
+    <div class="section-head">
+      <h2 id="shared-title">Shared Monochrome &amp; System Tray Assets</h2>
+      <p>Color-neutral templates and paused indicators — <code>shared/</code></p>
+    </div>
+    <div class="shared-grid">
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/svg/mark-mono-dark.svg" alt="Monochrome dark mark" width="96" height="96">
+        </div>
+        <strong>Monochrome Dark (${rendering.mark.monoDarkColor})</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/svg/mark-mono-dark.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/png/mark-mono-dark-1024.png" download>1024 PNG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-dark">
+          <img src="shared/svg/mark-mono-light.svg" alt="Monochrome white mark" width="96" height="96">
+        </div>
+        <strong>Monochrome Light (${rendering.mark.monoLightColor})</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/svg/mark-mono-light.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/png/mark-mono-light-1024.png" download>1024 PNG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/svg/mark-mono-paused.svg" alt="Paused tray icon" width="96" height="96">
+        </div>
+        <strong>Paused State (Tray)</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/TrayIconGray.ico" download>TrayIconGray.ico</a>
+          <a class="dl-chip" href="shared/svg/mark-mono-paused.svg" download>SVG</a>
+        </div>
+      </div>
+      <div class="shared-card">
+        <div class="shared-preview stage-light">
+          <img src="shared/tray/TrayIconTemplate@2x.png" alt="macOS menu bar template" width="64" height="64">
+        </div>
+        <strong>macOS Menu Bar Template</strong>
+        <div class="dl-links">
+          <a class="dl-chip" href="shared/tray/TrayIconTemplate.png" download>@1x (32px)</a>
+          <a class="dl-chip" href="shared/tray/TrayIconTemplate@2x.png" download>@2x (64px)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  ${trayMenuHtml}
+
+  ${socialHtml}
+
+  ${discordHtml}
+
+  <footer class="portal-footer">
+    <span>© 2023–2026 Taiizor · <strong>Sucrose Wallpaper Engine</strong> Brand Assets — All Rights Reserved. No redistribution, derivative branding, or AI training permitted.</span>
+    <a href="LICENSE">Brand License (All Rights Reserved)</a>
+  </footer>
+</div>
+
+<script type="application/json" id="brand-payload">${safeJson(payload)}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('brand-payload').textContent);
+const tabs = [...document.querySelectorAll('[data-theme-slug]')];
+const discordTabs = [...document.querySelectorAll('[data-discord-cat]')];
+const quickCards = [...document.querySelectorAll('[data-jump-theme]')];
+const panel = document.getElementById('active-panel');
+let activeSlug = DATA.portalConfig.defaultSlug;
+let activeLocale = DATA.portalConfig.badgeLocales[0]?.code || 'en-GB';
+let activeDiscordCat = DATA.discordCategories[0]?.id || 'animals';
+
+function renderDiscordCategory(catId) {
+  const cat = DATA.discordCategories.find(c => c.id === catId) || DATA.discordCategories[0];
+  if (!cat) return;
+  activeDiscordCat = cat.id;
+
+  const gridEl = document.getElementById('discord-critter-grid');
+  const panelEl = document.getElementById('discord-panel');
+  const subPathEl = document.getElementById('discord-subpath');
+  const sheetDlEl = document.getElementById('discord-sheet-dl');
+  if (panelEl) panelEl.setAttribute('aria-labelledby', 'dtab-' + cat.id);
+  if (subPathEl) subPathEl.textContent = cat.subPath + '/';
+  if (sheetDlEl) {
+    sheetDlEl.href = cat.subPath + '/contact-sheet.png';
+    sheetDlEl.download = cat.dlName;
+  }
+
+  if (gridEl) {
+    gridEl.replaceChildren(...cat.items.map(c => {
+      const card = document.createElement('div');
+      card.className = 'critter-card';
+
+      const prev = document.createElement('div');
+      prev.className = 'critter-preview';
+      const img = document.createElement('img');
+      img.src = cat.subPath + '/svg/' + c.id + '.svg';
+      img.alt = c.label;
+      img.width = 84;
+      img.height = 84;
+      img.loading = 'lazy';
+      prev.append(img);
+
+      const title = document.createElement('strong');
+      title.textContent = c.label;
+      const code = document.createElement('code');
+      code.textContent = c.id + '.png';
+
+      const links = document.createElement('div');
+      links.className = 'dl-links';
+      const aSvg = document.createElement('a');
+      aSvg.className = 'dl-chip';
+      aSvg.href = cat.subPath + '/svg/' + c.id + '.svg';
+      aSvg.download = '';
+      aSvg.textContent = 'SVG';
+
+      const aPng = document.createElement('a');
+      aPng.className = 'dl-chip';
+      aPng.href = cat.subPath + '/png/' + c.id + '.png';
+      aPng.download = '';
+      aPng.textContent = '512 PNG';
+
+      links.append(aSvg, aPng);
+      card.append(prev, title, code, links);
+      return card;
+    }));
+  }
+
+  for (const tab of discordTabs) {
+    const isSel = tab.dataset.discordCat === cat.id;
+    tab.setAttribute('aria-selected', String(isSel));
+    tab.toggleAttribute('focusgroupstart', isSel);
+  }
+}
+
+function renderBadges(slug, localeCode) {
+  const cfg = DATA.portalConfig;
+  const locObj = cfg.badgeLocales.find(l => l.code === localeCode) || cfg.badgeLocales[0];
+  if (!locObj) return;
+  activeLocale = locObj.code;
+
+  const pillsEl = document.getElementById('badge-locales');
+  pillsEl.replaceChildren(...cfg.badgeLocales.map(l => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'locale-pill';
+    btn.setAttribute('aria-pressed', String(l.code === activeLocale));
+    btn.textContent = l.code + ' · ' + l.label;
+    btn.addEventListener('click', () => renderBadges(activeSlug, l.code));
+    return btn;
+  }));
+
+  const stagesEl = document.getElementById('p-badges');
+  const modes = cfg.badgeModes || ['dark', 'light'];
+  stagesEl.replaceChildren(...modes.map(mode => {
+    const stage = document.createElement('div');
+    stage.className = 'badge-stage ' + (mode === 'dark' ? 'stage-dark badge-stage-dark' : 'stage-light badge-stage-light');
+    const stTitle = document.createElement('div');
+    stTitle.className = 'stage-title';
+    const locSpan = document.createElement('span');
+    locSpan.className = 'locale-code';
+    locSpan.textContent = locObj.code;
+    stTitle.append((mode === 'dark' ? 'Dark Mode' : 'Light Mode') + ' · ', locSpan);
+    stage.append(stTitle);
+
+    for (const pid of locObj.providers) {
+      const stem = pid + '-' + locObj.code + '-' + mode;
+      const svgPath = 'brands/' + slug + '/badges/svg/' + stem + '.svg';
+      const pngPath = 'brands/' + slug + '/badges/png/' + stem + '.png';
+
+      const item = document.createElement('div');
+      item.className = 'badge-item';
+      const img = document.createElement('img');
+      img.src = svgPath;
+      img.alt = pid + ' badge (' + locObj.code + ', ' + mode + ')';
+      img.width = 260;
+
+      const row = document.createElement('div');
+      row.className = 'dl-links';
+      const aSvg = document.createElement('a');
+      aSvg.className = 'dl-chip';
+      aSvg.href = svgPath;
+      aSvg.download = '';
+      aSvg.textContent = stem + '.svg';
+
+      const aPng = document.createElement('a');
+      aPng.className = 'dl-chip';
+      aPng.href = pngPath;
+      aPng.download = '';
+      aPng.textContent = stem + '.png';
+
+      row.append(aSvg, aPng);
+      item.append(img, row);
+      stage.append(item);
+    }
+    return stage;
+  }));
+}
+
+function renderTheme(slug) {
+  const theme = DATA.themes.find(t => t.slug === slug);
+  if (!theme) return;
+  activeSlug = slug;
+
+  const base = 'brands/' + theme.slug;
+  document.getElementById('hdr-emblem').src = base + '/svg/mark.svg';
+  document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role;
+  document.getElementById('p-title').textContent = theme.name;
+  document.getElementById('p-desc').textContent = theme.description;
+  panel.setAttribute('aria-labelledby', 'tab-' + theme.slug);
+
+  document.getElementById('p-mark-light').src = base + '/svg/mark.svg';
+  document.getElementById('p-mark-dark').src = base + '/svg/mark.svg';
+  document.getElementById('p-app-icon').src = base + '/svg/app-icon.svg';
+  document.getElementById('p-wordmark-light').src = base + '/svg/wordmark-horizontal-light.svg';
+  document.getElementById('p-wordmark-dark').src = base + '/svg/wordmark-horizontal-dark.svg';
+  document.getElementById('p-banner').src = base + '/svg/banner-social.svg';
+
+  for (const px of [48, 32, 24, 16]) {
+    document.getElementById('p-fav-' + px).src = base + '/png/mark/mark-' + px + '.png';
+  }
+
+  const swatches = [
+    { label: 'Arm 1 (Top / Left)', val: theme.arms[0].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[0][0] + ',' + theme.arms[0][1] + ')' },
+    { label: 'Arm 2 (Right)', val: theme.arms[1].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[1][0] + ',' + theme.arms[1][1] + ')' },
+    { label: 'Arm 3 (Bottom)', val: theme.arms[2].join(' → '), bg: 'linear-gradient(135deg,' + theme.arms[2][0] + ',' + theme.arms[2][1] + ')' },
+    { label: 'Tile Bg & Glow', val: theme.tileBg[0] + ' / ' + theme.core, bg: 'radial-gradient(circle at 50% 45%,' + theme.core + '55,' + theme.tileBg[1] + ')' },
+  ];
+
+  const swEl = document.getElementById('p-swatches');
+  swEl.replaceChildren(...swatches.map(s => {
+    const card = document.createElement('div');
+    card.className = 'swatch-card';
+    const chip = document.createElement('span');
+    chip.className = 'swatch-chip';
+    chip.style.background = s.bg;
+    const info = document.createElement('div');
+    info.className = 'swatch-info';
+    const strong = document.createElement('strong');
+    strong.textContent = s.label;
+    const code = document.createElement('code');
+    code.textContent = s.val;
+    info.append(strong, code);
+    card.append(chip, info);
+    return card;
+  }));
+
+  const cfg = DATA.portalConfig;
+  const downloads = [
+    {
+      title: 'Windows Platform',
+      links: [
+        { label: cfg.iconBase + '.ico', href: base + '/platforms/windows/' + cfg.iconBase + '.ico' },
+        { label: cfg.iconBase + '-tile.ico', href: base + '/platforms/windows/' + cfg.iconBase + '-tile.ico' },
+        { label: 'TrayIcon.ico', href: base + '/platforms/windows/TrayIcon.ico' },
+      ],
+    },
+    {
+      title: 'macOS & Linux',
+      links: [
+        { label: cfg.iconBase + '.icns', href: base + '/platforms/macos/' + cfg.iconBase + '.icns' },
+        { label: 'hicolor 512px', href: base + '/platforms/linux/hicolor/512x512/apps/' + cfg.iconBase + '.png' },
+        { label: 'hicolor scalable.svg', href: base + '/platforms/linux/hicolor/scalable/apps/' + cfg.iconBase + '.svg' },
+      ],
+    },
+    {
+      title: 'Vectors (SVG)',
+      links: [
+        { label: 'mark.svg', href: base + '/svg/mark.svg' },
+        { label: 'app-icon.svg', href: base + '/svg/app-icon.svg' },
+        { label: 'favicon.svg', href: base + '/svg/favicon.svg' },
+        { label: 'banner-social.svg', href: base + '/svg/banner-social.svg' },
+      ],
+    },
+    {
+      title: 'Banners & Tokens',
+      links: [
+        { label: 'preview-sheet.png', href: base + '/preview-sheet.png' },
+        { label: cfg.bannerSocialName, href: base + '/png/banners/' + cfg.bannerSocialName },
+        { label: cfg.bannerHeroName, href: base + '/png/banners/' + cfg.bannerHeroName },
+        { label: 'theme.json', href: base + '/theme.json' },
+      ],
+    },
+  ];
+
+  const dlEl = document.getElementById('p-downloads');
+  dlEl.replaceChildren(...downloads.map(group => {
+    const box = document.createElement('div');
+    box.className = 'dl-box';
+    const h3 = document.createElement('h3');
+    h3.textContent = group.title;
+    const row = document.createElement('div');
+    row.className = 'dl-links';
+    for (const l of group.links) {
+      const a = document.createElement('a');
+      a.className = 'dl-chip';
+      a.href = l.href;
+      a.download = '';
+      a.textContent = l.label;
+      row.append(a);
+    }
+    box.append(h3, row);
+    return box;
+  }));
+
+  const pfx = '--' + cfg.cssVarPrefix + '-';
+  renderBadges(slug, activeLocale);
+  document.getElementById('css-tokens-code').textContent =
+    ':root { /* ' + DATA.meta.productName + ' — ' + theme.name + ' */\\n' +
+    '  ' + pfx + 'arm-1-start: ' + theme.arms[0][0] + '; ' + pfx + 'arm-1-end: ' + theme.arms[0][1] + ';\\n' +
+    '  ' + pfx + 'arm-2-start: ' + theme.arms[1][0] + '; ' + pfx + 'arm-2-end: ' + theme.arms[1][1] + ';\\n' +
+    '  ' + pfx + 'arm-3-start: ' + theme.arms[2][0] + '; ' + pfx + 'arm-3-end: ' + theme.arms[2][1] + ';\\n' +
+    '  ' + pfx + 'core: ' + theme.core + '; ' + pfx + 'accent: ' + theme.accent + ';\\n' +
+    '  ' + pfx + 'tile-top: ' + theme.tileBg[0] + '; ' + pfx + 'tile-bottom: ' + theme.tileBg[1] + ';\\n' +
+    '}';
+
+  document.getElementById('svg-mark-code').textContent = DATA.svgs[theme.slug];
+
+  for (const tab of tabs) {
+    const isSel = tab.dataset.themeSlug === slug;
+    tab.setAttribute('aria-selected', String(isSel));
+    tab.toggleAttribute('focusgroupstart', isSel);
+  }
+  for (const card of quickCards) {
+    card.dataset.active = String(card.dataset.jumpTheme === slug);
+  }
+}
+
+function wireTablist(tabList, onActivate) {
+  tabList.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      onActivate(tab);
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    });
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabList.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabList[nextIdx].focus();
+        onActivate(tabList[nextIdx]);
+        tabList[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      }
+    });
+  });
+}
+
+wireTablist(tabs, (tab) => renderTheme(tab.dataset.themeSlug));
+wireTablist(discordTabs, (tab) => renderDiscordCategory(tab.dataset.discordCat));
+
+quickCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const slug = card.dataset.jumpTheme;
+    renderTheme(slug);
+    document.querySelector('.tablist-wrap').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.getElementById('scheme-toggle').addEventListener('click', () => {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const curDark = meta.content === 'dark' || (meta.content === 'light dark' && sysDark);
+  const target = curDark ? 'light' : 'dark';
+  const matchesSys = (target === 'dark') === sysDark;
+  try {
+    if (matchesSys) localStorage.removeItem('sucrose-brand-scheme');
+    else localStorage.setItem('sucrose-brand-scheme', target);
+  } catch {}
+  meta.content = matchesSys ? 'light dark' : target;
+});
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'sucrose-brand-scheme') {
+    document.querySelector('meta[name="color-scheme"]').content = e.newValue ?? 'light dark';
+  }
+});
+
+const copyTimers = new WeakMap();
+let lastAnnouncement = '';
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastAnnouncement) message += '\\u00A0';
+  lastAnnouncement = message;
+  tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => (tip.textContent = message));
+  copyTimers.set(button, setTimeout(() => {
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    tip.textContent = '';
+  }, 2000));
+}
+
+async function handleCopy(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.textContent.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    reportCopy(button, true);
+  } catch {
+    reportCopy(button, false);
+  }
+}
+
+document.addEventListener('command', (e) => {
+  if (e.command.startsWith('--copy')) handleCopy(e.source, e.target);
+}, true);
+
+if (!('CommandEvent' in window)) {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented) return;
+    const btn = e.target.closest('button[command^="--copy"]');
+    if (!btn) return;
+    const target = document.getElementById(btn.getAttribute('commandfor'));
+    if (target) handleCopy(btn, target);
+  });
+}
+
+renderTheme(activeSlug);
+renderDiscordCategory(activeDiscordCat);
+</script>
+</body>
+</html>
+`;
+}

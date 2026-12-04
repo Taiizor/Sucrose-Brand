@@ -1,0 +1,29 @@
+# Dependencies & package caches
+node_modules/
+.npm/
+.bun/
+_site/
+
+# Generated archives & temporary backups
+*.7z
+*.zip
+*.tar.gz
+*.bak
+*.tmp
+*.log
+
+# OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+AppleDouble
+.LSOverride
+._*
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tentacle-3-mt0" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="360" y2="410"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="tentacle-3-cr" gradientUnits="userSpaceOnUse" x1="202" y1="74" x2="310" y2="136"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+</defs>
+
+    
+    <!-- Side Octo Fins -->
+    <ellipse cx="122" cy="240" rx="30" ry="20" transform="rotate(-24 122 240)" fill="#5EEAD4"/>
+    <ellipse cx="390" cy="240" rx="30" ry="20" transform="rotate(24 390 240)" fill="#5EEAD4"/>
+    <!-- 4 Curled Bottom Tentacles -->
+    <path d="M168 332 C126 376 112 406 140 416 C162 424 180 392 198 354" fill="#0F766E"/>
+    <path d="M220 342 C204 390 202 424 226 424 C244 424 246 390 250 350" fill="#0F766E"/>
+    <path d="M292 342 C308 390 310 424 286 424 C268 424 266 390 262 350" fill="#0F766E"/>
+    <path d="M344 332 C386 376 400 406 372 416 C350 424 332 392 314 354" fill="#0F766E"/>
+    <!-- Bubbly Kraken Head -->
+    <circle cx="256" cy="242" r="126" fill="url(#tentacle-3-mt0)"/>
+    <ellipse cx="216" cy="176" rx="52" ry="26" transform="rotate(-20 216 176)" fill="#FFFFFF" opacity="0.24"/>
+    <ellipse cx="166" cy="266" rx="21" ry="12" fill="#FFE4E6" opacity="0.55"/><ellipse cx="346" cy="266" rx="21" ry="12" fill="#FFE4E6" opacity="0.55"/>
+    <circle cx="200" cy="232" r="19" fill="#0F172A"/><circle cx="312" cy="232" r="19" fill="#0F172A"/><circle cx="193.54" cy="225.54" r="6.46" fill="#FFFFFF"/><circle cx="305.54" cy="225.54" r="6.46" fill="#FFFFFF"/><circle cx="205.32" cy="237.32" r="2.66" fill="#FFFFFF" opacity="0.7"/><circle cx="317.32" cy="237.32" r="2.66" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M236 270 Q256 286 276 270" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    <g transform="rotate(-7 256 116)"><path d="M204 132 L196 82 L232 106 L256 72 L280 106 L316 82 L308 132 Z" fill="url(#tentacle-3-cr)" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/><circle cx="256" cy="114" r="7" fill="#38BDF8"/><circle cx="228" cy="118" r="5" fill="#FB7185"/><circle cx="284" cy="118" r="5" fill="#7BE3C4"/></g>
+    
+  
+</svg>

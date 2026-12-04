@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="shiba-2-sh" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="360" y2="400"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#EA580C"/></linearGradient><linearGradient id="shiba-2-dt" gradientUnits="userSpaceOnUse" x1="186" y1="115" x2="326" y2="185"><stop offset="0" stop-color="#D97706"/><stop offset="1" stop-color="#78350F"/></linearGradient>
+</defs>
+
+    
+    <!-- Fluffy Curled Tail -->
+    <path d="M312 396 C382 398 418 340 384 302 C356 302 344 342 316 368 Z" fill="#FBBF24"/>
+    <path d="M384 302 C400 318 398 340 374 348 C366 328 370 314 384 302 Z" fill="#FEF3C7"/>
+    <!-- Body -->
+    <ellipse cx="256" cy="388" rx="92" ry="56" fill="#EA580C"/>
+    <ellipse cx="256" cy="398" rx="58" ry="44" fill="#FFFBEB"/>
+    <!-- Shiba Perky Ears -->
+    <path d="M148 228 L150 132 Q154 114 174 128 L224 178 Z" fill="#EA580C"/>
+    <path d="M364 228 L362 132 Q358 114 338 128 L288 178 Z" fill="#EA580C"/>
+    <path d="M164 212 L166 150 L208 184 Z" fill="#FED7AA"/>
+    <path d="M348 212 L346 150 L304 184 Z" fill="#FED7AA"/>
+    <!-- Chubby Face & Cream Cheek Mask -->
+    <ellipse cx="256" cy="268" rx="126" ry="96" fill="url(#shiba-2-sh)"/>
+    <path d="M134 274 C166 254 218 256 256 266 C294 256 346 254 378 274 C368 346 318 364 256 364 C194 364 144 346 134 274 Z" fill="#FFFBEB"/>
+    <!-- Cute Uramaki Eyebrow Spots -->
+    <ellipse cx="204" cy="214" rx="16" ry="9" fill="#FEF3C7"/>
+    <ellipse cx="308" cy="214" rx="16" ry="9" fill="#FEF3C7"/>
+    <ellipse cx="174" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="338" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <g><circle cx="202" cy="248" r="16" fill="#0F172A"/><circle cx="310" cy="248" r="16" fill="#0F172A"/><circle cx="196.56" cy="242.56" r="5.12" fill="#FFFFFF"/><circle cx="304.56" cy="242.56" r="5.12" fill="#FFFFFF"/><circle cx="202" cy="248" r="30" fill="#E0F2FE" fill-opacity="0.16" stroke="#F5C466" stroke-width="6"/><circle cx="310" cy="248" r="30" fill="#E0F2FE" fill-opacity="0.16" stroke="#F5C466" stroke-width="6"/><path d="M232 246 Q256 238 280 246" fill="none" stroke="#F5C466" stroke-width="6"/></g>
+    <ellipse cx="256" cy="284" rx="15" ry="11" fill="#0F172A"/>
+    <path d="M236 304 Q246 314 256 302 Q266 314 276 304" fill="none" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+    
+    <ellipse cx="256" cy="174" rx="94" ry="18" fill="#92400E"/><path d="M190 172 C194 114 318 114 322 172 Z" fill="url(#shiba-2-dt)"/><circle cx="256" cy="130" r="9" fill="#FDE047"/><path d="M198 158 H314" stroke="#F59E0B" stroke-width="4" opacity="0.5"/>
+    
+  
+</svg>

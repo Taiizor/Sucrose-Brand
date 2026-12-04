@@ -1,0 +1,447 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://taiizor.github.io/Sucrose-Brand/tokens.schema.json",
+  "title": "Sucrose Wallpaper Engine Brand Tokens",
+  "description": "Schema for tokens.json configuring brand metadata, SVG/PNG rendering parameters, output matrices, portal behavior, and theme color palettes.",
+  "type": "object",
+  "required": ["meta", "themes"],
+  "additionalProperties": false,
+  "definitions": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "6-digit hexadecimal RGB color string (e.g. #6BC4F6)."
+    },
+    "gradientPair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/definitions/hexColor" },
+      "description": "Start and end hex color stops [lightStop, deepStop]."
+    },
+    "pixelDimensions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 64, "maximum": 8192 },
+      "description": "Canvas size [widthPx, heightPx]."
+    },
+    "sizeList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "minimum": 8, "maximum": 8192 }
+    },
+    "badgeEntry": {
+      "type": "object",
+      "required": ["caption", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "caption": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "titleFirst": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference URI or local path."
+    },
+    "meta": {
+      "type": "object",
+      "required": ["brandName", "productName", "subtitle", "emblemName", "tagline", "platforms", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1 },
+        "productName": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string", "minLength": 1 },
+        "emblemName": { "type": "string", "minLength": 1 },
+        "tagline": { "type": "string" },
+        "defaultTheme": {
+          "type": "string",
+          "pattern": "^[0-9]{2}-[a-z0-9-]+$",
+          "description": "Slug of the default active theme in the Brand Portal."
+        },
+        "iconBaseName": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$",
+          "description": "Base filename used for platform binaries (.ico, .icns, hicolor)."
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "description": "Controls all copy, typography, geometry, sheet surfaces, export sizes, and portal defaults.",
+      "additionalProperties": false,
+      "properties": {
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fontFamily": { "type": "string", "minLength": 1 },
+            "wordmarkText": { "type": "string", "minLength": 1 },
+            "stackedSubtitle": { "type": "string" },
+            "wordmarkLetterSpacing": { "type": "number" },
+            "wordmarkColorLight": { "$ref": "#/definitions/hexColor" },
+            "wordmarkColorDark": { "$ref": "#/definitions/hexColor" },
+            "subtitleColorLight": { "$ref": "#/definitions/hexColor" },
+            "subtitleColorDark": { "$ref": "#/definitions/hexColor" }
+          }
+        },
+        "banner": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "headline": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string" },
+            "tagline": { "type": "string" },
+            "headlineColor": { "$ref": "#/definitions/hexColor" },
+            "subtitleColor": { "$ref": "#/definitions/hexColor" },
+            "taglineColor": { "$ref": "#/definitions/hexColor" },
+            "pillTextColor": { "$ref": "#/definitions/hexColor" },
+            "platforms": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "platformSeparator": { "type": "string" },
+            "socialSize": { "$ref": "#/definitions/pixelDimensions" },
+            "heroSize": { "$ref": "#/definitions/pixelDimensions" },
+            "glowPrimaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "glowSecondaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "ringOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "showRings": { "type": "boolean" },
+            "showAccentBar": { "type": "boolean" },
+            "showPlatformPill": { "type": "boolean" },
+            "showThemeLabel": { "type": "boolean" },
+            "themeLabelSuffix": { "type": "string" }
+          }
+        },
+        "mark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dOut": { "type": "number", "exclusiveMinimum": 0 },
+            "rotationDeg": { "type": "number", "minimum": -360, "maximum": 360 },
+            "scale": { "type": "number", "exclusiveMinimum": 0 },
+            "smallScaleMultiplier": { "type": "number", "exclusiveMinimum": 0 },
+            "opticalSmallMaxPx": { "type": "integer", "minimum": 0, "maximum": 256 },
+            "tileMarkScale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "tilePadding": { "type": "number", "minimum": 0, "maximum": 256 },
+            "tileRadius": { "type": "number", "minimum": 0 },
+            "tileGlowOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "tileTrimOpacityTop": { "type": "number", "minimum": 0, "maximum": 1 },
+            "castShadowOffset": { "type": "number", "minimum": 0, "maximum": 64 },
+            "overlapShadowColor": { "$ref": "#/definitions/hexColor" },
+            "overlapShadowOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "glassHighlightColor": { "$ref": "#/definitions/hexColor" },
+            "glassHighlightOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "glassHighlightWidth": { "type": "number", "minimum": 0 },
+            "monoDarkColor": { "$ref": "#/definitions/hexColor" },
+            "monoLightColor": { "$ref": "#/definitions/hexColor" },
+            "monoPausedColor": { "$ref": "#/definitions/hexColor" },
+            "monoPausedOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "monoGapWidth": { "type": "number", "minimum": 0 }
+          }
+        },
+        "overview": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "columns": { "type": "integer", "minimum": 1, "maximum": 9 },
+            "headerTitle": { "type": "string", "minLength": 1 },
+            "headerSubtitle": { "type": "string" },
+            "canvasBg": { "$ref": "#/definitions/hexColor" },
+            "headerBg": { "$ref": "#/definitions/hexColor" },
+            "lightCellBg": { "$ref": "#/definitions/hexColor" },
+            "darkCellBg": { "$ref": "#/definitions/hexColor" }
+          }
+        },
+        "previewSheet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "canvasBg": { "$ref": "#/definitions/hexColor" },
+            "headerBg": { "$ref": "#/definitions/hexColor" },
+            "lightCardBg": { "$ref": "#/definitions/hexColor" },
+            "darkCardBg": { "$ref": "#/definitions/hexColor" },
+            "swatchCardBg": { "$ref": "#/definitions/hexColor" },
+            "lightSectionTitle": { "type": "string", "minLength": 1 },
+            "darkSectionTitle": { "type": "string", "minLength": 1 },
+            "bannerSectionTitle": { "type": "string", "minLength": 1 },
+            "monoSectionTitle": { "type": "string", "minLength": 1 },
+            "platformSectionTitle": { "type": "string", "minLength": 1 }
+          }
+        },
+        "portal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string" },
+            "defaultColorMode": { "type": "string", "enum": ["system", "light", "dark"] },
+            "cssVarPrefix": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "lightStageBg": { "$ref": "#/definitions/hexColor" },
+            "darkStageBg": { "$ref": "#/definitions/hexColor" }
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "markPngSizes": { "$ref": "#/definitions/sizeList" },
+            "appIconPngSizes": { "$ref": "#/definitions/sizeList" },
+            "windowsIcoSizes": { "$ref": "#/definitions/sizeList" },
+            "windowsTrayIcoSizes": { "$ref": "#/definitions/sizeList" },
+            "linuxHicolorSizes": { "$ref": "#/definitions/sizeList" },
+            "wordmarkHorizontalPngWidth": { "type": "integer", "minimum": 128, "maximum": 8192 },
+            "wordmarkStackedPngWidth": { "type": "integer", "minimum": 128, "maximum": 8192 }
+          }
+        },
+        "badges": {
+          "type": "object",
+          "description": "Localized dark/light store & download badges generated under each brands/<slug>/badges/.",
+          "additionalProperties": false,
+          "properties": {
+            "size": { "$ref": "#/definitions/pixelDimensions" },
+            "pngWidth": { "type": "integer", "minimum": 120, "maximum": 4096 },
+            "radius": { "type": "number", "minimum": 0, "maximum": 120 },
+            "fontFamily": { "type": "string", "minLength": 1 },
+            "borderOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "glowOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "showAccentBar": { "type": "boolean" },
+            "showSucroseMark": { "type": "boolean" },
+            "modes": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "enum": ["dark", "light"] }
+            },
+            "providers": {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[a-z0-9-]+$": {
+                  "type": "object",
+                  "required": ["icon", "defaultTitle"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": { "type": "string", "enum": ["github", "microsoft", "sucrose"] },
+                    "defaultTitle": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            },
+            "locales": {
+              "type": "object",
+              "description": "Map of canonical BCP-47 locale codes (<lang>-<REGION>, e.g. en-GB, ja-JP, tr-TR, zh-CN, es-ES).",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[a-z]{2,3}-([A-Z]{2}|[0-9]{3})$": {
+                  "type": "object",
+                  "required": ["label"],
+                  "properties": {
+                    "label": { "type": "string", "minLength": 1 }
+                  },
+                  "additionalProperties": { "$ref": "#/definitions/badgeEntry" }
+                }
+              }
+            }
+          }
+        },
+        "microsoftStore": {
+          "type": "object",
+          "description": "Microsoft Partner Center desktop Store listing images (squares and non-stretched rectangular scenes).",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "themes": {
+              "oneOf": [
+                { "type": "string", "enum": ["all"] },
+                { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{2}-[a-z0-9-]+$" }, "minItems": 1 }
+              ]
+            },
+            "filePrefix": { "type": "string" },
+            "faviconMaxPx": { "type": "integer", "minimum": 16, "maximum": 128 },
+            "includePlatformPill": { "type": "boolean" },
+            "variants": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["clean", "branded"] },
+              "minItems": 1
+            },
+            "squareSizes": { "$ref": "#/definitions/sizeList" },
+            "tileSizes": { "$ref": "#/definitions/sizeList" },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["size", "layout"],
+                "additionalProperties": false,
+                "properties": {
+                  "size": { "$ref": "#/definitions/pixelDimensions" },
+                  "layout": {
+                    "type": "string",
+                    "enum": ["hero", "portrait-poster", "box-landscape", "compact-wide"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "discord": {
+          "type": "object",
+          "description": "Shared theme-independent Discord Rich Presence assets under shared/discord/{animals,robots,monsters}/.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "size": { "type": "integer", "minimum": 128, "maximum": 1024 },
+            "includeContactSheet": { "type": "boolean" },
+            "animals": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "collections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["cat", "axolotl", "fox", "frog", "panda", "penguin", "bunny", "shiba", "owl"]
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "robots": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "collections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["cyber-bot", "neko-bot", "crt-bot", "astro-bot", "sprout-bot", "music-bot", "mech-bot", "dino-bot", "pixel-bot"]
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "monsters": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "collections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["cyclops", "horn", "slime", "ghost", "tentacle", "triclops", "golem", "imp", "puff"]
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        "trayMenu": {
+          "type": "object",
+          "description": "Shared theme-agnostic tray ContextMenuStrip replacement icons for Sucrose.Shared.Launcher/Assets under shared/tray/menu/.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "pngSize": { "type": "integer", "minimum": 16, "maximum": 512 },
+            "icoSizes": { "$ref": "#/definitions/sizeList" },
+            "includeContactSheet": { "type": "boolean" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "DashboardLayout",
+                  "LightOn",
+                  "LightOff",
+                  "Fire",
+                  "Change",
+                  "ColorPalette",
+                  "Engineering",
+                  "TestTube",
+                  "Sent",
+                  "Reload",
+                  "Exit",
+                  "UpdateCheck",
+                  "WallpaperChange"
+                ]
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "social": {
+          "type": "object",
+          "description": "Shared Soft Glass Studio circular social platform icons for Sucrose.Portal/Assets/Social under shared/social/.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "pngSize": { "type": "integer", "minimum": 16, "maximum": 512 },
+            "includeContactSheet": { "type": "boolean" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Email",
+                  "YouTube",
+                  "Facebook",
+                  "Instagram",
+                  "Twitter",
+                  "Reddit",
+                  "LinkedIn"
+                ]
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "slug", "id", "name", "role", "description", "arms", "core", "tileBg", "accent", "accentLight"],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "slug": {
+            "type": "string",
+            "pattern": "^[0-9]{2}-[a-z0-9-]+$",
+            "description": "Ordered directory slug (e.g. 01-satin-spectrum)."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "arms": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "$ref": "#/definitions/gradientPair" },
+            "description": "Three arm gradient pairs ordered [topLeftArm, rightArm, bottomArm]."
+          },
+          "core": { "$ref": "#/definitions/hexColor" },
+          "tileBg": { "$ref": "#/definitions/gradientPair" },
+          "accent": { "$ref": "#/definitions/hexColor" },
+          "accentLight": { "$ref": "#/definitions/hexColor" }
+        }
+      }
+    }
+  }
+}

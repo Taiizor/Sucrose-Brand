@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cat-3-f" gradientUnits="userSpaceOnUse" x1="170" y1="150" x2="340" y2="390"><stop offset="0" stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/></linearGradient><linearGradient id="cat-3-nc" gradientUnits="userSpaceOnUse" x1="181" y1="114" x2="336" y2="199"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+</defs>
+
+    
+    
+    <!-- Tail -->
+    <path d="M174 402 C122 410 108 380 130 358" fill="none" stroke="#64748B" stroke-width="24" stroke-linecap="round"/>
+    <!-- Body -->
+    <ellipse cx="256" cy="390" rx="94" ry="58" fill="#64748B"/>
+    
+    <!-- Ears -->
+    <path d="M148 238 L154 146 Q158 128 176 140 L226 184 Z" fill="#64748B"/>
+    <path d="M364 238 L358 146 Q354 128 336 140 L286 184 Z" fill="#64748B"/>
+    <path d="M166 220 L170 164 L208 194 Z" fill="#FDA4AF"/>
+    <path d="M346 220 L342 164 L304 194 Z" fill="#FDA4AF"/>
+    <!-- Head -->
+    <ellipse cx="256" cy="272" rx="116" ry="94" fill="url(#cat-3-f)"/>
+    <rect x="249" y="182" width="14" height="24" rx="7" fill="#0F172A" opacity="0.18"/>
+    <rect x="226" y="188" width="11" height="19" rx="5.5" fill="#0F172A" opacity="0.14"/>
+    <rect x="275" y="188" width="11" height="19" rx="5.5" fill="#0F172A" opacity="0.14"/>
+    <ellipse cx="182" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="330" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <path d="M189 260 Q206 277 223 260" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/><path d="M289 260 Q306 277 323 260" fill="none" stroke="#0F172A" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M248 284 L264 284 L256 294 Z" fill="#FB7185"/>
+    <path d="M236 300 Q246 310 256 298 Q266 310 276 300" fill="none" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M126 274 L162 280 M124 298 L160 295" stroke="#0F172A" stroke-opacity="0.4" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M386 274 L350 280 M388 298 L352 295" stroke="#0F172A" stroke-opacity="0.4" stroke-width="5.5" stroke-linecap="round"/>
+    
+    <path d="M184 188 C202 116 304 118 360 164 C336 180 314 186 184 188 Z" fill="url(#cat-3-nc)"/><circle cx="362" cy="168" r="18" fill="#F8FAFC"/><rect x="178" y="178" width="154" height="24" rx="12" fill="#E0F2FE"/>
+    
+    
+    <g fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-weight="800"><text x="344" y="146" font-size="30" opacity="0.95">Z</text><text x="368" y="122" font-size="22" fill="#A78BFA" opacity="0.88">z</text><text x="386" y="104" font-size="16" fill="#7BE3C4" opacity="0.8">z</text></g>
+    
+  
+</svg>

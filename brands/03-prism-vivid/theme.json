@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "03-prism-vivid",
+  "id": "prism-vivid",
+  "name": "Prism Vivid",
+  "role": "High-Energy Primary Triad",
+  "description": "Energetic primary triad contrasting electric blue, sunlit gold, and crimson coral.",
+  "colors": {
+    "arm1": {
+      "start": "#38BDF8",
+      "end": "#1D4ED8"
+    },
+    "arm2": {
+      "start": "#FCD34D",
+      "end": "#F59E0B"
+    },
+    "arm3": {
+      "start": "#FB7185",
+      "end": "#E11D48"
+    },
+    "coreGlow": "#38BDF8",
+    "tileBackground": {
+      "top": "#1A1D2B",
+      "bottom": "#0E1019"
+    },
+    "accent": "#1D4ED8",
+    "accentLight": "#38BDF8"
+  }
+}

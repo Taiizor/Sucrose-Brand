@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="horn-1-mh0" gradientUnits="userSpaceOnUse" x1="130" y1="130" x2="380" y2="420"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/></linearGradient><linearGradient id="horn-1-scrf" gradientUnits="userSpaceOnUse" x1="158" y1="316" x2="354" y2="396"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+</defs>
+
+    
+    <!-- Curved Crescent Horns -->
+    <path d="M172 178 C134 148 134 108 164 98 C166 124 180 144 202 158 Z" fill="#FEF3C7"/>
+    <path d="M340 178 C378 148 378 108 348 98 C346 124 332 144 310 158 Z" fill="#FEF3C7"/>
+    <!-- Plump Trapezoid Yeti Monster Body -->
+    <path d="M126 246 C126 164 182 142 256 142 C330 142 386 164 386 246 L402 372 C406 410 368 424 328 420 L314 398 L198 398 L184 420 C144 424 106 410 110 372 Z" fill="url(#horn-1-mh0)"/>
+    <ellipse cx="256" cy="340" rx="92" ry="66" fill="#F3E8FF"/>
+    <ellipse cx="256" cy="236" rx="102" ry="68" fill="#F3E8FF" opacity="0.28"/>
+    <ellipse cx="168" cy="266" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="344" cy="266" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <circle cx="204" cy="224" r="18" fill="#0F172A"/><circle cx="308" cy="224" r="18" fill="#0F172A"/><circle cx="197.88" cy="217.88" r="6.12" fill="#FFFFFF"/><circle cx="301.88" cy="217.88" r="6.12" fill="#FFFFFF"/><circle cx="209.04" cy="229.04" r="2.52" fill="#FFFFFF" opacity="0.7"/><circle cx="313.04" cy="229.04" r="2.52" fill="#FFFFFF" opacity="0.7"/>
+    <!-- Cute Underbite Fang Smile -->
+    <path d="M208 266 Q256 296 304 266" fill="none" stroke="#0F172A" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M218 272 L228 256 L238 278 Z" fill="#FFFFFF"/>
+    <path d="M274 278 L284 256 L294 272 Z" fill="#FFFFFF"/>
+    <rect x="274" y="350" width="40" height="68" rx="18" transform="rotate(-8 294 384)" fill="#0D9488"/><path d="M178 338 Q256 360 334 338" fill="none" stroke="url(#horn-1-scrf)" stroke-width="40" stroke-linecap="round"/><path d="M188 331 Q256 353 324 331" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+    
+    
+  
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="ghost-3-mg0" gradientUnits="userSpaceOnUse" x1="140" y1="110" x2="370" y2="420"><stop offset="0" stop-color="#F3E8FF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient><linearGradient id="ghost-3-wz" gradientUnits="userSpaceOnUse" x1="200" y1="50" x2="322" y2="138"><stop offset="0" stop-color="#818CF8"/><stop offset="0.6" stop-color="#4F46E5"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+</defs>
+<g transform="translate(0 12)">
+    
+    <!-- Floating Pastel Ghost Arms -->
+    <ellipse cx="116" cy="276" rx="28" ry="18" transform="rotate(-24 116 276)" fill="#C4B5FD"/>
+    <ellipse cx="396" cy="276" rx="28" ry="18" transform="rotate(24 396 276)" fill="#C4B5FD"/>
+    <!-- Scalloped Wisp Dome Body (rich pastel tint + rim stroke so sharp on Light Discord too) -->
+    <path d="M126 266 C126 154 182 114 256 114 C330 114 386 154 386 266 V388 Q364 414 342 388 Q314 360 286 388 Q256 416 226 388 Q198 360 170 388 Q148 414 126 388 Z" fill="url(#ghost-3-mg0)" stroke="#6366F1" stroke-opacity="0.32" stroke-width="6"/>
+    <ellipse cx="220" cy="176" rx="56" ry="24" transform="rotate(-18 220 176)" fill="#FFFFFF" opacity="0.48"/>
+    <ellipse cx="168" cy="268" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="344" cy="268" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <path d="M186 236 Q204 214 222 236" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><path d="M290 236 Q308 214 326 236" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="256" cy="264" rx="14" ry="16" fill="#0F172A"/>
+    <ellipse cx="256" cy="270" rx="8" ry="6" fill="#FB7185"/>
+    <ellipse cx="256" cy="136" rx="108" ry="22" fill="#312E81"/><path d="M192 132 L264 48 L320 132 Z" fill="url(#ghost-3-wz)"/><path d="M200 116 Q256 130 312 116" fill="none" stroke="#F5C466" stroke-width="11" stroke-linecap="round"/><path d="M246 79 Q248.52 85.48 255 88 Q248.52 90.52 246 97 Q243.48 90.52 237 88 Q243.48 85.48 246 79Z" fill="#FDE047" opacity="0.92"/><path d="M278 97 Q279.96 102.04 285 104 Q279.96 105.96 278 111 Q276.04 105.96 271 104 Q276.04 102.04 278 97Z" fill="#7BE3C4" opacity="0.92"/>
+    <g><path d="M352 306 L312 418" stroke="#F59E0B" stroke-width="11" stroke-linecap="round"/><path d="M354 266 Q361.28 284.72 380 292 Q361.28 299.28 354 318 Q346.72 299.28 328 292 Q346.72 284.72 354 266Z" fill="#7BE3C4" opacity="0.92"/><path d="M354 279 Q357.64 288.36 367 292 Q357.64 295.64 354 305 Q350.36 295.64 341 292 Q350.36 288.36 354 279Z" fill="#FFFFFF" opacity="0.92"/></g>
+  </g>
+</svg>

@@ -1,0 +1,704 @@
+/**
+ * SVG asset builder for the Sucrose Wallpaper Engine Kinetic Notch identity.
+ * Every text label, font, color override, and geometry parameter is driven by `tokens.json` (`rendering`).
+ */
+
+import { DEFAULT_RENDERING } from './palettes.mjs';
+
+const CX = 512;
+const CY = 548;
+
+const f = (n) => {
+  const v = Math.round(n * 100) / 100;
+  return String(Object.is(v, -0) ? 0 : v);
+};
+
+const rad = (deg) => (deg * Math.PI) / 180;
+const polar = (cx, cy, r, deg) => [cx + r * Math.cos(rad(deg)), cy + r * Math.sin(rad(deg))];
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function stops(arr) {
+  return arr
+    .map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`)
+    .join('');
+}
+
+function lin(id, x1, y1, x2, y2, st) {
+  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}">${stops(st)}</linearGradient>`;
+}
+
+function radial(id, cx, cy, r, st) {
+  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fx="${f(cx)}" fy="${f(cy)}">${stops(st)}</radialGradient>`;
+}
+
+function wrapSvg(width, height, viewBox, body, defs = '') {
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}">\n` +
+    (defs ? `<defs>\n${defs}\n</defs>\n` : '') +
+    `${body}\n</svg>\n`
+  );
+}
+
+/** Exact handcrafted kinetic swallowtail notch arm path centered at local origin. */
+export function buildKineticNotchArmPath(dOut = 198) {
+  const kScale = dOut / 195;
+  const S = (x, y) => `${f(x * kScale)} ${f(y * kScale)}`;
+  return (
+    `M${S(-166, 116)}` +
+    `C${S(-224, 116)} ${S(-262, 68)} ${S(-232, 14)}` +
+    `L${S(-64, -278)}` +
+    `C${S(-26, -344)} ${S(62, -344)} ${S(100, -278)}` +
+    `L${S(196, -112)}` +
+    `C${S(162, -152)} ${S(112, -162)} ${S(62, -158)}` +
+    `L${S(-96, 116)}Z`
+  );
+}
+
+/**
+ * Renders the 3-arm cyclically woven glass prism group with symmetric corner overlap shading
+ * and continuous translucent white bevel highlights.
+ */
+export function buildMarkLayers(theme, uid, scale = DEFAULT_RENDERING.mark.scale, markCfg = DEFAULT_RENDERING.mark) {
+  const barLocal = buildKineticNotchArmPath(markCfg.dOut);
+  const rotOff = markCfg.rotationDeg || 0;
+  const rots = [0, 120, 240];
+  let defs = '';
+  let inner = '';
+
+  rots.forEach((r, i) => {
+    const ang = r + rotOff;
+    const g0 = polar(0, 0, 250, ang - 120);
+    const g1 = polar(0, 0, 250, ang + 60);
+    defs += lin(`${uid}-g${i}`, g0[0], g0[1], g1[0], g1[1], [
+      [0, theme.arms[i][0]],
+      [1, theme.arms[i][1]],
+    ]);
+    defs += `<clipPath id="${uid}-c${i}"><path d="${barLocal}" transform="rotate(${ang})"/></clipPath>`;
+  });
+
+  // Base 3 arms
+  rots.forEach((r, i) => {
+    const ang = r + rotOff;
+    inner += `<path d="${barLocal}" transform="rotate(${ang})" fill="url(#${uid}-g${i})"/>`;
+  });
+
+  // Cyclic weave BEFORE corner shadows so Arm 0 sits over Arm 2 and receives identical darkening
+  const ang0 = rots[0] + rotOff;
+  inner += `<g clip-path="url(#${uid}-c2)"><path d="${barLocal}" transform="rotate(${ang0})" fill="url(#${uid}-g0)"/></g>`;
+
+  // Symmetric fold cast shadows & translucent overlap darkening across all 3 corners
+  const shadowOff = markCfg.castShadowOffset ?? 10;
+  for (let i = 0; i < 3; i++) {
+    const next = (i + 1) % 3;
+    const angNext = rots[next] + rotOff;
+    const dx = Math.cos(rad(angNext + 30)) * shadowOff;
+    const dy = Math.sin(rad(angNext + 30)) * shadowOff;
+    inner += `<g clip-path="url(#${uid}-c${i})"><g transform="translate(${f(dx)} ${f(dy)})"><path d="${barLocal}" transform="rotate(${angNext})" fill="${markCfg.overlapShadowColor}" fill-opacity="${f(markCfg.overlapShadowOpacity)}"/></g></g>`;
+  }
+
+  // Translucent glass bevel rim highlight across all 3 arms
+  rots.forEach((r, i) => {
+    const ang = r + rotOff;
+    inner += `<g clip-path="url(#${uid}-c${i})"><path d="${barLocal}" transform="rotate(${ang})" fill="none" stroke="${markCfg.glassHighlightColor}" stroke-opacity="${f(markCfg.glassHighlightOpacity)}" stroke-width="${f(markCfg.glassHighlightWidth)}"/></g>`;
+  });
+
+  return {
+    defs,
+    group: `<g transform="translate(${CX} ${CY}) scale(${f(scale)})">${inner}</g>`,
+  };
+}
+
+/** Builds a monochrome stencil SVG with configurable separation gaps across the woven folds. */
+export function buildMonoSvg(uid, fill = 'currentColor', opacity = 1, markCfg = DEFAULT_RENDERING.mark) {
+  const barLocal = buildKineticNotchArmPath(markCfg.dOut);
+  const rotOff = markCfg.rotationDeg || 0;
+  const defs =
+    `<mask id="${uid}-mo">` +
+    `<rect x="-512" y="-512" width="1024" height="1024" fill="#000"/>` +
+    [0, 120, 240]
+      .map((r) => {
+        const ang = r + rotOff;
+        return (
+          `<path d="${barLocal}" transform="rotate(${ang})" fill="#fff" stroke="#000" stroke-width="${f(markCfg.monoGapWidth)}"/>` +
+          `<path d="${barLocal}" transform="rotate(${ang})" fill="#fff"/>`
+        );
+      })
+      .join('') +
+    `</mask>`;
+  const opAttr = opacity < 1 ? ` fill-opacity="${f(opacity)}"` : '';
+  const monoScale = markCfg.scale * markCfg.smallScaleMultiplier;
+  const body =
+    `<g transform="translate(${CX} ${CY}) scale(${f(monoScale)})">` +
+    `<rect x="-512" y="-512" width="1024" height="1024" fill="${fill}"${opAttr} mask="url(#${uid}-mo)"/>` +
+    `</g>`;
+  return wrapSvg(1024, 1024, '0 0 1024 1024', body, defs);
+}
+
+/** Builds reusable vector layers (defs + group) for the squircle app icon container. */
+export function buildAppIconLayers(theme, uid, markCfg = DEFAULT_RENDERING.mark) {
+  const tileLayers = buildMarkLayers(theme, `${uid}-mark`, markCfg.scale, markCfg);
+  const pad = markCfg.tilePadding ?? 32;
+  const boxSize = 1024 - pad * 2;
+  const rx = markCfg.tileRadius;
+  const trimRx = Math.max(0, rx - 3);
+  const trimTop = markCfg.tileTrimOpacityTop ?? 0.24;
+
+  const defs =
+    lin(`${uid}-tbg`, 512, pad, 512, 1024 - pad, [
+      [0, theme.tileBg[0]],
+      [1, theme.tileBg[1]],
+    ]) +
+    lin(`${uid}-trim`, 512, pad, 512, 1024 - pad, [
+      [0, '#FFFFFF', trimTop],
+      [0.35, '#FFFFFF', 0.05],
+      [1, '#FFFFFF', 0.08],
+    ]) +
+    radial(`${uid}-tglow`, 512, 512, 460, [
+      [0, theme.core, markCfg.tileGlowOpacity],
+      [1, theme.core, 0],
+    ]) +
+    `<clipPath id="${uid}-tclip"><rect x="${f(pad)}" y="${f(pad)}" width="${f(boxSize)}" height="${f(boxSize)}" rx="${f(rx)}"/></clipPath>` +
+    tileLayers.defs;
+
+  const group =
+    `<rect x="${f(pad)}" y="${f(pad)}" width="${f(boxSize)}" height="${f(boxSize)}" rx="${f(rx)}" fill="url(#${uid}-tbg)"/>` +
+    `<rect x="${f(pad)}" y="${f(pad)}" width="${f(boxSize)}" height="${f(boxSize)}" rx="${f(rx)}" fill="url(#${uid}-tglow)"/>` +
+    `<g clip-path="url(#${uid}-tclip)">` +
+    `<g transform="translate(512 512) scale(${f(markCfg.tileMarkScale)}) translate(-512 -512)">${tileLayers.group}</g>` +
+    `</g>` +
+    `<rect x="${f(pad + 3)}" y="${f(pad + 3)}" width="${f(boxSize - 6)}" height="${f(boxSize - 6)}" rx="${f(trimRx)}" fill="none" stroke="url(#${uid}-trim)" stroke-width="6"/>`;
+
+  return { defs, group };
+}
+
+/** Builds horizontal or stacked typographic lockup SVG using typography tokens. */
+function buildWordmark(theme, uid, { layout, mode }, rendering = DEFAULT_RENDERING) {
+  const typo = rendering.typography;
+  const markCfg = rendering.mark;
+  const dark = mode === 'dark';
+  const textColor = dark ? typo.wordmarkColorDark : typo.wordmarkColorLight;
+  const subColor = dark ? typo.subtitleColorDark : typo.subtitleColorLight;
+  const fontAttr = escapeXml(typo.fontFamily);
+  const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
+
+  if (layout === 'horizontal') {
+    const W = 1280;
+    const H = 360;
+    const markScale = 264 / 1024;
+    const markTx = 190 - CX * markScale;
+    const markTy = 172 - CY * markScale;
+    const body =
+      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+      `<text x="368" y="218" font-family="${fontAttr}" font-size="146" font-weight="700" letter-spacing="${f(typo.wordmarkLetterSpacing)}" fill="${textColor}">${escapeXml(typo.wordmarkText)}</text>`;
+    return wrapSvg(W, H, `0 0 ${W} ${H}`, body, layers.defs);
+  }
+
+  const W = 800;
+  const H = 800;
+  const markScale = 440 / 1024;
+  const markTx = 400 - CX * markScale;
+  const markTy = 290 - CY * markScale;
+  const subText = typo.stackedSubtitle
+    ? `<text x="400" y="676" text-anchor="middle" font-family="${fontAttr}" font-size="22" font-weight="600" letter-spacing="6" fill="${subColor}">${escapeXml(typo.stackedSubtitle)}</text>`
+    : '';
+  const body =
+    `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+    `<text x="400" y="618" text-anchor="middle" font-family="${fontAttr}" font-size="120" font-weight="700" letter-spacing="${f(typo.wordmarkLetterSpacing + 1)}" fill="${textColor}">${escapeXml(typo.wordmarkText)}</text>` +
+    subText;
+  return wrapSvg(W, H, `0 0 ${W} ${H}`, body, layers.defs);
+}
+
+/** Builds shared full-bleed theme gradient canvas, radial core glow, and optional orbital rings. */
+function buildSceneCanvas(theme, uid, width, height, mx, my, markSize, bn) {
+  const minD = Math.max(Math.min(width, height), 220);
+  const barSpanStart = width * 0.36;
+  const barSpanEnd = width * 0.64;
+  const defs =
+    lin(`${uid}-bg`, 0, 0, width, height, [
+      [0, theme.tileBg[0]],
+      [1, theme.tileBg[1]],
+    ]) +
+    radial(`${uid}-glow-a`, mx, my, minD * 0.74, [
+      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [1, theme.core, 0],
+    ]) +
+    radial(`${uid}-glow-b`, width - minD * 0.26, height * 0.72, minD * 0.68, [
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [1, theme.arms[2][0], 0],
+    ]) +
+    lin(`${uid}-bar`, barSpanStart, 0, barSpanEnd, 0, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]);
+
+  const strokeW = Math.max(0.8, minD * 0.0022);
+  const rings = bn.showRings
+    ? `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+      `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.66)}" stroke-width="${f(strokeW * 1.4)}"/>` +
+      `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.96)}" stroke-width="${f(strokeW)}" stroke-dasharray="${f(strokeW * 7)} ${f(strokeW * 9)}"/>` +
+      `</g>`
+    : '';
+
+  const backdrop =
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-bg)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-a)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-b)"/>` +
+    rings;
+
+  return { defs, backdrop };
+}
+
+/** Places a centered Kinetic Notch vector mark at (`mx`, `my`) with pixel size `markSize`. */
+function placeCenteredMark(theme, uid, mx, my, markSize, markCfg) {
+  const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
+  const ms = markSize / 1024;
+  const tx = mx - CX * ms;
+  const ty = my - CY * ms;
+  return {
+    defs: layers.defs,
+    group: `<g transform="translate(${f(tx)} ${f(ty)}) scale(${f(ms)})">${layers.group}</g>`,
+  };
+}
+
+/** Builds widescreen social / hero brand banners (`1280x640`, `1920x1080`, `2400x1200`, `3840x2160`) driven by `rendering.banner`. */
+function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering = DEFAULT_RENDERING) {
+  const bn = rendering.banner;
+  const markCfg = rendering.mark;
+  const fontAttr = escapeXml(rendering.typography.fontFamily);
+  const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
+  const k = Math.min(width / 1280, height / 640);
+  const includePill = showPlatformPill ?? bn.showPlatformPill;
+
+  const defs =
+    lin(`${uid}-bg`, 0, 0, width, height, [
+      [0, theme.tileBg[0]],
+      [1, theme.tileBg[1]],
+    ]) +
+    radial(`${uid}-glow-a`, 286 * k, height * 0.49, 440 * k, [
+      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [1, theme.core, 0],
+    ]) +
+    radial(`${uid}-glow-b`, width - 240 * k, height * 0.65, 420 * k, [
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [1, theme.arms[2][0], 0],
+    ]) +
+    lin(`${uid}-bar`, 536 * k, 0, 770 * k, 0, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]) +
+    layers.defs;
+
+  const rings = bn.showRings
+    ? `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+      `<circle cx="${f(286 * k)}" cy="${f(height * 0.5)}" r="${f(230 * k)}" stroke-width="${f(1.5 * k)}"/>` +
+      `<circle cx="${f(286 * k)}" cy="${f(height * 0.5)}" r="${f(340 * k)}" stroke-width="${f(1 * k)}" stroke-dasharray="${f(8 * k)} ${f(10 * k)}"/>` +
+      `</g>`
+    : '';
+
+  const markSize = 350 * k;
+  const markScale = markSize / 1024;
+  const markTx = 286 * k - CX * markScale;
+  const markTy = height * 0.49 - CY * markScale;
+  const tx = 532 * k;
+
+  const platformLine = (bn.platforms || []).join(bn.platformSeparator ?? '  ·  ');
+  const pillW = Math.max(240, platformLine.length * 10.8 + 44);
+  const pillTextCol = bn.pillTextColor || '#E2E8F0';
+
+  let extra = '';
+  if (bn.subtitle) {
+    extra += `<text x="${f(tx + 4 * k)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(38 * k)}" font-weight="600" letter-spacing="${f(-0.4 * k)}" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`;
+  }
+  if (bn.showAccentBar) {
+    extra += `<rect x="${f(tx + 4 * k)}" y="${f(height * 0.545)}" width="${f(230 * k)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="url(#${uid}-bar)"/>`;
+  }
+  if (bn.tagline) {
+    extra += `<text x="${f(tx + 4 * k)}" y="${f(height * 0.625)}" font-family="${fontAttr}" font-size="${f(22 * k)}" font-weight="400" fill="${bn.taglineColor}">${escapeXml(bn.tagline)}</text>`;
+  }
+  if (includePill && platformLine) {
+    extra +=
+      `<rect x="${f(tx + 4 * k)}" y="${f(height * 0.68)}" width="${f(pillW * k)}" height="${f(40 * k)}" rx="${f(20 * k)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.5 * k)}"/>` +
+      `<text x="${f(tx + (4 + pillW / 2) * k)}" y="${f(height * 0.68 + 26 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(18 * k)}" font-weight="600" letter-spacing="${f(0.8 * k)}" fill="${pillTextCol}">${escapeXml(platformLine)}</text>`;
+  }
+  if (bn.showThemeLabel) {
+    const label = `${theme.name}${bn.themeLabelSuffix ? ` ${bn.themeLabelSuffix}` : ''}`;
+    extra += `<text x="${f(width - 42 * k)}" y="${f(height - 30 * k)}" text-anchor="end" font-family="${fontAttr}" font-size="${f(16 * k)}" font-weight="600" fill="#94A3B8" opacity="0.82">${escapeXml(label)}</text>`;
+  }
+
+  const body =
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-bg)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-a)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-b)"/>` +
+    rings +
+    `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+    `<text x="${f(tx)}" y="${f(height * 0.41)}" font-family="${fontAttr}" font-size="${f(114 * k)}" font-weight="700" letter-spacing="${f(-3 * k)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
+    extra;
+
+  return wrapSvg(width, height, `0 0 ${width} ${height}`, body, defs);
+}
+
+/**
+ * Generates the complete vector asset map for one theme using `rendering` tokens.
+ */
+export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
+  const uid = `sucrose-${theme.id}`;
+  const markCfg = rendering.mark;
+
+  const markLayers = buildMarkLayers(theme, `${uid}-mark`, markCfg.scale, markCfg);
+  const mark = wrapSvg(1024, 1024, '0 0 1024 1024', markLayers.group, markLayers.defs);
+
+  const smallLayers = buildMarkLayers(theme, `${uid}-fav`, markCfg.scale * markCfg.smallScaleMultiplier, markCfg);
+  const favicon = wrapSvg(1024, 1024, '0 0 1024 1024', smallLayers.group, smallLayers.defs);
+
+  const tile = buildAppIconLayers(theme, `${uid}-tile`, markCfg);
+  const appIcon = wrapSvg(1024, 1024, '0 0 1024 1024', tile.group, tile.defs);
+
+  const [sw, sh] = rendering.banner.socialSize || [1280, 640];
+  const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
+
+  return {
+    mark,
+    appIcon,
+    favicon,
+    wordmarkHorizontalLight: buildWordmark(theme, `${uid}-whl`, { layout: 'horizontal', mode: 'light' }, rendering),
+    wordmarkHorizontalDark: buildWordmark(theme, `${uid}-whd`, { layout: 'horizontal', mode: 'dark' }, rendering),
+    wordmarkStackedLight: buildWordmark(theme, `${uid}-wsl`, { layout: 'stacked', mode: 'light' }, rendering),
+    wordmarkStackedDark: buildWordmark(theme, `${uid}-wsd`, { layout: 'stacked', mode: 'dark' }, rendering),
+    bannerSocial: buildBanner(theme, `${uid}-bs`, { width: sw, height: sh }, rendering),
+    bannerHero: buildBanner(theme, `${uid}-bh`, { width: hw, height: hh }, rendering),
+  };
+}
+
+/**
+ * Generates a pure-vector overview contact sheet for all configured themes.
+ */
+export function buildOverviewSvg(themes, rendering = DEFAULT_RENDERING) {
+  const ov = rendering.overview;
+  const markCfg = rendering.mark;
+  const cols = ov.columns || 3;
+  const cellW = 480;
+  const cellH = 384;
+  const topY = 112;
+  const width = cols * cellW;
+  const height = topY + Math.ceil(themes.length / cols) * cellH;
+  const fontAttr = escapeXml(rendering.typography.fontFamily);
+
+  let defs = '';
+  let body =
+    `<rect width="${width}" height="${height}" fill="${ov.canvasBg || '#090C14'}"/>` +
+    `<rect x="0" y="0" width="${width}" height="${topY}" fill="${ov.headerBg || '#0D111C'}"/>` +
+    `<rect x="0" y="${topY - 1}" width="${width}" height="1" fill="#1E293B"/>` +
+    `<text x="40" y="48" font-family="${fontAttr}" font-size="26" font-weight="700" fill="#F8FAFC">${escapeXml(ov.headerTitle)}</text>` +
+    `<text x="40" y="80" font-family="${fontAttr}" font-size="15" font-weight="500" fill="#94A3B8">${escapeXml(ov.headerSubtitle)}</text>`;
+
+  const smallScale = markCfg.scale * markCfg.smallScaleMultiplier;
+
+  themes.forEach((t, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const x = col * cellW;
+    const y = topY + row * cellH;
+    const dark = (col + row) % 2 === 1;
+    const prefix = `ov-${t.id}`;
+
+    const mark = buildMarkLayers(t, `${prefix}-m`, markCfg.scale, markCfg);
+    const tile = buildAppIconLayers(t, `${prefix}-t`, markCfg);
+    const s36 = buildMarkLayers(t, `${prefix}-s36`, smallScale, markCfg);
+    const s20 = buildMarkLayers(t, `${prefix}-s20`, smallScale, markCfg);
+    defs += mark.defs + tile.defs + s36.defs + s20.defs;
+
+    body += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${dark ? ov.darkCellBg : ov.lightCellBg}"/>`;
+    body += `<text x="${x + 28}" y="${y + 40}" font-family="${fontAttr}" font-size="19" font-weight="700" fill="${dark ? '#F8FAFC' : '#0F172A'}">${escapeXml(`0${t.index}. ${t.name}`)}</text>`;
+    body += `<text x="${x + 28}" y="${y + 63}" font-family="${fontAttr}" font-size="13" font-weight="500" fill="${dark ? '#94A3B8' : '#475569'}">${escapeXml(t.role)}</text>`;
+
+    body += `<g transform="translate(${x + 36} ${y + 88}) scale(${f(216 / 1024)})">${mark.group}</g>`;
+    body += `<g transform="translate(${x + 292} ${y + 106}) scale(${f(132 / 1024)})">${tile.group}</g>`;
+    body += `<g transform="translate(${x + 312} ${y + 260}) scale(${f(36 / 1024)})">${s36.group}</g>`;
+    body += `<g transform="translate(${x + 368} ${y + 268}) scale(${f(20 / 1024)})">${s20.group}</g>`;
+
+    for (let i = 0; i < 3; i++) {
+      const bx = x + 28 + i * 144;
+      body += `<rect x="${bx}" y="${y + 328}" width="64" height="10" rx="4" fill="${t.arms[i][0]}"/>`;
+      body += `<rect x="${bx + 68}" y="${y + 328}" width="64" height="10" rx="4" fill="${t.arms[i][1]}"/>`;
+      body += `<text x="${bx}" y="${y + 356}" font-family="${fontAttr}" font-size="11" font-weight="600" fill="${dark ? '#94A3B8' : '#475569'}">${escapeXml(`${t.arms[i][0]} · ${t.arms[i][1]}`)}</text>`;
+    }
+  });
+
+  return wrapSvg(width, height, `0 0 ${width} ${height}`, body, defs);
+}
+
+const GITHUB_OCTOCAT_PATH =
+  'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
+
+function estimateTextPx(str, fontSize) {
+  let w = 0;
+  for (const ch of String(str)) {
+    const code = ch.codePointAt(0);
+    const wide = (code >= 0x2e80 && code <= 0x9fff) || (code >= 0xf900 && code <= 0xfaff) || (code >= 0xff00 && code <= 0xffef);
+    w += wide ? fontSize * 1.02 : fontSize * 0.56;
+  }
+  return w;
+}
+
+function fitFontSize(str, baseFs, maxWidth, minFs) {
+  const est = estimateTextPx(str, baseFs);
+  if (est <= maxWidth || est === 0) return baseFs;
+  return Math.max(minFs, baseFs * (maxWidth / est));
+}
+
+function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCfg) {
+  if (iconKind === 'github') {
+    const s = size / 24;
+    return {
+      defs: '',
+      group: `<path d="${GITHUB_OCTOCAT_PATH}" transform="translate(${f(cx - 12 * s)} ${f(cy - 12 * s)}) scale(${f(s)})" fill="${inkColor}"/>`,
+    };
+  }
+  if (iconKind === 'microsoft') {
+    const gap = size * 0.075;
+    const sq = (size - gap) * 0.5;
+    const x0 = cx - size * 0.5;
+    const y0 = cy - size * 0.5;
+    const x1 = x0 + sq + gap;
+    const y1 = y0 + sq + gap;
+    return {
+      defs: '',
+      group:
+        `<g>` +
+        `<rect x="${f(x0)}" y="${f(y0)}" width="${f(sq)}" height="${f(sq)}" fill="#F25022"/>` +
+        `<rect x="${f(x1)}" y="${f(y0)}" width="${f(sq)}" height="${f(sq)}" fill="#7FBA00"/>` +
+        `<rect x="${f(x0)}" y="${f(y1)}" width="${f(sq)}" height="${f(sq)}" fill="#00A4EF"/>` +
+        `<rect x="${f(x1)}" y="${f(y1)}" width="${f(sq)}" height="${f(sq)}" fill="#FFB900"/>` +
+        `</g>`,
+    };
+  }
+  const m = buildMarkLayers(theme, `${uid}-picon`, markCfg.scale * markCfg.smallScaleMultiplier, markCfg);
+  const s = (size * 1.06) / 1024;
+  return {
+    defs: m.defs,
+    group: `<g transform="translate(${f(cx - CX * s)} ${f(cy - CY * s)}) scale(${f(s)})">${m.group}</g>`,
+  };
+}
+
+/**
+ * Generates a localized Sucrose-branded store/download badge SVG (`dark` or `light`)
+ * using theme gradients, border glow, optional Kinetic Notch emblem, and BCP-47 text config.
+ */
+export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, entry, mode }, rendering = DEFAULT_RENDERING) {
+  const bCfg = rendering.badges || DEFAULT_RENDERING.badges;
+  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+  const [W, H] = bCfg.size || [500, 148];
+  const k = Math.min(W / 500, H / 148);
+  const rx = (bCfg.radius ?? 22) * k;
+  const dark = mode === 'dark';
+  const uid = `b-${theme.id}-${providerId}-${locale}-${mode}`;
+  const fontAttr = escapeXml(bCfg.fontFamily || rendering.typography.fontFamily);
+
+  const bgStops = dark ? theme.tileBg : ['#FFFFFF', '#F3F6FB'];
+  const ink = dark ? '#F8FAFC' : '#0F172A';
+  const subInk = dark ? '#CBD5E1' : '#475569';
+  const borderOp = dark ? bCfg.borderOpacity ?? 0.72 : Math.min(1, (bCfg.borderOpacity ?? 0.72) + 0.12);
+  const glowOp = dark ? bCfg.glowOpacity ?? 0.22 : (bCfg.glowOpacity ?? 0.22) * 0.55;
+
+  const iconCx = 62 * k;
+  const iconCy = H * 0.5;
+  const pIcon = renderProviderIcon(providerCfg.icon, iconCx, iconCy, 62 * k, ink, theme, uid, markCfg);
+
+  let sMarkDefs = '';
+  let sMarkGroup = '';
+  if (bCfg.showSucroseMark) {
+    const discCx = W - 56 * k;
+    const discCy = H * 0.5;
+    const discR = 29 * k;
+    const s = (44 * k) / 1024;
+    const markLayers = buildMarkLayers(theme, `${uid}-sm`, markCfg.scale * markCfg.smallScaleMultiplier, markCfg);
+    sMarkDefs = markLayers.defs;
+    sMarkGroup =
+      `<circle cx="${f(discCx)}" cy="${f(discCy)}" r="${f(discR)}" fill="${dark ? '#FFFFFF' : '#0F172A'}" fill-opacity="${dark ? '0.05' : '0.04'}" stroke="url(#${uid}-rim)" stroke-opacity="0.45" stroke-width="${f(1.25 * k)}"/>` +
+      `<g transform="translate(${f(discCx - CX * s)} ${f(discCy - CY * s)}) scale(${f(s)})">${markLayers.group}</g>`;
+  }
+
+  const defs =
+    lin(`${uid}-bg`, 0, 0, 0, H, [
+      [0, bgStops[0]],
+      [1, bgStops[1]],
+    ]) +
+    lin(`${uid}-rim`, 0, 0, W, H, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]) +
+    lin(`${uid}-spine`, 0, H * 0.22, 0, H * 0.78, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]) +
+    radial(`${uid}-glow`, iconCx + 14 * k, iconCy, 115 * k, [
+      [0, theme.core, glowOp],
+      [1, theme.core, 0],
+    ]) +
+    `<clipPath id="${uid}-clip"><rect x="${f(2 * k)}" y="${f(2 * k)}" width="${f(W - 4 * k)}" height="${f(H - 4 * k)}" rx="${f(rx)}"/></clipPath>` +
+    pIcon.defs +
+    sMarkDefs;
+
+  const spine = bCfg.showAccentBar
+    ? `<rect x="${f(112 * k)}" y="${f(H * 0.24)}" width="${f(4 * k)}" height="${f(H * 0.52)}" rx="${f(2 * k)}" fill="url(#${uid}-spine)"/>`
+    : '';
+
+  const textX = (bCfg.showAccentBar ? 132 : 114) * k;
+  const maxTextW = (bCfg.showSucroseMark ? W - 102 * k : W - 26 * k) - textX;
+  const titleStr = entry.title || providerCfg.defaultTitle || '';
+  const capStr = entry.caption || '';
+
+  let textSvg = '';
+  if (entry.titleFirst) {
+    const tFs = fitFontSize(titleStr, 31 * k, maxTextW, 19 * k);
+    const cFs = fitFontSize(capStr, 20 * k, maxTextW, 14 * k);
+    textSvg =
+      `<text x="${f(textX)}" y="${f(H * 0.45)}" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="700" letter-spacing="${f(-0.4 * k)}" fill="${ink}">${escapeXml(titleStr)}</text>` +
+      `<text x="${f(textX)}" y="${f(H * 0.71)}" font-family="${fontAttr}" font-size="${f(cFs)}" font-weight="500" fill="${subInk}">${escapeXml(capStr)}</text>`;
+  } else {
+    const cFs = fitFontSize(capStr, 18.5 * k, maxTextW, 13 * k);
+    const tFs = fitFontSize(titleStr, 33 * k, maxTextW, 20 * k);
+    textSvg =
+      `<text x="${f(textX)}" y="${f(H * 0.37)}" font-family="${fontAttr}" font-size="${f(cFs)}" font-weight="500" fill="${subInk}">${escapeXml(capStr)}</text>` +
+      `<text x="${f(textX)}" y="${f(H * 0.68)}" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="700" letter-spacing="${f(-0.5 * k)}" fill="${ink}">${escapeXml(titleStr)}</text>`;
+  }
+
+  const body =
+    `<g clip-path="url(#${uid}-clip)">` +
+    `<rect x="${f(2 * k)}" y="${f(2 * k)}" width="${f(W - 4 * k)}" height="${f(H - 4 * k)}" rx="${f(rx)}" fill="url(#${uid}-bg)"/>` +
+    `<rect x="${f(2 * k)}" y="${f(2 * k)}" width="${f(W - 4 * k)}" height="${f(H - 4 * k)}" rx="${f(rx)}" fill="url(#${uid}-glow)"/>` +
+    pIcon.group +
+    spine +
+    textSvg +
+    sMarkGroup +
+    `</g>` +
+    `<rect x="${f(2 * k)}" y="${f(2 * k)}" width="${f(W - 4 * k)}" height="${f(H - 4 * k)}" rx="${f(rx)}" fill="none" stroke="url(#${uid}-rim)" stroke-opacity="${f(borderOp)}" stroke-width="${f(2.4 * k)}"/>`;
+
+  return wrapSvg(W, H, `0 0 ${W} ${H}`, body, defs);
+}
+
+/**
+ * Generates a full-bleed square dark-canvas Box Art / Store Tile SVG for Microsoft Partner Center.
+ * Uses square outer bounds (`rx=0`) so Storefront rounding applies cleanly without double-cropped corners.
+ */
+export function buildMicrosoftStoreTileSvg(theme, size = 1080, rendering = DEFAULT_RENDERING) {
+  const bn = rendering.banner || DEFAULT_RENDERING.banner;
+  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+  const uid = `ms-${theme.id}-tile`;
+  const mx = size * 0.5;
+  const my = size * 0.5;
+  const markSize = size * 0.62;
+  const scene = buildSceneCanvas(theme, uid, size, size, mx, my, markSize, bn);
+  const placed = placeCenteredMark(theme, uid, mx, my, markSize, markCfg);
+  return wrapSvg(size, size, `0 0 ${size} ${size}`, scene.backdrop + placed.group, scene.defs + placed.defs);
+}
+
+/**
+ * Generates aspect-tuned (non-stretched) Microsoft Store Partner Center artwork SVGs
+ * in either `clean` (text-free storefront safe zone) or `branded` (typographic lockup) mode.
+ */
+export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, variant }, rendering = DEFAULT_RENDERING) {
+  const bn = rendering.banner || DEFAULT_RENDERING.banner;
+  const msCfg = rendering.microsoftStore || DEFAULT_RENDERING.microsoftStore;
+  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+  const fontAttr = escapeXml(rendering.typography.fontFamily);
+  const uid = `ms-${theme.id}-${width}x${height}-${variant}`;
+  const isClean = variant === 'clean';
+
+  if (layout === 'hero' && !isClean) {
+    return buildBanner(
+      theme,
+      uid,
+      { width, height, showPlatformPill: Boolean(bn.showPlatformPill && msCfg.includePlatformPill) },
+      rendering
+    );
+  }
+
+  let mx = width * 0.5;
+  let my = height * 0.5;
+  let markSize = Math.min(width, height) * 0.56;
+
+  if (layout === 'hero') {
+    my = height * 0.47;
+    markSize = height * 0.54;
+  } else if (layout === 'portrait-poster') {
+    my = isClean ? height * 0.43 : height * 0.34;
+    markSize = isClean ? width * 0.56 : Math.min(width * 0.48, height * 0.33);
+  } else if (layout === 'box-landscape') {
+    my = isClean ? height * 0.49 : height * 0.33;
+    markSize = isClean ? height * 0.56 : height * 0.40;
+  } else if (layout === 'compact-wide') {
+    mx = isClean ? width * 0.5 : width * 0.255;
+    my = height * 0.5;
+    markSize = isClean ? height * 0.62 : height * 0.54;
+  }
+
+  const scene = buildSceneCanvas(theme, uid, width, height, mx, my, markSize, bn);
+  const placed = placeCenteredMark(theme, uid, mx, my, markSize, markCfg);
+
+  let textBody = '';
+  if (!isClean && layout === 'compact-wide') {
+    const tx = width * 0.425;
+    const maxW = width * 0.50;
+    const hFs = fitFontSize(bn.headline, height * 0.28, maxW, 24);
+    const sFs = fitFontSize(bn.subtitle || '', height * 0.095, maxW, 12);
+    textBody =
+      `<text x="${f(tx)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
+      (bn.subtitle
+        ? `<text x="${f(tx + 2)}" y="${f(height * 0.67)}" font-family="${fontAttr}" font-size="${f(sFs)}" font-weight="600" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`
+        : '') +
+      (bn.showAccentBar
+        ? `<rect x="${f(tx + 2)}" y="${f(height * 0.745)}" width="${f(width * 0.20)}" height="3" rx="1.5" fill="url(#${uid}-bar)"/>`
+        : '');
+  } else if (!isClean && layout === 'portrait-poster') {
+    const cx = width * 0.5;
+    const maxW = width * 0.82;
+    const hFs = fitFontSize(bn.headline, width * 0.145, maxW, width * 0.08);
+    const sFs = fitFontSize(bn.subtitle || '', width * 0.052, maxW, width * 0.032);
+    const tFs = fitFontSize(bn.tagline || '', width * 0.036, maxW, width * 0.022);
+    const barW = width * 0.24;
+    const barH = Math.max(3.5, width * 0.005);
+    textBody =
+      `<text x="${f(cx)}" y="${f(height * 0.615)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.004)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
+      (bn.subtitle
+        ? `<text x="${f(cx)}" y="${f(height * 0.682)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(sFs)}" font-weight="600" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`
+        : '') +
+      (bn.showAccentBar
+        ? `<rect x="${f(cx - barW * 0.5)}" y="${f(height * 0.722)}" width="${f(barW)}" height="${f(barH)}" rx="${f(barH * 0.5)}" fill="url(#${uid}-bar)"/>`
+        : '') +
+      (bn.tagline
+        ? `<text x="${f(cx)}" y="${f(height * 0.792)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="400" fill="${bn.taglineColor}">${escapeXml(bn.tagline)}</text>`
+        : '');
+  } else if (!isClean && layout === 'box-landscape') {
+    const cx = width * 0.5;
+    const maxW = width * 0.84;
+    const hFs = fitFontSize(bn.headline, width * 0.118, maxW, width * 0.07);
+    const sFs = fitFontSize(bn.subtitle || '', width * 0.038, maxW, width * 0.024);
+    const tFs = fitFontSize(bn.tagline || '', width * 0.026, maxW, width * 0.016);
+    const barW = width * 0.22;
+    textBody =
+      `<text x="${f(cx)}" y="${f(height * 0.685)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
+      (bn.subtitle
+        ? `<text x="${f(cx)}" y="${f(height * 0.765)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(sFs)}" font-weight="600" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`
+        : '') +
+      (bn.showAccentBar
+        ? `<rect x="${f(cx - barW * 0.5)}" y="${f(height * 0.80)}" width="${f(barW)}" height="5" rx="2.5" fill="url(#${uid}-bar)"/>`
+        : '') +
+      (bn.tagline
+        ? `<text x="${f(cx)}" y="${f(height * 0.875)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="400" fill="${bn.taglineColor}">${escapeXml(bn.tagline)}</text>`
+        : '');
+  }
+
+  return wrapSvg(width, height, `0 0 ${width} ${height}`, scene.backdrop + placed.group + textBody, scene.defs + placed.defs);
+}

@@ -1,0 +1,56 @@
+SUCROSE BRAND & VISUAL ASSETS LICENSE (ALL RIGHTS RESERVED)
+
+Copyright (c) 2023-2026 Taiizor (Vegalya / Sucrose Wallpaper Engine)
+Official Repository: https://github.com/Taiizor/Sucrose
+Brand Repository:    https://github.com/Taiizor/Sucrose-Brand
+Contact:             taiizor@vegalya.com
+
+ALL RIGHTS RESERVED.
+
+This repository contains the official visual identity system, logos, emblems,
+custom artwork, mascots, icons, store promotional graphics, design tokens, and
+asset generation pipelines for Sucrose Wallpaper Engine ("Brand Assets").
+
+1. PROTECTED WORKS
+   "Brand Assets" includes without limitation:
+   - The "Sucrose", "Sucrose Wallpaper Engine", and "Kinetic Notch" names,
+     wordmarks, stacked lockups, geometric tri-arm emblems, and favicons;
+   - All 9 theme color palettes, SVG sources, PNG raster exports, Windows .ico,
+     Apple .icns containers, Linux hicolor assets, and Store badges (brands/);
+   - All monochrome, taskbar, system tray, and ContextMenuStrip icons
+     (shared/tray/);
+   - All Portal social medallion coins (shared/social/);
+   - All custom Discord Rich Presence critters, robots, and monsters
+     (shared/discord/);
+   - All preview sheets, banners, hero posters, Microsoft Partner Center assets,
+     index.html portal code, scripts/, tokens.json, and tokens.schema.json.
+
+2. RESTRICTIONS — NO OPEN-SOURCE OR DERIVATIVE LICENSE GRANTED
+   Contrary to the open-source license governing application source code in
+   Taiizor/Sucrose, these Brand Assets are strictly proprietary and are NOT
+   licensed under GPL, MIT, Apache, or Creative Commons terms.
+
+   Without express prior written permission signed by Taiizor, you MUST NOT:
+   a) Copy, mirror, redistribute, sublicense, sell, or repackage any Brand Asset
+      in standalone packs, theme marketplaces, websites, extensions, or apps;
+   b) Embed any Brand Asset into forks, unrelated software, unofficial builds,
+      or competing wallpaper tools (forks of Sucrose must replace all branding);
+   c) Modify, recolor, trace, distort, crop, combine, or create derivative logos,
+      icons, mascots, or confusingly similar "lookalike" visual marks;
+   d) Use any Brand Asset commercially, in merchandise, NFTs, advertisements,
+      app store impersonations, or sponsorship materials;
+   e) Scrape, download in bulk, ingest, index, or train/fine-tune any AI, LLM,
+      diffusion, or Machine Learning dataset or model using any file herein.
+
+3. STRICTLY LIMITED PERMITTED USES
+   a) Official Builds: Full rights of use and distribution are reserved strictly
+      for official builds, stores, and web properties published by Taiizor.
+   b) Unmodified Identification Reference: Press articles or directories solely
+      identifying and linking to the genuine https://github.com/Taiizor/Sucrose
+      project may display an unmodified official mark or badge strictly to refer
+      to Sucrose, without alteration or any implication of endorsement.
+
+4. ENFORCEMENT
+   Unauthorized use constitutes copyright and trademark infringement and may
+   result in DMCA / platform takedown notices, store delisting requests, and
+   all available legal remedies. Permission inquiries: taiizor@vegalya.com.

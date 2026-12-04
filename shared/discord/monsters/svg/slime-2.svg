@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="slime-2-msl0" gradientUnits="userSpaceOnUse" x1="130" y1="120" x2="380" y2="410"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient><linearGradient id="slime-2-bb" gradientUnits="userSpaceOnUse" x1="220" y1="326" x2="294" y2="424"><stop offset="0" stop-color="#F5D0FE"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+</defs>
+
+    
+    <!-- Little Puddle Splashes -->
+    <circle cx="96" cy="378" r="14" fill="#FDA4AF" opacity="0.85"/>
+    <circle cx="414" cy="364" r="12" fill="#FDA4AF" opacity="0.85"/>
+    <!-- Translucent Jelly Dome Body -->
+    <path d="M108 338 C108 214 176 146 256 146 C336 146 404 214 404 338 C404 398 346 410 256 410 C166 410 108 398 108 338 Z" fill="url(#slime-2-msl0)"/>
+    <!-- Glossy Top Highlight Band -->
+    <path d="M148 232 C164 176 218 160 278 166 C234 178 188 210 168 258 C154 254 144 244 148 232 Z" fill="#FFFFFF" opacity="0.34"/>
+    <circle cx="298" cy="186" r="10" fill="#FFFFFF" opacity="0.36"/>
+    
+    <ellipse cx="162" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="350" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <path d="M182 272 Q200 250 218 272" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><path d="M294 272 Q312 250 330 272" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M238 296 Q247 306 256 294 Q265 306 274 296" fill="none" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+    
+    <g><rect x="266" y="294" width="12" height="54" rx="6" transform="rotate(14 272 320)" fill="#38BDF8"/><path d="M216 334 H296 L286 420 C284 428 276 432 256 432 C236 432 228 428 226 420 Z" fill="url(#slime-2-bb)"/><ellipse cx="256" cy="334" rx="42" ry="11" fill="#F8FAFC"/><circle cx="238" cy="408" r="8" fill="#1E293B"/><circle cx="256" cy="414" r="8" fill="#1E293B"/><circle cx="274" cy="406" r="8" fill="#1E293B"/></g>
+  
+</svg>

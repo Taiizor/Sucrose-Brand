@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fox-4-f" gradientUnits="userSpaceOnUse" x1="160" y1="140" x2="350" y2="390"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#DC2626"/></linearGradient>
+</defs>
+
+    
+    <!-- Fluffy tail peek -->
+    <path d="M310 400 C398 398 430 330 392 292 C356 292 340 342 308 370 Z" fill="#DC2626"/>
+    <path d="M392 292 C412 312 408 342 382 350 C372 326 376 306 392 292 Z" fill="#FFFBEB"/>
+    <!-- Pointy ears -->
+    <path d="M138 242 L134 114 Q138 98 158 112 L226 178 Z" fill="#991B1B"/>
+    <path d="M374 242 L378 114 Q374 98 354 112 L286 178 Z" fill="#991B1B"/>
+    <path d="M156 218 L154 138 L210 184 Z" fill="#FED7AA"/>
+    <path d="M356 218 L358 138 L302 184 Z" fill="#FED7AA"/>
+    <!-- Body -->
+    <ellipse cx="256" cy="390" rx="88" ry="56" fill="#DC2626"/>
+    <ellipse cx="256" cy="400" rx="52" ry="42" fill="#FFFBEB"/>
+    <!-- Fox face diamond-oval + white cheek tufts -->
+    <ellipse cx="256" cy="264" rx="126" ry="96" fill="url(#fox-4-f)"/>
+    <path d="M130 264 Q188 260 256 352 Q324 260 382 264 Q366 352 256 364 Q146 352 130 264 Z" fill="#FFFBEB"/>
+    <ellipse cx="174" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.4"/><ellipse cx="338" cy="294" rx="21" ry="12" fill="#FB7185" opacity="0.4"/>
+    <circle cx="202" cy="250" r="16" fill="#0F172A"/><circle cx="310" cy="250" r="16" fill="#0F172A"/><circle cx="196.56" cy="244.56" r="5.44" fill="#FFFFFF"/><circle cx="304.56" cy="244.56" r="5.44" fill="#FFFFFF"/><circle cx="206.48" cy="254.48" r="2.24" fill="#FFFFFF" opacity="0.7"/><circle cx="314.48" cy="254.48" r="2.24" fill="#FFFFFF" opacity="0.7"/>
+    <ellipse cx="256" cy="288" rx="14" ry="10" fill="#0F172A"/>
+    <path d="M238 308 Q256 322 274 308" fill="none" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+    
+    
+    <g><path d="M244 345 Q239 337 245 330 M268 344 Q263 336 269 329" fill="none" stroke="#7BE3C4" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M292 370 H308 C320 370 320 402 308 402 H292" fill="none" stroke="#6366F1" stroke-width="10" stroke-linecap="round"/><rect x="216" y="356" width="80" height="62" rx="18" fill="#6366F1"/><ellipse cx="256" cy="356" rx="40" ry="11" fill="#E0E7FF"/><ellipse cx="256" cy="356" rx="31" ry="6.5" fill="#92400E"/><circle cx="256" cy="390" r="12" fill="#FFFFFF" opacity="0.22"/></g>
+  
+</svg>

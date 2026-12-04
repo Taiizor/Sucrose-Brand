@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "09-royal-gold",
+  "id": "royal-gold",
+  "name": "Royal Gold",
+  "role": "Deep Dark Edition",
+  "description": "Deep sapphire blue, rich emerald teal, and champagne gold tuned for dark UI.",
+  "colors": {
+    "arm1": {
+      "start": "#60A5FA",
+      "end": "#1E40AF"
+    },
+    "arm2": {
+      "start": "#2DD4BF",
+      "end": "#0F766E"
+    },
+    "arm3": {
+      "start": "#FCD34D",
+      "end": "#D97706"
+    },
+    "coreGlow": "#FCD34D",
+    "tileBackground": {
+      "top": "#141828",
+      "bottom": "#0A0D18"
+    },
+    "accent": "#D97706",
+    "accentLight": "#FCD34D"
+  }
+}

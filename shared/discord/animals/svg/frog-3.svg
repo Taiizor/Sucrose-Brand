@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="frog-3-b" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="360" y2="410"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="frog-3-wz" gradientUnits="userSpaceOnUse" x1="200" y1="66" x2="322" y2="154"><stop offset="0" stop-color="#818CF8"/><stop offset="0.6" stop-color="#4F46E5"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+</defs>
+<g transform="translate(0 -14)">
+    
+    <!-- Plump Frog Torso -->
+    <ellipse cx="256" cy="378" rx="110" ry="66" fill="url(#frog-3-b)"/>
+    <ellipse cx="256" cy="388" rx="76" ry="48" fill="#ECFDF5"/>
+    <!-- Top Frog Eye Domes -->
+    <circle cx="174" cy="194" r="44" fill="#5EEAD4"/>
+    <circle cx="338" cy="194" r="44" fill="#5EEAD4"/>
+    <circle cx="174" cy="194" r="30" fill="#FFFFFF"/>
+    <circle cx="338" cy="194" r="30" fill="#FFFFFF"/>
+    <!-- Wide Happy Head -->
+    <ellipse cx="256" cy="276" rx="142" ry="86" fill="url(#frog-3-b)"/>
+    <ellipse cx="256" cy="304" rx="112" ry="48" fill="#BBF7D0" opacity="0.45"/>
+    <ellipse cx="160" cy="284" rx="21" ry="12" fill="#FB7185" opacity="0.45"/><ellipse cx="352" cy="284" rx="21" ry="12" fill="#FB7185" opacity="0.45"/>
+    <circle cx="174" cy="194" r="17" fill="#0F172A"/><circle cx="338" cy="194" r="17" fill="#0F172A"/><circle cx="168.22" cy="188.22" r="5.78" fill="#FFFFFF"/><circle cx="332.22" cy="188.22" r="5.78" fill="#FFFFFF"/><circle cx="178.76" cy="198.76" r="2.38" fill="#FFFFFF" opacity="0.7"/><circle cx="342.76" cy="198.76" r="2.38" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M188 276 Q256 326 324 276" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="238" cy="260" r="4" fill="#0F172A" opacity="0.45"/>
+    <circle cx="274" cy="260" r="4" fill="#0F172A" opacity="0.45"/>
+    
+    <ellipse cx="256" cy="152" rx="108" ry="22" fill="#312E81"/><path d="M192 148 L264 64 L320 148 Z" fill="url(#frog-3-wz)"/><path d="M200 132 Q256 146 312 132" fill="none" stroke="#F5C466" stroke-width="11" stroke-linecap="round"/><path d="M246 95 Q248.52 101.48 255 104 Q248.52 106.52 246 113 Q243.48 106.52 237 104 Q243.48 101.48 246 95Z" fill="#FDE047" opacity="0.92"/><path d="M278 113 Q279.96 118.04 285 120 Q279.96 121.96 278 127 Q276.04 121.96 271 120 Q276.04 118.04 278 113Z" fill="#7BE3C4" opacity="0.92"/>
+    <g><path d="M352 306 L312 418" stroke="#F59E0B" stroke-width="11" stroke-linecap="round"/><path d="M354 266 Q361.28 284.72 380 292 Q361.28 299.28 354 318 Q346.72 299.28 328 292 Q346.72 284.72 354 266Z" fill="#7BE3C4" opacity="0.92"/><path d="M354 279 Q357.64 288.36 367 292 Q357.64 295.64 354 305 Q350.36 295.64 341 292 Q350.36 288.36 354 279Z" fill="#FFFFFF" opacity="0.92"/></g>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tm-uc-arc" gradientUnits="userSpaceOnUse" x1="80" y1="76" x2="444" y2="436"><stop offset="0" stop-color="#6BC4F6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="tm-uc-up" gradientUnits="userSpaceOnUse" x1="190" y1="146" x2="322" y2="366"><stop offset="0" stop-color="#7BE3C4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+</defs>
+
+    <!-- Orbiting Scan Arrow (pure floating Soft-Glass silhouette, no box/badge) -->
+    <path d="M392.4 334.7 A24 24 0 0 1 434.0 358.7 A196 196 0 1 1 398.9 124.2 L418.2 100.4 L424.0 184.0 L341.0 176.0 L360.3 152.2 A148 148 0 1 0 392.4 334.7 Z" fill="url(#tm-uc-arc)" stroke="url(#tm-uc-arc)" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Centered Chunky Upward Upgrade Arrow -->
+    <rect x="230" y="232" width="52" height="128" rx="26" fill="url(#tm-uc-up)"/>
+    <path d="M256 150 L328 240 H184 Z" fill="url(#tm-uc-up)" stroke="url(#tm-uc-up)" stroke-width="20" stroke-linejoin="round"/>
+    <rect x="240" y="256" width="12" height="72" rx="6" fill="#FFFFFF" opacity="0.28"/>
+  
+</svg>

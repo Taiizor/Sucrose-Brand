@@ -1,0 +1,31 @@
+{
+  "brand": "Sucrose",
+  "product": "Sucrose Wallpaper Engine",
+  "emblem": "Kinetic Notch",
+  "slug": "07-slate-ice",
+  "id": "slate-ice",
+  "name": "Slate Ice",
+  "role": "Minimal Monochrome-Accent",
+  "description": "Architectural enterprise tone pairing ice blue, silver frost, and dark slate.",
+  "colors": {
+    "arm1": {
+      "start": "#38BDF8",
+      "end": "#0284C7"
+    },
+    "arm2": {
+      "start": "#E2E8F0",
+      "end": "#94A3B8"
+    },
+    "arm3": {
+      "start": "#64748B",
+      "end": "#334155"
+    },
+    "coreGlow": "#38BDF8",
+    "tileBackground": {
+      "top": "#181B24",
+      "bottom": "#0C0E14"
+    },
+    "accent": "#0284C7",
+    "accentLight": "#E2E8F0"
+  }
+}
