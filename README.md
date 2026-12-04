@@ -6,7 +6,7 @@
 
 # Sucrose Brand Kit
 
-Standalone visual identity studio and reproducible asset generator for [**Sucrose Wallpaper Engine**](https://github.com/Taiizor/Sucrose) across **Windows**, **macOS**, and **Linux** (companion to [`Taiizor/Sucrose`](https://github.com/Taiizor/Sucrose) and [`Taiizor/Store`](https://github.com/Taiizor/Store)).
+Standalone visual identity studio and reproducible asset generator for [**Sucrose Wallpaper Engine**](https://github.com/Taiizor/Sucrose) across **Windows**, **macOS**, and **Linux** (companion brand repository for [`Taiizor/Sucrose`](https://github.com/Taiizor/Sucrose)).
 
 Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coordinated color themes**, alongside theme-independent tray, portal social, and Discord Rich Presence vector sets.
 
@@ -22,15 +22,18 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── .github/
 │   ├── dependabot.yml          # Monthly GitHub Actions updates
 │   └── workflows/pages.yml     # GitHub Pages deploy for index.html
+├── .editorconfig               # Consistent UTF-8, LF & 2-space formatting
 ├── .gitattributes              # LF normalization + strict binary rules
 ├── .gitignore                  # Dependencies, archives, OS, _site, editors
 ├── .nojekyll                   # Static Pages serving without Jekyll
 ├── LICENSE                     # Strict All-Rights-Reserved visual license
 ├── README.md                   # Brand manual & asset sync reference
+├── bun.lock                    # Reproducible Bun dependency lockfile
 ├── favicon.ico                 # Default-theme multi-res GitHub Pages favicon
 ├── index.html                  # Interactive offline Brand Kit & Explorer
 ├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
 ├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
+├── package.json                # Generator scripts & @resvg/resvg-js manifest
 ├── robots.txt                  # Opts out of AI/ML scraping & crawlers
 ├── tokens.json                 # Single source of truth (palettes & config)
 ├── tokens.schema.json          # JSON Schema (Draft-07) for tokens.json
@@ -222,8 +225,8 @@ Every dimension, palette, label, geometry override, and output matrix is control
 From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 
 ```sh
-bun add -d @resvg/resvg-js   # or pass RESVG_PKG_PATH to an existing install
-bun run scripts/generate.mjs
+bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
+bun run generate             # runs scripts/generate.mjs
 ```
 
 Partial rebuild targets:

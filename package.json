@@ -1,0 +1,26 @@
+{
+  "name": "sucrose-brand-kit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Official visual identity studio, brand kit, logos, icons, Store artwork, and design tokens for Sucrose Wallpaper Engine.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Taiizor/Sucrose-Brand.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "generate": "bun run scripts/generate.mjs",
+    "generate:badges": "bun run scripts/generate.mjs --badges-only",
+    "generate:discord": "bun run scripts/generate.mjs --discord-only",
+    "generate:tray": "bun run scripts/generate.mjs --tray-only",
+    "generate:social": "bun run scripts/generate.mjs --social-only",
+    "generate:store": "bun run scripts/generate.mjs --store-only",
+    "generate:repo-banner": "bun run scripts/generate.mjs --repo-banner-only",
+    "generate:overview": "bun run scripts/generate.mjs --overview-only",
+    "generate:portal": "bun run scripts/generate.mjs --portal-only"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
