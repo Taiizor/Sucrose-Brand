@@ -153,6 +153,7 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "showHeader": { "type": "boolean" },
             "columns": { "type": "integer", "minimum": 1, "maximum": 9 },
             "headerTitle": { "type": "string", "minLength": 1 },
             "headerSubtitle": { "type": "string" },
@@ -382,7 +383,7 @@
         },
         "social": {
           "type": "object",
-          "description": "Shared Soft Glass Studio circular social platform icons for Sucrose.Portal/Assets/Social under shared/social/.",
+          "description": "Shared Soft Glass Studio circular social platform icons for Sucrose.Portal/Assets/Social under shared/social-media/.",
           "additionalProperties": false,
           "properties": {
             "enabled": { "type": "boolean" },
@@ -404,6 +405,39 @@
               },
               "minItems": 1
             }
+          }
+        },
+        "repoBanner": {
+          "type": "object",
+          "description": "Unified repository GitHub Social Preview banner (shared/banners/github-social-preview) using meta.defaultTheme.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "size": { "$ref": "#/definitions/pixelDimensions" },
+            "repository": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string" },
+            "headline": { "type": "string" },
+            "tagline": { "type": "string" },
+            "matrixHeader": { "type": "string" },
+            "defaultBadgeSuffix": { "type": "string" },
+            "formatsLabel": { "type": "string" },
+            "chips": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "showGrid": { "type": "boolean" },
+            "gridOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "showRings": { "type": "boolean" },
+            "showDefaultBadge": { "type": "boolean" },
+            "canvasStartColor": { "$ref": "#/definitions/hexColor" },
+            "canvasMidColor": { "$ref": "#/definitions/hexColor" },
+            "canvasEndColor": { "$ref": "#/definitions/hexColor" },
+            "cardStartColor": { "$ref": "#/definitions/hexColor" },
+            "cardEndColor": { "$ref": "#/definitions/hexColor" },
+            "headlineColor": { "$ref": "#/definitions/hexColor" },
+            "subtitleColor": { "$ref": "#/definitions/hexColor" },
+            "taglineColor": { "$ref": "#/definitions/hexColor" }
           }
         }
       }
