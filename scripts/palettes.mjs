@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const DEFAULT_META = {
-  defaultTheme: '01-satin-spectrum',
+  defaultTheme: '05-aurora-nordic',
   iconBaseName: 'sucrose',
 };
 
@@ -68,6 +68,7 @@ export const DEFAULT_RENDERING = {
     monoGapWidth: 32,
   },
   overview: {
+    showHeader: false,
     columns: 3,
     headerTitle: 'SUCROSE WALLPAPER ENGINE — 9 BRAND THEMES',
     headerSubtitle: 'Kinetic Notch Geometric Mark · Native Windows, macOS & Linux Identity',
@@ -204,6 +205,31 @@ export const DEFAULT_RENDERING = {
     pngSize: 64,
     includeContactSheet: true,
     items: ['Email', 'YouTube', 'Facebook', 'Instagram', 'Twitter', 'Reddit', 'LinkedIn'],
+  },
+  repoBanner: {
+    enabled: true,
+    size: [1280, 640],
+    repository: 'Taiizor/Sucrose-Brand',
+    title: 'Sucrose',
+    subtitle: 'Brand Kit & Visual Identity',
+    headline: 'Logos, Icon Systems, Store Art & Tokens',
+    tagline: 'Reproducible vector brand assets for Windows, macOS & Linux',
+    matrixHeader: 'themes[0..8] · Kinetic Notch Matrix',
+    defaultBadgeSuffix: 'DEFAULT',
+    formatsLabel: 'SVG  ·  PNG  ·  ICO  ·  ICNS  ·  JSON SCHEMA',
+    chips: ['9 Color Themes', '108 Discord', 'Tray & Social', 'tokens.json'],
+    showGrid: true,
+    gridOpacity: 0.055,
+    showRings: true,
+    showDefaultBadge: true,
+    canvasStartColor: '#0D1426',
+    canvasMidColor: '#090E1C',
+    canvasEndColor: '#050811',
+    cardStartColor: '#141D34',
+    cardEndColor: '#0B1120',
+    headlineColor: '#F8FAFC',
+    subtitleColor: '#CBD5E1',
+    taglineColor: '#94A3B8',
   },
 };
 
@@ -384,6 +410,10 @@ export function loadTokensConfig(rootDir) {
     social: {
       ...DEFAULT_RENDERING.social,
       ...(r.social || {}),
+    },
+    repoBanner: {
+      ...DEFAULT_RENDERING.repoBanner,
+      ...(r.repoBanner || {}),
     },
   };
 

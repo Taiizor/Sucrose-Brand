@@ -1,6 +1,6 @@
 SUCROSE BRAND & VISUAL ASSETS LICENSE (ALL RIGHTS RESERVED)
 
-Copyright (c) 2023-2026 Taiizor (Vegalya / Sucrose Wallpaper Engine)
+Copyright (c) 2023-2026 Taiizor (Sucrose Wallpaper Engine)
 Official Repository: https://github.com/Taiizor/Sucrose
 Brand Repository:    https://github.com/Taiizor/Sucrose-Brand
 Contact:             taiizor@vegalya.com
@@ -22,8 +22,8 @@ asset generation pipelines for Sucrose Wallpaper Engine ("Brand Assets").
    - All Portal social medallion coins (shared/social/);
    - All custom Discord Rich Presence critters, robots, and monsters
      (shared/discord/);
-   - All preview sheets, banners, hero posters, Microsoft Partner Center assets,
-     index.html portal code, scripts/, tokens.json, and tokens.schema.json.
+   - All preview sheets, shared repo banners, Store hero posters, Microsoft Partner
+     Center assets, index.html portal code, scripts/, tokens.json, and tokens.schema.json.
 
 2. RESTRICTIONS — NO OPEN-SOURCE OR DERIVATIVE LICENSE GRANTED
    Contrary to the open-source license governing application source code in

@@ -13,6 +13,7 @@ import {
   buildMicrosoftStoreTileSvg,
   buildMonoSvg,
   buildOverviewSvg,
+  buildRepoSocialBannerSvg,
   buildStoreBadgeSvg,
 } from './svg-factory.mjs';
 import {
@@ -665,6 +666,15 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
   return { clean: cleanCount, branded: brandedCount };
 }
 
+async function generateRepoBannerAssets(config) {
+  const bannerDir = join(SHARED_DIR, 'banners');
+  ensureDirs([bannerDir]);
+  const [sw] = config.rendering.banner?.socialSize || [1280, 640];
+  const svg = buildRepoSocialBannerSvg(config);
+  writeUtf8(join(bannerDir, 'github-social-preview.svg'), svg);
+  writeFileSync(join(bannerDir, 'github-social-preview.png'), await renderPng(svg, sw));
+}
+
 async function generateOverviewAssets(config) {
   const cols = config.rendering.overview.columns || 3;
   const overviewSvg = buildOverviewSvg(config.themes, config.rendering);
@@ -769,6 +779,13 @@ async function main() {
     return;
   }
 
+  if (process.argv.includes('--repo-banner-only')) {
+    console.log('Generating shared/banners/github-social-preview.{svg,png} from tokens.json ...');
+    await generateRepoBannerAssets(config);
+    console.log('Done (--repo-banner-only).');
+    return;
+  }
+
   if (process.argv.includes('--portal-only')) {
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
     writePortal(config, svgsBySlug, monoSvgs);
@@ -783,6 +800,7 @@ async function main() {
   rmSync(BRANDS_DIR, { recursive: true, force: true });
 
   const shared = await generateShared(config.rendering);
+  await generateRepoBannerAssets(config);
   const brandThumbs = [];
   const svgsBySlug = {};
 

@@ -246,6 +246,12 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="${defaultMode}">
 <meta name="robots" content="noai, noimageai">
+<meta property="og:title" content="${escapeHtml(rendering.portal.title)}">
+<meta property="og:description" content="${escapeHtml(rendering.portal.subtitle)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
 <script>
 try {
   document.querySelector('meta[name="color-scheme"]').content =
@@ -1093,8 +1099,17 @@ try {
 
   <section aria-labelledby="shared-title">
     <div class="section-head">
-      <h2 id="shared-title">Shared Monochrome &amp; System Tray Assets</h2>
-      <p>Color-neutral templates and paused indicators — <code>shared/</code></p>
+      <div>
+        <h2 id="shared-title">Shared Monochrome, Repo Banner &amp; Tray Assets</h2>
+        <p>Color-neutral templates, repository social card, and paused indicators — <code>shared/</code></p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="shared/banners/github-social-preview.svg" download="sucrose-brand-social-preview.svg">Repo Banner SVG</a>
+        <a class="btn" href="shared/banners/github-social-preview.png" download="sucrose-brand-social-preview.png">Repo Banner PNG</a>
+      </div>
+    </div>
+    <div class="banner-card" style="margin-block-end: 1.25rem;">
+      <img src="shared/banners/github-social-preview.png" alt="Sucrose-Brand GitHub Social Preview" width="${sw}" height="${sh}" loading="lazy">
     </div>
     <div class="shared-grid">
       <div class="shared-card">

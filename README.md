@@ -1,4 +1,10 @@
-# Sucrose Brand Kit (`Taiizor/Sucrose-Brand`)
+<p align="center">
+  <a href="https://taiizor.github.io/Sucrose-Brand/">
+    <img src="./shared/banners/github-social-preview.png" alt="Sucrose Brand Kit — Visual Identity &amp; Design System" width="100%" />
+  </a>
+</p>
+
+# Sucrose Brand Kit
 
 Standalone visual identity studio and reproducible asset generator for [**Sucrose Wallpaper Engine**](https://github.com/Taiizor/Sucrose) across **Windows**, **macOS**, and **Linux** (companion to [`Taiizor/Sucrose`](https://github.com/Taiizor/Sucrose) and [`Taiizor/Store`](https://github.com/Taiizor/Store)).
 
@@ -40,6 +46,9 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── shared/                     # Theme-independent shared assets
 │   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
 │   ├── png/                    # Monochrome cutouts (64..1024px)
+│   ├── banners/                # Unified repo GitHub Social Preview
+│   │   ├── github-social-preview.svg
+│   │   └── github-social-preview.png
 │   ├── tray/                   # Taskbar & system tray icons
 │   │   ├── TrayIconGray.ico            # Windows paused taskbar state icon
 │   │   ├── TrayIconTemplate[@2x].png   # macOS menu bar monochrome icon
@@ -60,11 +69,11 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │       ├── robots/             # 36 robots across 9 series (svg/png)
 │       └── monsters/           # 36 monsters across 9 species (svg/png)
 └── brands/
-    ├── 01-satin-spectrum/      # Primary Brand Default (Sky · Mint · Amber)
+    ├── 01-satin-spectrum/      # Balanced Spectrum Variant (Sky · Mint · Amber)
     ├── 02-ocean-mint/          # Cool Hydro Variant
     ├── 03-prism-vivid/         # High-Energy Primary Triad
     ├── 04-sunrise-warm/        # Warm Sunset & Plum
-    ├── 05-aurora-nordic/       # Glacial Turquoise · Indigo · Lavender
+    ├── 05-aurora-nordic/       # Primary Brand Default (Glacial · Indigo)
     ├── 06-sucrose-classic/     # Heritage Vivid Sky · Leaf · Gold
     ├── 07-slate-ice/           # Minimal Enterprise Blue & Slate
     ├── 08-pastel-silk/         # Soft Periwinkle · Sage · Peach
@@ -113,17 +122,80 @@ brands/01-satin-spectrum/
 
 ## Color Themes
 
+<p align="center">
+  <a href="./overview-9-themes.png">
+    <img src="./overview-9-themes.png" alt="Sucrose 9 Brand Color Themes Overview" width="100%" />
+  </a>
+</p>
+
 | # | Theme | Role | Arm 1 | Arm 2 | Arm 3 |
 |---|---|---|---|---|---|
-| 01 | **Satin Spectrum**<br>[`01-satin-spectrum`](./brands/01-satin-spectrum/) | Brand Default | `#6BC4F6` →<br>`#4472DF` | `#7BE3C4` →<br>`#3ABA98` | `#F5C466` →<br>`#E27E66` |
+| 01 | **Satin Spectrum**<br>[`01-satin-spectrum`](./brands/01-satin-spectrum/) | Balanced Variant | `#6BC4F6` →<br>`#4472DF` | `#7BE3C4` →<br>`#3ABA98` | `#F5C466` →<br>`#E27E66` |
 | 02 | **Ocean & Mint**<br>[`02-ocean-mint`](./brands/02-ocean-mint/) | Cool Hydro | `#60A5FA` →<br>`#2563EB` | `#38BDF8` →<br>`#0284C7` | `#34D399` →<br>`#0D9488` |
 | 03 | **Prism Vivid**<br>[`03-prism-vivid`](./brands/03-prism-vivid/) | Primary Triad | `#38BDF8` →<br>`#1D4ED8` | `#FCD34D` →<br>`#F59E0B` | `#FB7185` →<br>`#E11D48` |
 | 04 | **Sunrise Warm**<br>[`04-sunrise-warm`](./brands/04-sunrise-warm/) | Warm Atmospheric | `#FBBF24` →<br>`#EA580C` | `#FB7185` →<br>`#DB2777` | `#A78BFA` →<br>`#6D28D9` |
-| 05 | **Aurora Nordic**<br>[`05-aurora-nordic`](./brands/05-aurora-nordic/) | Nordic Polar | `#5EEAD4` →<br>`#0F766E` | `#60A5FA` →<br>`#2563EB` | `#A5B4FC` →<br>`#4F46E5` |
+| 05 | **Aurora Nordic**<br>[`05-aurora-nordic`](./brands/05-aurora-nordic/) | Brand Default | `#5EEAD4` →<br>`#0F766E` | `#60A5FA` →<br>`#2563EB` | `#A5B4FC` →<br>`#4F46E5` |
 | 06 | **Sucrose Classic**<br>[`06-sucrose-classic`](./brands/06-sucrose-classic/) | Heritage Tribute | `#38BDF8` →<br>`#2563EB` | `#4ADE80` →<br>`#16A34A` | `#FDE047` →<br>`#EAB308` |
 | 07 | **Slate Ice**<br>[`07-slate-ice`](./brands/07-slate-ice/) | Mono-Accent | `#38BDF8` →<br>`#0284C7` | `#E2E8F0` →<br>`#94A3B8` | `#64748B` →<br>`#334155` |
 | 08 | **Pastel Silk**<br>[`08-pastel-silk`](./brands/08-pastel-silk/) | Soft Aesthetic | `#93C5FD` →<br>`#6366F1` | `#86EFAC` →<br>`#34D399` | `#FDBA74` →<br>`#F472B6` |
 | 09 | **Royal Gold**<br>[`09-royal-gold`](./brands/09-royal-gold/) | Deep Dark | `#60A5FA` →<br>`#1E40AF` | `#2DD4BF` →<br>`#0F766E` | `#FCD34D` →<br>`#D97706` |
+
+### Default Theme Spotlight (`05-aurora-nordic`)
+
+<p align="center">
+  <a href="./brands/05-aurora-nordic/preview-sheet.png">
+    <img src="./brands/05-aurora-nordic/preview-sheet.png" alt="Aurora Nordic Default Brand Sheet" width="100%" />
+  </a>
+</p>
+
+---
+
+## Shared Visual Sets
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./shared/tray/menu/contact-sheet.png">
+        <img src="./shared/tray/menu/contact-sheet.png" alt="Launcher Tray Menu Icons (13)" width="100%" />
+      </a>
+      <br><sub><b>Launcher Tray Menu (13)</b> — <code>shared/tray/menu/</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="./shared/social/contact-sheet.png">
+        <img src="./shared/social/contact-sheet.png" alt="Portal Social Media Coins (7)" width="100%" />
+      </a>
+      <br><sub><b>Portal Social Coins (7)</b> — <code>shared/social/</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./shared/discord/animals/contact-sheet.png">
+        <img src="./shared/discord/animals/contact-sheet.png" alt="Discord Animals Contact Sheet (36)" width="100%" />
+      </a>
+      <br><sub><b>Discord Animals (36)</b> — <code>shared/discord/animals/</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="./shared/discord/robots/contact-sheet.png">
+        <img src="./shared/discord/robots/contact-sheet.png" alt="Discord Robots Contact Sheet (36)" width="100%" />
+      </a>
+      <br><sub><b>Discord Robots (36)</b> — <code>shared/discord/robots/</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./shared/discord/monsters/contact-sheet.png">
+        <img src="./shared/discord/monsters/contact-sheet.png" alt="Discord Monsters Contact Sheet (36)" width="100%" />
+      </a>
+      <br><sub><b>Discord Monsters (36)</b> — <code>shared/discord/monsters/</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="./brands/05-aurora-nordic/png/banners/banner-1280x640.png">
+        <img src="./brands/05-aurora-nordic/png/banners/banner-1280x640.png" alt="Aurora Nordic App Social Banner" width="100%" />
+      </a>
+      <br><sub><b>Aurora Nordic App Banner</b> — <code>brands/05-aurora-nordic/</code></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -159,6 +231,7 @@ Partial rebuild targets:
 - `bun run scripts/generate.mjs --tray-only` — regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
 - `bun run scripts/generate.mjs --social-only` — regenerates Portal social media coins (`shared/social/{svg,png}/`) and `index.html`.
 - `bun run scripts/generate.mjs --store-only` — regenerates Microsoft Partner Center desktop Store assets (`microsoft-store/{svg,clean,branded}/`); accepts optional `--theme=<slug>`.
+- `bun run scripts/generate.mjs --repo-banner-only` — regenerates only `shared/banners/github-social-preview.{svg,png}`.
 - `bun run scripts/generate.mjs --overview-only` — regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.
 - `bun run scripts/generate.mjs --portal-only` — regenerates only `index.html`.
 
