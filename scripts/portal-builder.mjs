@@ -84,12 +84,12 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
       <div class="tray-menu-card">
         <div class="tray-dual-preview">
           <div class="tray-half tray-half-light" title="Light Portal Surface (#F8F8F8)">
-            <img src="shared/social/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Light 40px)" width="40" height="40" loading="lazy">
-            <img src="shared/social/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
+            <img src="shared/social-media/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Light 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social-media/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
           </div>
           <div class="tray-half tray-half-dark" title="Dark Portal Surface (#202020)">
-            <img src="shared/social/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Dark 40px)" width="40" height="40" loading="lazy">
-            <img src="shared/social/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
+            <img src="shared/social-media/svg/${item.id}.svg" alt="${escapeHtml(item.label)} (Dark 40px)" width="40" height="40" loading="lazy">
+            <img src="shared/social-media/svg/${item.id}.svg" alt="" width="32" height="32" loading="lazy">
           </div>
         </div>
         <div class="tray-card-meta">
@@ -97,8 +97,8 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
           <span><code>${escapeHtml(item.target)}</code></span>
         </div>
         <div class="dl-links">
-          <a class="dl-chip" href="shared/social/svg/${item.id}.svg" download>SVG</a>
-          <a class="dl-chip" href="shared/social/png/${item.id}.png" download>64 PNG</a>
+          <a class="dl-chip" href="shared/social-media/svg/${item.id}.svg" download>SVG</a>
+          <a class="dl-chip" href="shared/social-media/png/${item.id}.png" download>64 PNG</a>
         </div>
       </div>`
     )
@@ -109,9 +109,9 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     <div class="section-head">
       <div>
         <h2 id="social-title">Shared Portal Social Icons (${socialItems.length})</h2>
-        <p>Unified circular Soft Glass coins for <code>Sucrose.Portal/Assets/Social</code> — <code>shared/social/</code></p>
+        <p>Unified circular Soft Glass coins for <code>Sucrose.Portal/Assets/Social</code> — <code>shared/social-media/</code></p>
       </div>
-      <a class="btn" href="shared/social/contact-sheet.png" download="sucrose-social-icons.png">Contact Sheet PNG</a>
+      <a class="btn" href="shared/social-media/contact-sheet.png" download="sucrose-social-icons.png">Contact Sheet PNG</a>
     </div>
     <div class="tray-menu-grid">
       ${socialCardsHtml}
@@ -1101,16 +1101,24 @@ try {
     <div class="section-head">
       <div>
         <h2 id="shared-title">Shared Monochrome, Repo Banner &amp; Tray Assets</h2>
-        <p>Color-neutral templates, repository social card, and paused indicators — <code>shared/</code></p>
-      </div>
+        <p>Color-neutral templates${rendering.repoBanner?.enabled !== false ? ', repository social card,' : ''} and paused indicators — <code>shared/</code></p>
+      </div>${
+        rendering.repoBanner?.enabled !== false
+          ? `
       <div class="controls">
         <a class="btn" href="shared/banners/github-social-preview.svg" download="sucrose-brand-social-preview.svg">Repo Banner SVG</a>
         <a class="btn" href="shared/banners/github-social-preview.png" download="sucrose-brand-social-preview.png">Repo Banner PNG</a>
-      </div>
-    </div>
+      </div>`
+          : ''
+      }
+    </div>${
+      rendering.repoBanner?.enabled !== false
+        ? `
     <div class="banner-card" style="margin-block-end: 1.25rem;">
-      <img src="shared/banners/github-social-preview.png" alt="Sucrose-Brand GitHub Social Preview" width="${sw}" height="${sh}" loading="lazy">
-    </div>
+      <img src="shared/banners/github-social-preview.png" alt="${escapeHtml(rendering.repoBanner?.repository || 'Taiizor/Sucrose-Brand')} GitHub Social Preview" width="${(rendering.repoBanner?.size || [sw, sh])[0]}" height="${(rendering.repoBanner?.size || [sw, sh])[1]}" loading="lazy">
+    </div>`
+        : ''
+    }
     <div class="shared-grid">
       <div class="shared-card">
         <div class="shared-preview stage-light">

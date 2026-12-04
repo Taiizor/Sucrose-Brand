@@ -387,18 +387,21 @@ export function buildOverviewSvg(themes, rendering = DEFAULT_RENDERING) {
   const cols = ov.columns || 3;
   const cellW = 480;
   const cellH = 384;
-  const topY = 112;
+  const showHeader = ov.showHeader === true;
+  const topY = showHeader ? 112 : 0;
   const width = cols * cellW;
   const height = topY + Math.ceil(themes.length / cols) * cellH;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
 
   let defs = '';
-  let body =
-    `<rect width="${width}" height="${height}" fill="${ov.canvasBg || '#090C14'}"/>` +
-    `<rect x="0" y="0" width="${width}" height="${topY}" fill="${ov.headerBg || '#0D111C'}"/>` +
-    `<rect x="0" y="${topY - 1}" width="${width}" height="1" fill="#1E293B"/>` +
-    `<text x="40" y="48" font-family="${fontAttr}" font-size="26" font-weight="700" fill="#F8FAFC">${escapeXml(ov.headerTitle)}</text>` +
-    `<text x="40" y="80" font-family="${fontAttr}" font-size="15" font-weight="500" fill="#94A3B8">${escapeXml(ov.headerSubtitle)}</text>`;
+  let body = `<rect width="${width}" height="${height}" fill="${ov.canvasBg || '#090C14'}"/>`;
+  if (showHeader) {
+    body +=
+      `<rect x="0" y="0" width="${width}" height="${topY}" fill="${ov.headerBg || '#0D111C'}"/>` +
+      `<rect x="0" y="${topY - 1}" width="${width}" height="1" fill="#1E293B"/>` +
+      `<text x="40" y="48" font-family="${fontAttr}" font-size="26" font-weight="700" fill="#F8FAFC">${escapeXml(ov.headerTitle)}</text>` +
+      `<text x="40" y="80" font-family="${fontAttr}" font-size="15" font-weight="500" fill="#94A3B8">${escapeXml(ov.headerSubtitle)}</text>`;
+  }
 
   const smallScale = markCfg.scale * markCfg.smallScaleMultiplier;
 
@@ -704,14 +707,15 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
 }
 
 /**
- * Builds a single unified `1280x640` GitHub Social Preview banner specifically
- * tailored for the `Taiizor/Sucrose-Brand` repository (`shared/banners/github-social-preview`).
+ * Builds a single unified `1280x640` GitHub Social Preview banner tailored
+ * for `Taiizor/Sucrose-Brand` (`shared/banners/github-social-preview`),
+ * driven by `rendering.repoBanner` and `meta.defaultTheme`.
  */
 export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
-  const bn = rendering.banner || DEFAULT_RENDERING.banner;
+  const rb = rendering.repoBanner || DEFAULT_RENDERING.repoBanner;
   const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
-  const [W, H] = bn.socialSize || [1280, 640];
+  const [W, H] = rb.size || rendering.banner?.socialSize || [1280, 640];
   const uid = 'repo-sp';
 
   const defaultSlug = meta.defaultTheme || themes[0]?.slug;
@@ -719,14 +723,15 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   const c0 = heroTheme.arms[0][0];
   const c1 = heroTheme.arms[1][0];
   const c2 = heroTheme.arms[2][0];
+  const defCode = String(heroTheme.index).padStart(2, '0');
 
   const heroLayers = buildMarkLayers(heroTheme, `${uid}-hero`, markCfg.scale, markCfg);
 
   let defs =
     lin(`${uid}-bg`, 0, 0, W, H, [
-      [0, '#0D1426'],
-      [0.55, '#090E1C'],
-      [1, '#050811'],
+      [0, rb.canvasStartColor || '#0D1426'],
+      [0.55, rb.canvasMidColor || '#090E1C'],
+      [1, rb.canvasEndColor || '#050811'],
     ]) +
     radial(`${uid}-glow-l`, 210, 220, 460, [
       [0, c0, 0.2],
@@ -742,8 +747,8 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
       [1, c2],
     ]) +
     lin(`${uid}-card-bg`, 696, 84, 1196, 556, [
-      [0, '#141D34'],
-      [1, '#0B1120'],
+      [0, rb.cardStartColor || '#141D34'],
+      [1, rb.cardEndColor || '#0B1120'],
     ]) +
     lin(`${uid}-card-rim`, 696, 84, 1196, 556, [
       [0, c0],
@@ -752,52 +757,65 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
     ]) +
     heroLayers.defs;
 
-  // Subtle architectural grid lines behind right artboard
-  let gridLines = '<g opacity="0.055" stroke="#94A3B8" stroke-width="1">';
-  for (let gx = 64; gx < W; gx += 64) {
-    gridLines += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
+  let gridLines = '';
+  if (rb.showGrid !== false) {
+    gridLines = `<g opacity="${f(rb.gridOpacity ?? 0.055)}" stroke="#94A3B8" stroke-width="1">`;
+    for (let gx = 64; gx < W; gx += 64) {
+      gridLines += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
+    }
+    for (let gy = 64; gy < H; gy += 64) {
+      gridLines += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
+    }
+    gridLines += '</g>';
   }
-  for (let gy = 64; gy < H; gy += 64) {
-    gridLines += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
-  }
-  gridLines += '</g>';
 
-  // Hero mark + lockup
   const heroMarkSize = 122;
   const heroScale = heroMarkSize / 1024;
   const heroMx = 142;
   const heroMy = 236;
   const heroTx = heroMx - CX * heroScale;
   const heroTy = heroMy - CY * heroScale;
+  const rings =
+    rb.showRings !== false
+      ? `<g opacity="0.16" fill="none" stroke="${c0}">` +
+        `<circle cx="${heroMx}" cy="${heroMy}" r="74" stroke-width="1.25"/>` +
+        `<circle cx="${heroMx}" cy="${heroMy}" r="94" stroke-width="1" stroke-dasharray="5 7"/>` +
+        `</g>`
+      : '';
 
+  const titleText = rb.title || meta.brandName || 'Sucrose';
+  const subtitleText = rb.subtitle || '';
   const lockup =
-    `<g opacity="0.16" fill="none" stroke="${c0}">` +
-    `<circle cx="${heroMx}" cy="${heroMy}" r="74" stroke-width="1.25"/>` +
-    `<circle cx="${heroMx}" cy="${heroMy}" r="94" stroke-width="1" stroke-dasharray="5 7"/>` +
-    `</g>` +
+    rings +
     `<g transform="translate(${f(heroTx)} ${f(heroTy)}) scale(${f(heroScale)})">${heroLayers.group}</g>` +
-    `<text x="234" y="238" font-family="${fontAttr}" font-size="78" font-weight="800" letter-spacing="-2.8" fill="#F8FAFC">${escapeXml(meta.brandName || 'Sucrose')}</text>` +
-    `<text x="236" y="278" font-family="${fontAttr}" font-size="27" font-weight="600" letter-spacing="-0.3" fill="#CBD5E1">Brand Kit &amp; Visual Identity</text>`;
+    `<text x="234" y="238" font-family="${fontAttr}" font-size="78" font-weight="800" letter-spacing="-2.8" fill="${rb.headlineColor || '#F8FAFC'}">${escapeXml(titleText)}</text>` +
+    (subtitleText
+      ? `<text x="236" y="278" font-family="${fontAttr}" font-size="27" font-weight="600" letter-spacing="-0.3" fill="${rb.subtitleColor || '#CBD5E1'}">${escapeXml(subtitleText)}</text>`
+      : '');
 
-  // Top repo eyebrow pill
+  const repoText = rb.repository || 'Taiizor/Sucrose-Brand';
+  const pillW = Math.max(220, Math.round(estimateTextPx(repoText, 15.5) + 64));
   const pill =
-    `<rect x="80" y="90" width="296" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>` +
+    `<rect x="80" y="90" width="${pillW}" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>` +
     `<circle cx="102" cy="108" r="5" fill="${c0}"/>` +
-    `<text x="118" y="113" font-family="${fontAttr}" font-size="14" font-weight="700" letter-spacing="1.4" fill="#E2E8F0">TAIIZOR / SUCROSE-BRAND</text>`;
+    `<text x="118" y="113" font-family="${fontAttr}" font-size="15" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">${escapeXml(repoText)}</text>`;
 
-  // Gradient accent bar & studio copy
+  const headlineLine = rb.headline || '';
+  const taglineLine = rb.tagline || '';
   const introCopy =
     `<rect x="80" y="330" width="272" height="5" rx="2.5" fill="url(#${uid}-bar)"/>` +
-    `<text x="80" y="378" font-family="${fontAttr}" font-size="21" font-weight="600" fill="#E2E8F0">Logos, Icon Systems, Store Art &amp; Tokens</text>` +
-    `<text x="80" y="410" font-family="${fontAttr}" font-size="17" font-weight="400" fill="#94A3B8">Reproducible vector brand assets for Windows, macOS &amp; Linux</text>`;
+    (headlineLine
+      ? `<text x="80" y="378" font-family="${fontAttr}" font-size="21" font-weight="600" fill="${rb.subtitleColor || '#CBD5E1'}">${escapeXml(headlineLine)}</text>`
+      : '') +
+    (taglineLine
+      ? `<text x="80" y="410" font-family="${fontAttr}" font-size="17" font-weight="400" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(taglineLine)}</text>`
+      : '');
 
-  // Feature chips strip
-  const chips = [
-    { label: `${themes.length} Color Themes`, dot: c0 },
-    { label: '108 Discord', dot: c1 },
-    { label: 'Tray & Social', dot: c2 },
-    { label: 'tokens.json', dot: '#38BDF8' },
-  ];
+  const chipPalette = [c0, c1, c2, heroTheme.core || '#38BDF8'];
+  const chips = (rb.chips || []).map((label, idx) => ({
+    label,
+    dot: chipPalette[idx % chipPalette.length],
+  }));
   let chipSvg = '';
   let chipX = 80;
   for (const chip of chips) {
@@ -809,22 +827,25 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
     chipX += w + 10;
   }
 
-  // Right Showcase Studio Card (`696..1196` x `84..556`)
   const cx0 = 696;
   const cy0 = 84;
   const cw = 500;
   const ch = 472;
+  const defBadgeText = `${defCode} ${rb.defaultBadgeSuffix || 'DEFAULT'}`.trim();
+  const defBadgeSvg =
+    rb.showDefaultBadge !== false
+      ? `<rect x="${cx0 + 382}" y="${cy0 + 15}" width="94" height="26" rx="13" fill="${c0}" fill-opacity="0.14" stroke="${c0}" stroke-opacity="0.45" stroke-width="1"/>` +
+        `<text x="${cx0 + 429}" y="${cy0 + 32}" text-anchor="middle" font-family="${fontAttr}" font-size="11.5" font-weight="700" fill="${c0}">${escapeXml(defBadgeText)}</text>`
+      : '';
   let cardSvg =
     `<rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" rx="26" fill="url(#${uid}-card-bg)" stroke="url(#${uid}-card-rim)" stroke-opacity="0.42" stroke-width="1.6"/>` +
     `<circle cx="${cx0 + 28}" cy="${cy0 + 28}" r="5" fill="${c0}"/>` +
     `<circle cx="${cx0 + 46}" cy="${cy0 + 28}" r="5" fill="${c1}"/>` +
     `<circle cx="${cx0 + 64}" cy="${cy0 + 28}" r="5" fill="${c2}"/>` +
-    `<text x="${cx0 + 84}" y="${cy0 + 33}" font-family="${fontAttr}" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="#94A3B8">themes[0..8] · Kinetic Notch Matrix</text>` +
-    `<rect x="${cx0 + 382}" y="${cy0 + 15}" width="94" height="26" rx="13" fill="${c0}" fill-opacity="0.14" stroke="${c0}" stroke-opacity="0.45" stroke-width="1"/>` +
-    `<text x="${cx0 + 429}" y="${cy0 + 32}" text-anchor="middle" font-family="${fontAttr}" font-size="11.5" font-weight="700" fill="${c0}">05 DEFAULT</text>` +
+    `<text x="${cx0 + 84}" y="${cy0 + 33}" font-family="${fontAttr}" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(rb.matrixHeader || 'themes[0..8] · Kinetic Notch Matrix')}</text>` +
+    defBadgeSvg +
     `<line x1="${cx0 + 22}" y1="${cy0 + 54}" x2="${cx0 + cw - 22}" y2="${cy0 + 54}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>`;
 
-  // Miniature 3x3 theme matrix inside studio card
   const cellW = 140;
   const cellH = 102;
   const gap = 16;
@@ -856,9 +877,9 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
       `<text x="${x + cellW * 0.5}" y="${y + 90}" text-anchor="middle" font-family="${fontAttr}" font-size="11.5" font-weight="${isDef ? '700' : '600'}" fill="${isDef ? c0 : '#CBD5E1'}">${escapeXml(`0${t.index} · ${shortName}`)}</text>`;
   });
 
-  // Studio Card bottom format footer
-  cardSvg +=
-    `<text x="${cx0 + cw * 0.5}" y="${cy0 + 444}" text-anchor="middle" font-family="${fontAttr}" font-size="13" font-weight="600" letter-spacing="1.1" fill="#94A3B8">SVG  ·  PNG  ·  ICO  ·  ICNS  ·  JSON SCHEMA</text>`;
+  if (rb.formatsLabel) {
+    cardSvg += `<text x="${cx0 + cw * 0.5}" y="${cy0 + 444}" text-anchor="middle" font-family="${fontAttr}" font-size="13" font-weight="600" letter-spacing="1.1" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(rb.formatsLabel)}</text>`;
+  }
 
   const body =
     `<rect width="${W}" height="${H}" fill="url(#${uid}-bg)"/>` +

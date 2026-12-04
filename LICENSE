@@ -19,7 +19,7 @@ asset generation pipelines for Sucrose Wallpaper Engine ("Brand Assets").
      Apple .icns containers, Linux hicolor assets, and Store badges (brands/);
    - All monochrome, taskbar, system tray, and ContextMenuStrip icons
      (shared/tray/);
-   - All Portal social medallion coins (shared/social/);
+   - All Portal social medallion coins (shared/social-media/);
    - All custom Discord Rich Presence critters, robots, and monsters
      (shared/discord/);
    - All preview sheets, shared repo banners, Store hero posters, Microsoft Partner

@@ -61,7 +61,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   │       #   Engineering, Exit, Fire, LightOff, LightOn, Reload,
 │   │       #   Sent, TestTube
 │   │       # 2 dedicated: UpdateCheck, WallpaperChange
-│   ├── social/                 # 7 Portal social coins (svg/, png/ 64px)
+│   ├── social-media/           # 7 Portal social coins (svg/, png/ 64px)
 │   │   └── contact-sheet.png   # Email, YouTube, Facebook, Instagram,
 │   │                           #   Twitter, Reddit, LinkedIn
 │   └── discord/                # 108 circle-safe 512x512 RPC assets
@@ -161,10 +161,10 @@ brands/01-satin-spectrum/
       <br><sub><b>Launcher Tray Menu (13)</b> — <code>shared/tray/menu/</code></sub>
     </td>
     <td width="50%" align="center">
-      <a href="./shared/social/contact-sheet.png">
-        <img src="./shared/social/contact-sheet.png" alt="Portal Social Media Coins (7)" width="100%" />
+      <a href="./shared/social-media/contact-sheet.png">
+        <img src="./shared/social-media/contact-sheet.png" alt="Portal Social Media Coins (7)" width="100%" />
       </a>
-      <br><sub><b>Portal Social Coins (7)</b> — <code>shared/social/</code></sub>
+      <br><sub><b>Portal Social Coins (7)</b> — <code>shared/social-media/</code></sub>
     </td>
   </tr>
   <tr>
@@ -210,7 +210,7 @@ Because `Sucrose-Brand` is maintained separately from the main application repos
 | `brands/<theme>/microsoft-store/`<br>`{clean,branded}/*.png` | `.images/Microsoft Store/`<br>Partner Center | Non-stretched Win32 Store artwork |
 | `shared/discord/`<br>`{animals,robots,monsters}/`<br>`png/*.png` | `.images/Discord/`<br>Discord Dev Portal | 108 circle-safe `512x512` RPC assets |
 | `shared/tray/menu/{ico,png}/*` | `src/Shared/`<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | 32-bit GDI+ DIB `.ico` + `64x64` `.png` menu icons |
-| `shared/social/png/*.png` | `src/Portal/Sucrose.Portal/`<br>`Assets/Social/` | `64x64` HiDPI coins for `OtherAbout.xaml` |
+| `shared/social-media/png/*.png` | `src/Portal/Sucrose.Portal/`<br>`Assets/Social/` | `64x64` HiDPI coins for `OtherAbout.xaml` |
 
 ---
 
@@ -229,7 +229,7 @@ Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` — regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
 - `bun run scripts/generate.mjs --discord-only` — regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
 - `bun run scripts/generate.mjs --tray-only` — regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
-- `bun run scripts/generate.mjs --social-only` — regenerates Portal social media coins (`shared/social/{svg,png}/`) and `index.html`.
+- `bun run scripts/generate.mjs --social-only` — regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.
 - `bun run scripts/generate.mjs --store-only` — regenerates Microsoft Partner Center desktop Store assets (`microsoft-store/{svg,clean,branded}/`); accepts optional `--theme=<slug>`.
 - `bun run scripts/generate.mjs --repo-banner-only` — regenerates only `shared/banners/github-social-preview.{svg,png}`.
 - `bun run scripts/generate.mjs --overview-only` — regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.

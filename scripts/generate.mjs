@@ -239,7 +239,8 @@ async function generateTrayMenuAssets(rendering) {
 
 async function generateSocialAssets(rendering) {
   const sc = rendering.social;
-  const socialDir = join(SHARED_DIR, 'social');
+  const socialDir = join(SHARED_DIR, 'social-media');
+  rmSync(join(SHARED_DIR, 'social'), { recursive: true, force: true });
   rmSync(socialDir, { recursive: true, force: true });
   if (!sc || sc.enabled === false) return 0;
 
@@ -667,9 +668,13 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
 }
 
 async function generateRepoBannerAssets(config) {
+  const rb = config.rendering.repoBanner;
   const bannerDir = join(SHARED_DIR, 'banners');
+  rmSync(bannerDir, { recursive: true, force: true });
+  if (rb && rb.enabled === false) return;
+
   ensureDirs([bannerDir]);
-  const [sw] = config.rendering.banner?.socialSize || [1280, 640];
+  const [sw] = rb?.size || config.rendering.banner?.socialSize || [1280, 640];
   const svg = buildRepoSocialBannerSvg(config);
   writeUtf8(join(bannerDir, 'github-social-preview.svg'), svg);
   writeFileSync(join(bannerDir, 'github-social-preview.png'), await renderPng(svg, sw));
@@ -754,7 +759,7 @@ async function main() {
     const count = await generateSocialAssets(config.rendering);
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
     writePortal(config, svgsBySlug, monoSvgs);
-    console.log(`Done (--social-only): ${count} social platform icons (SVG + PNG + contact sheet) in shared/social/.`);
+    console.log(`Done (--social-only): ${count} social platform icons (SVG + PNG + contact sheet) in shared/social-media/.`);
     return;
   }
 
