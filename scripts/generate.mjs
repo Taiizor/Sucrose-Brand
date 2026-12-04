@@ -4,7 +4,7 @@
  * machine-readable tokens (`tokens.json`), 3x3 overview PNG, interactive HTML Brand Kit, and README.
  */
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadTokensConfig } from './palettes.mjs';
 import {
@@ -688,6 +688,12 @@ async function generateOverviewAssets(config) {
 }
 
 function writePortal(config, svgsBySlug, monoSvgs) {
+  const defaultSlug = config.themes.some((t) => t.slug === config.meta.defaultTheme)
+    ? config.meta.defaultTheme
+    : config.themes[0].slug;
+  const iconBase = config.meta.iconBaseName || 'sucrose';
+  copyFileSync(join(BRANDS_DIR, defaultSlug, 'platforms', 'windows', `${iconBase}.ico`), join(ROOT, 'favicon.ico'));
+
   writeUtf8(
     join(ROOT, 'index.html'),
     buildBrandPortalHtml({

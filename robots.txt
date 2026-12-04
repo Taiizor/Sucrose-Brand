@@ -49,6 +49,7 @@ Disallow: /brands/
 Disallow: /shared/
 Allow: /$
 Allow: /index.html
+Allow: /favicon.ico
 Allow: /LICENSE
 Allow: /tokens.json
 Allow: /tokens.schema.json

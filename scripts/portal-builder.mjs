@@ -252,6 +252,12 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
 <meta property="og:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
+<link rel="icon" type="image/svg+xml" id="fav-svg" href="brands/${defaultSlug}/svg/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" id="fav-48" href="brands/${defaultSlug}/png/mark/mark-48.png">
+<link rel="icon" type="image/png" sizes="32x32" id="fav-32" href="brands/${defaultSlug}/png/mark/mark-32.png">
+<link rel="icon" type="image/png" sizes="16x16" id="fav-16" href="brands/${defaultSlug}/png/mark/mark-16.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="256x256" id="fav-apple" href="brands/${defaultSlug}/png/app-icon/app-icon-256.png">
 <script>
 try {
   document.querySelector('meta[name="color-scheme"]').content =
@@ -1319,6 +1325,11 @@ function renderTheme(slug) {
   activeSlug = slug;
 
   const base = 'brands/' + theme.slug;
+  document.getElementById('fav-svg').href = base + '/svg/favicon.svg';
+  document.getElementById('fav-48').href = base + '/png/mark/mark-48.png';
+  document.getElementById('fav-32').href = base + '/png/mark/mark-32.png';
+  document.getElementById('fav-16').href = base + '/png/mark/mark-16.png';
+  document.getElementById('fav-apple').href = base + '/png/app-icon/app-icon-256.png';
   document.getElementById('hdr-emblem').src = base + '/svg/mark.svg';
   document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role;
   document.getElementById('p-title').textContent = theme.name;

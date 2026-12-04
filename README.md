@@ -27,6 +27,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── .nojekyll                   # Static Pages serving without Jekyll
 ├── LICENSE                     # Strict All-Rights-Reserved visual license
 ├── README.md                   # Brand manual & asset sync reference
+├── favicon.ico                 # Default-theme multi-res GitHub Pages favicon
 ├── index.html                  # Interactive offline Brand Kit & Explorer
 ├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
 ├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
