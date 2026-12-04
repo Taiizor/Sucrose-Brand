@@ -4,7 +4,7 @@ Standalone visual identity studio and reproducible asset generator for [**Sucros
 
 Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coordinated color themes**, alongside theme-independent tray, portal social, and Discord Rich Presence vector sets.
 
-- **Interactive Explorer:** Open [`index.html`](./index.html) offline over `file://` or host via GitHub Pages (`https://taiizor.github.io/Sucrose-Brand/`).
+- **Interactive Explorer:** Open [`index.html`](./index.html) offline over `file://` or host via [GitHub Pages](https://taiizor.github.io/Sucrose-Brand/).
 - **9-Theme Overview:** Vector [`overview-9-themes.svg`](./overview-9-themes.svg) & raster [`overview-9-themes.png`](./overview-9-themes.png).
 - **Design Tokens & Schema:** Single source of truth in [`tokens.json`](./tokens.json), validated against [`tokens.schema.json`](./tokens.schema.json).
 
@@ -13,56 +13,62 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ## Repository Directory Structure
 
 ```text
-├── .gitignore                  # Dependency, archive, OS, _site, and editor ignores
-├── .gitattributes              # LF normalization for text/SVG + strict binary rules
-├── .nojekyll                   # Direct static GitHub Pages publishing without Jekyll processing
-├── .github/workflows/pages.yml # Automated GitHub Actions deployment for index.html Portal
-├── LICENSE                     # Strict All-Rights-Reserved Brand & Visual Assets License
-├── robots.txt                  # Opts static pages out of AI/ML image scraping & bulk crawling
-├── index.html                  # Interactive offline Brand Kit & Asset Explorer
-├── overview-9-themes.png       # 3x3 high-resolution comparison grid of all 9 themes
-├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet across all 9 themes
-├── tokens.json                 # Single source of truth for metadata, copy, rendering, and palettes
-├── tokens.schema.json          # JSON Schema (Draft-07) validating tokens.json
-├── README.md                   # Brand manual & main-repo asset sync reference
-├── scripts/                    # Reproducible Bun + @resvg/resvg-js generator pipeline
-│   ├── generate.mjs            # Main CLI & asset orchestration entry point
-│   ├── palettes.mjs            # Token loader, defaults, and schema validation
-│   ├── svg-factory.mjs         # Kinetic Notch brand marks, lockups, banners, Store scenes & badges
-│   ├── tray-menu-factory.mjs   # 13 unified Soft Glass Launcher tray context menu vectors
-│   ├── social-factory.mjs      # 7 Architectural Kinetic Split-Plane Portal social coin vectors
-│   ├── discord-factory.mjs     # 108 circle-safe Discord Rich Presence critters, bots & monsters
-│   ├── containers.mjs          # Native .ico (PNG + 32-bit GDI+ DIB) and Apple .icns encoders
-│   ├── render-helper.mjs       # @resvg/resvg-js PNG/RGBA rasterizer & sheet compositor
-│   └── portal-builder.mjs      # Offline-capable index.html Brand Explorer generator
-│
-├── shared/                     # Color-neutral & theme-independent shared assets
-│   ├── svg/                    # mark-mono.svg (currentColor), mark-mono-dark/light/paused.svg
-│   ├── png/                    # Monochrome dark & light cutouts (64..1024px)
+├── .github/
+│   ├── dependabot.yml          # Monthly GitHub Actions updates
+│   └── workflows/pages.yml     # GitHub Pages deploy for index.html
+├── .gitattributes              # LF normalization + strict binary rules
+├── .gitignore                  # Dependencies, archives, OS, _site, editors
+├── .nojekyll                   # Static Pages serving without Jekyll
+├── LICENSE                     # Strict All-Rights-Reserved visual license
+├── README.md                   # Brand manual & asset sync reference
+├── index.html                  # Interactive offline Brand Kit & Explorer
+├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
+├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
+├── robots.txt                  # Opts out of AI/ML scraping & crawlers
+├── tokens.json                 # Single source of truth (palettes & config)
+├── tokens.schema.json          # JSON Schema (Draft-07) for tokens.json
+├── scripts/                    # Bun + @resvg/resvg-js generator pipeline
+│   ├── generate.mjs            # Main CLI & orchestration entry point
+│   ├── palettes.mjs            # Token loader, defaults & schema check
+│   ├── svg-factory.mjs         # Marks, lockups, banners, Store & badges
+│   ├── tray-menu-factory.mjs   # 13 Soft Glass Launcher tray menu vectors
+│   ├── social-factory.mjs      # 7 Portal social media coin vectors
+│   ├── discord-factory.mjs     # 108 circle-safe Discord RPC vector assets
+│   ├── containers.mjs          # Native .ico (PNG/DIB) & .icns encoders
+│   ├── render-helper.mjs       # @resvg/resvg-js rasterizer & compositor
+│   └── portal-builder.mjs      # Offline-capable index.html generator
+├── shared/                     # Theme-independent shared assets
+│   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
+│   ├── png/                    # Monochrome cutouts (64..1024px)
 │   ├── tray/                   # Taskbar & system tray icons
-│   │   ├── TrayIconGray.ico    # Windows paused taskbar state icon
-│   │   ├── TrayIconTemplate[@2x].png   # macOS menu bar monochrome template
+│   │   ├── TrayIconGray.ico            # Windows paused taskbar state icon
+│   │   ├── TrayIconTemplate[@2x].png   # macOS menu bar monochrome icon
 │   │   ├── tray-{mono-light,mono-dark,paused}-{16..64}.png
-│   │   └── menu/               # 13 Launcher ContextMenuStrip icons (svg/, png/ 64px, DIB ico/ 16..64px, contact-sheet.png)
-│   │       # 11 drop-ins: Change, ColorPalette, DashboardLayout, Engineering, Exit, Fire, LightOff, LightOn, Reload, Sent, TestTube
-│   │       # 2 dedicated: UpdateCheck (App Update), WallpaperChange (Change Wallpaper)
-│   ├── social/                 # 7 Portal OtherAbout coins: svg/, png/ 64px, contact-sheet.png
-│   │   # Email, YouTube, Facebook, Instagram, Twitter, Reddit, LinkedIn
-│   └── discord/                # 108 theme-independent 512x512 circle-safe Discord Rich Presence assets
-│       ├── animals/            # 36 animal critters across 9 species (svg/, png/, contact-sheet.png)
-│       ├── robots/             # 36 cyber-bot family robots across 9 series (svg/, png/, contact-sheet.png)
-│       └── monsters/           # 36 friendly soft-glass monsters across 9 species (svg/, png/, contact-sheet.png)
-│
+│   │   └── menu/               # 13 Launcher ContextMenuStrip icons
+│   │       ├── svg/ & png/     # 13 menu vectors + 64px PNGs
+│   │       ├── ico/            # 32-bit GDI+ DIB .ico (16..64px)
+│   │       └── contact-sheet.png
+│   │       # 11 drop-ins: Change, ColorPalette, DashboardLayout,
+│   │       #   Engineering, Exit, Fire, LightOff, LightOn, Reload,
+│   │       #   Sent, TestTube
+│   │       # 2 dedicated: UpdateCheck, WallpaperChange
+│   ├── social/                 # 7 Portal social coins (svg/, png/ 64px)
+│   │   └── contact-sheet.png   # Email, YouTube, Facebook, Instagram,
+│   │                           #   Twitter, Reddit, LinkedIn
+│   └── discord/                # 108 circle-safe 512x512 RPC assets
+│       ├── animals/            # 36 critters across 9 species (svg/png)
+│       ├── robots/             # 36 robots across 9 series (svg/png)
+│       └── monsters/           # 36 monsters across 9 species (svg/png)
 └── brands/
-    ├── 01-satin-spectrum/      # Primary Brand Default (Sky Cobalt · Mint · Amber Coral)
+    ├── 01-satin-spectrum/      # Primary Brand Default (Sky · Mint · Amber)
     ├── 02-ocean-mint/          # Cool Hydro Variant
     ├── 03-prism-vivid/         # High-Energy Primary Triad
     ├── 04-sunrise-warm/        # Warm Sunset & Plum
     ├── 05-aurora-nordic/       # Glacial Turquoise · Indigo · Lavender
     ├── 06-sucrose-classic/     # Heritage Vivid Sky · Leaf · Gold
-    ├── 07-slate-ice/           # Architectural Enterprise Blue & Slate
+    ├── 07-slate-ice/           # Minimal Enterprise Blue & Slate
     ├── 08-pastel-silk/         # Soft Periwinkle · Sage · Peach
-    └── 09-royal-gold/          # Deep Dark Edition (Sapphire · Emerald · Gold)
+    └── 09-royal-gold/          # Deep Dark Edition (Sapphire · Gold)
 ```
 
 Each folder under `brands/<slug>/` uses an identical layout:
@@ -70,54 +76,54 @@ Each folder under `brands/<slug>/` uses an identical layout:
 ```text
 brands/01-satin-spectrum/
 ├── badges/
-│   ├── svg/                    # {github,microsoft}-{en-GB,ja-JP,tr-TR,zh-CN}-{dark,light}.svg
-│   └── png/                    # 500x148 rasterized dark & light localized store badges
+│   ├── svg/                    # {github,microsoft}-{locale}-{dark,light}.svg
+│   └── png/                    # 500x148 localized store badges
 ├── microsoft-store/
-│   ├── svg/                    # Non-stretched Partner Center vector compositions + store-tile-square.svg
-│   ├── clean/                  # 36 PNGs: 29 transparent squares + 7 text-free scenes (Logo-<W>x<H>.png)
-│   └── branded/                # 8 Store box tiles + 7 Sucrose-branded promotional/poster PNGs
+│   ├── svg/                    # Partner Center vectors & store-tile-square
+│   ├── clean/                  # 36 PNGs: 29 squares + 7 scenes
+│   └── branded/                # 8 Store box tiles + 7 branded posters
 ├── theme.json                  # Single-theme color palette specification
-├── preview-sheet.png           # High-res brand sheet (light/dark surfaces, optical sizes, banner, mono)
+├── preview-sheet.png           # High-res sheet (surfaces, sizes, banner)
 ├── svg/
-│   ├── mark.svg                # Primary transparent-background emblem (1024x1024)
-│   ├── app-icon.svg            # macOS-proportioned squircle tile icon (1024x1024)
-│   ├── favicon.svg             # Optical small-size mark tuned for 16px-48px silhouettes
+│   ├── mark.svg                # Primary transparent emblem (1024x1024)
+│   ├── app-icon.svg            # macOS-proportioned squircle (1024x1024)
+│   ├── favicon.svg             # Optical small-size mark (16px-48px)
 │   ├── wordmark-horizontal-{light,dark}.svg
-│   ├── wordmark-stacked-{light,dark}.svg   # Sucrose / WALLPAPER ENGINE lockup
-│   ├── banner-social.svg       # 1280x640 GitHub Social Preview & OpenGraph vector
+│   ├── wordmark-stacked-{light,dark}.svg
+│   ├── banner-social.svg       # 1280x640 GitHub Social Preview vector
 │   └── banner-hero.svg         # 1920x1080 widescreen hero splash vector
 ├── png/
-│   ├── mark/                   # mark-{16,24,32,48,64,96,128,150,256,300,512,1024}.png
+│   ├── mark/                   # mark-{16..1024}.png (12 icon sizes)
 │   ├── app-icon/               # app-icon-{64,128,256,512,1024}.png
-│   ├── wordmarks/              # Rasterized lockups (light & dark, horizontal & stacked)
+│   ├── wordmarks/              # Rasterized light/dark lockups
 │   └── banners/                # banner-1280x640.png & banner-1920x1080.png
 └── platforms/
     ├── windows/
-    │   ├── sucrose.ico         # Multi-res transparent mark ICO (16,24,32,48,64,128,256)
+    │   ├── sucrose.ico         # Multi-res transparent ICO (16..256)
     │   ├── sucrose-tile.ico    # Multi-res dark squircle tile ICO (16..256)
-    │   └── TrayIcon.ico        # Taskbar/notification tray ICO (16,24,32,48,64)
+    │   └── TrayIcon.ico        # Taskbar/notification tray ICO (16..64)
     ├── macos/
-    │   ├── sucrose.icns        # Apple ICNS bundle container (icp4..ic10: 16px..1024px)
-    │   └── AppIcon.iconset/    # Standard Xcode iconset (1x & @2x PNG set)
+    │   ├── sucrose.icns        # Apple ICNS bundle (16px..1024px)
+    │   └── AppIcon.iconset/    # Standard Xcode iconset (1x & @2x PNG)
     └── linux/
-        └── hicolor/            # Freedesktop {16..512}x{..}/apps/sucrose.png + scalable/apps/sucrose.svg
+        └── hicolor/            # Freedesktop PNG icons + scalable SVG
 ```
 
 ---
 
 ## Color Themes
 
-| # | Folder Slug | Theme Name | Role | Arm 1 | Arm 2 | Arm 3 |
-|---|---|---|---|---|---|---|
-| 01 | `01-satin-spectrum` | Satin Spectrum | Primary Brand Default | `#6BC4F6` → `#4472DF` | `#7BE3C4` → `#3ABA98` | `#F5C466` → `#E27E66` |
-| 02 | `02-ocean-mint` | Ocean & Mint | Cool Hydro Variant | `#60A5FA` → `#2563EB` | `#38BDF8` → `#0284C7` | `#34D399` → `#0D9488` |
-| 03 | `03-prism-vivid` | Prism Vivid | High-Energy Primary Triad | `#38BDF8` → `#1D4ED8` | `#FCD34D` → `#F59E0B` | `#FB7185` → `#E11D48` |
-| 04 | `04-sunrise-warm` | Sunrise Warm | Warm Atmospheric Variant | `#FBBF24` → `#EA580C` | `#FB7185` → `#DB2777` | `#A78BFA` → `#6D28D9` |
-| 05 | `05-aurora-nordic` | Aurora Nordic | Nordic Polar Variant | `#5EEAD4` → `#0F766E` | `#60A5FA` → `#2563EB` | `#A5B4FC` → `#4F46E5` |
-| 06 | `06-sucrose-classic` | Sucrose Classic | Heritage Vivid Tribute | `#38BDF8` → `#2563EB` | `#4ADE80` → `#16A34A` | `#FDE047` → `#EAB308` |
-| 07 | `07-slate-ice` | Slate Ice | Minimal Monochrome-Accent | `#38BDF8` → `#0284C7` | `#E2E8F0` → `#94A3B8` | `#64748B` → `#334155` |
-| 08 | `08-pastel-silk` | Pastel Silk | Soft Aesthetic Variant | `#93C5FD` → `#6366F1` | `#86EFAC` → `#34D399` | `#FDBA74` → `#F472B6` |
-| 09 | `09-royal-gold` | Royal Gold | Deep Dark Edition | `#60A5FA` → `#1E40AF` | `#2DD4BF` → `#0F766E` | `#FCD34D` → `#D97706` |
+| # | Theme | Role | Arm 1 | Arm 2 | Arm 3 |
+|---|---|---|---|---|---|
+| 01 | **Satin Spectrum**<br>[`01-satin-spectrum`](./brands/01-satin-spectrum/) | Brand Default | `#6BC4F6` →<br>`#4472DF` | `#7BE3C4` →<br>`#3ABA98` | `#F5C466` →<br>`#E27E66` |
+| 02 | **Ocean & Mint**<br>[`02-ocean-mint`](./brands/02-ocean-mint/) | Cool Hydro | `#60A5FA` →<br>`#2563EB` | `#38BDF8` →<br>`#0284C7` | `#34D399` →<br>`#0D9488` |
+| 03 | **Prism Vivid**<br>[`03-prism-vivid`](./brands/03-prism-vivid/) | Primary Triad | `#38BDF8` →<br>`#1D4ED8` | `#FCD34D` →<br>`#F59E0B` | `#FB7185` →<br>`#E11D48` |
+| 04 | **Sunrise Warm**<br>[`04-sunrise-warm`](./brands/04-sunrise-warm/) | Warm Atmospheric | `#FBBF24` →<br>`#EA580C` | `#FB7185` →<br>`#DB2777` | `#A78BFA` →<br>`#6D28D9` |
+| 05 | **Aurora Nordic**<br>[`05-aurora-nordic`](./brands/05-aurora-nordic/) | Nordic Polar | `#5EEAD4` →<br>`#0F766E` | `#60A5FA` →<br>`#2563EB` | `#A5B4FC` →<br>`#4F46E5` |
+| 06 | **Sucrose Classic**<br>[`06-sucrose-classic`](./brands/06-sucrose-classic/) | Heritage Tribute | `#38BDF8` →<br>`#2563EB` | `#4ADE80` →<br>`#16A34A` | `#FDE047` →<br>`#EAB308` |
+| 07 | **Slate Ice**<br>[`07-slate-ice`](./brands/07-slate-ice/) | Mono-Accent | `#38BDF8` →<br>`#0284C7` | `#E2E8F0` →<br>`#94A3B8` | `#64748B` →<br>`#334155` |
+| 08 | **Pastel Silk**<br>[`08-pastel-silk`](./brands/08-pastel-silk/) | Soft Aesthetic | `#93C5FD` →<br>`#6366F1` | `#86EFAC` →<br>`#34D399` | `#FDBA74` →<br>`#F472B6` |
+| 09 | **Royal Gold**<br>[`09-royal-gold`](./brands/09-royal-gold/) | Deep Dark | `#60A5FA` →<br>`#1E40AF` | `#2DD4BF` →<br>`#0F766E` | `#FCD34D` →<br>`#D97706` |
 
 ---
 
@@ -127,12 +133,12 @@ Because `Sucrose-Brand` is maintained separately from the main application repos
 
 | Source in `Sucrose-Brand` | Target in `Taiizor/Sucrose` | Notes |
 |---|---|---|
-| `brands/<theme>/platforms/windows/sucrose.ico`, `TrayIcon.ico`, `shared/tray/TrayIconGray.ico` | App binary / `Sucrose.Shared.Launcher/Assets/` | Active theme app & tray icons |
-| `brands/<theme>/badges/png/*.png` | `.images/Badges/` | Localized GitHub & Microsoft Store badges |
-| `brands/<theme>/microsoft-store/{clean,branded}/*.png` | `.images/Microsoft Store/` & Partner Center | Non-stretched Win32 desktop Store uploads |
-| `shared/discord/{animals,robots,monsters}/png/*.png` | `.images/Discord/` & Discord Dev Portal | 108 circle-safe 512x512 RPC art assets |
-| `shared/tray/menu/{ico,png}/*` | `src/Shared/Sucrose.Shared.Launcher/Assets/` | 32-bit GDI+ DIB `.ico` + `64x64` `.png` tray menu icons |
-| `shared/social/png/*.png` | `src/Portal/Sucrose.Portal/Assets/Social/` | 64x64 HiDPI circular coins for `OtherAbout.xaml` |
+| `brands/<theme>/platforms/windows/`<br>`{sucrose,TrayIcon}.ico`<br>`shared/tray/TrayIconGray.ico` | App binary<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | Active theme app & tray icons |
+| `brands/<theme>/badges/png/*.png` | `.images/Badges/` | Localized GitHub & Store badges |
+| `brands/<theme>/microsoft-store/`<br>`{clean,branded}/*.png` | `.images/Microsoft Store/`<br>Partner Center | Non-stretched Win32 Store artwork |
+| `shared/discord/`<br>`{animals,robots,monsters}/`<br>`png/*.png` | `.images/Discord/`<br>Discord Dev Portal | 108 circle-safe `512x512` RPC assets |
+| `shared/tray/menu/{ico,png}/*` | `src/Shared/`<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | 32-bit GDI+ DIB `.ico` + `64x64` `.png` menu icons |
+| `shared/social/png/*.png` | `src/Portal/Sucrose.Portal/`<br>`Assets/Social/` | `64x64` HiDPI coins for `OtherAbout.xaml` |
 
 ---
 
@@ -162,7 +168,7 @@ Adding a new badge language (for example `es-ES`) requires only adding an entry 
 
 ## GitHub Pages Deployment
 
-The interactive explorer (`index.html` + `brands/` + `shared/`) deploys automatically via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `develop` or `main` (and supports manual `workflow_dispatch`).
+The interactive explorer (`index.html` + `brands/` + `shared/`) deploys automatically via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `develop` (and supports manual `workflow_dispatch`).
 
 In your GitHub repository settings:
 1. Open **Settings → Pages → Build and deployment**.
