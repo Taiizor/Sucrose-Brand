@@ -104,12 +104,14 @@ brands/01-satin-spectrum/
 │   ├── wordmark-horizontal-{light,dark}.svg
 │   ├── wordmark-stacked-{light,dark}.svg
 │   ├── banner-social.svg       # 1280x640 GitHub Social Preview vector
-│   └── banner-hero.svg         # 1920x1080 widescreen hero splash vector
+│   ├── banner-hero.svg         # 1920x1080 widescreen hero splash vector
+│   ├── banner-reddit-desktop.svg # 1072x128 Reddit desktop banner vector
+│   └── banner-reddit-mobile.svg  # 1080x128 Reddit mobile banner vector
 ├── png/
 │   ├── mark/                   # mark-{16..1024}.png (12 icon sizes)
 │   ├── app-icon/               # app-icon-{64,128,256,512,1024}.png
 │   ├── wordmarks/              # Rasterized light/dark lockups
-│   └── banners/                # banner-1280x640.png & banner-1920x1080.png
+│   └── banners/                # Social, hero & Reddit banners (1x & @2x)
 └── platforms/
     ├── windows/
     │   ├── sucrose.ico         # Multi-res transparent ICO (16..256)
@@ -231,6 +233,7 @@ bun run generate             # runs scripts/generate.mjs
 
 Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
+- `bun run scripts/generate.mjs --banners-only` - regenerates social, hero, and Reddit desktop/mobile banners across all themes (`brands/*/png/banners/`) and `index.html`.
 - `bun run scripts/generate.mjs --discord-only` - regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
 - `bun run scripts/generate.mjs --tray-only` - regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
 - `bun run scripts/generate.mjs --social-only` - regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.

@@ -346,6 +346,8 @@ async function generateBrand(theme, config, shared) {
   writeUtf8(join(svgDir, 'wordmark-stacked-dark.svg'), svgs.wordmarkStackedDark);
   writeUtf8(join(svgDir, 'banner-social.svg'), svgs.bannerSocial);
   writeUtf8(join(svgDir, 'banner-hero.svg'), svgs.bannerHero);
+  writeUtf8(join(svgDir, 'banner-reddit-desktop.svg'), svgs.bannerRedditDesktop);
+  writeUtf8(join(svgDir, 'banner-reddit-mobile.svg'), svgs.bannerRedditMobile);
   writeUtf8(join(linuxRoot, 'scalable', 'apps', `${iconBase}.svg`), svgs.mark);
 
   // Cache rendered PNG sizes for reuse across containers & Linux hicolor
@@ -401,6 +403,12 @@ async function generateBrand(theme, config, shared) {
 
   writeFileSync(join(pngBannerDir, `banner-${sw}x${sh}.png`), await renderPng(svgs.bannerSocial, sw));
   writeFileSync(join(pngBannerDir, `banner-${hw}x${hh}.png`), await renderPng(svgs.bannerHero, hw));
+  for (const [rw, rh] of config.rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]]) {
+    writeFileSync(join(pngBannerDir, `banner-reddit-desktop-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditDesktop, rw));
+  }
+  for (const [rw, rh] of config.rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]]) {
+    writeFileSync(join(pngBannerDir, `banner-reddit-mobile-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditMobile, rw));
+  }
 
   // Windows .ico files
   const winMarkFrames = [];
@@ -667,6 +675,34 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
   return { clean: cleanCount, branded: brandedCount };
 }
 
+async function generateBannersForTheme(theme, config) {
+  const dir = join(BRANDS_DIR, theme.slug);
+  const svgDir = join(dir, 'svg');
+  const pngBannerDir = join(dir, 'png', 'banners');
+  ensureDirs([svgDir, pngBannerDir]);
+
+  const svgs = buildBrandSvgs(theme, config.rendering);
+  const [sw, sh] = config.rendering.banner.socialSize || [1280, 640];
+  const [hw, hh] = config.rendering.banner.heroSize || [1920, 1080];
+  const rdSizes = config.rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]];
+  const rmSizes = config.rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]];
+
+  writeUtf8(join(svgDir, 'banner-social.svg'), svgs.bannerSocial);
+  writeUtf8(join(svgDir, 'banner-hero.svg'), svgs.bannerHero);
+  writeUtf8(join(svgDir, 'banner-reddit-desktop.svg'), svgs.bannerRedditDesktop);
+  writeUtf8(join(svgDir, 'banner-reddit-mobile.svg'), svgs.bannerRedditMobile);
+
+  writeFileSync(join(pngBannerDir, `banner-${sw}x${sh}.png`), await renderPng(svgs.bannerSocial, sw));
+  writeFileSync(join(pngBannerDir, `banner-${hw}x${hh}.png`), await renderPng(svgs.bannerHero, hw));
+  for (const [rw, rh] of rdSizes) {
+    writeFileSync(join(pngBannerDir, `banner-reddit-desktop-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditDesktop, rw));
+  }
+  for (const [rw, rh] of rmSizes) {
+    writeFileSync(join(pngBannerDir, `banner-reddit-mobile-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditMobile, rw));
+  }
+  return 2 + rdSizes.length + rmSizes.length;
+}
+
 async function generateRepoBannerAssets(config) {
   const rb = config.rendering.repoBanner;
   const bannerDir = join(SHARED_DIR, 'banners');
@@ -787,6 +823,24 @@ async function main() {
       console.log(`clean=${res.clean} branded=${res.branded}`);
     }
     console.log(`Done (--store-only): ${totalClean} clean + ${totalBranded} branded PNGs across ${targets.length} theme(s).`);
+    return;
+  }
+
+  if (process.argv.includes('--banners-only')) {
+    const themeArg = process.argv.find((a) => a.startsWith('--theme='));
+    const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
+    const targets = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;
+    if (targetSlug && targets.length === 0) {
+      throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
+    }
+    console.log('Generating social, hero, and Reddit banners from tokens.json ...');
+    let count = 0;
+    for (const theme of targets) {
+      count += await generateBannersForTheme(theme, config);
+    }
+    const { svgsBySlug, monoSvgs } = readExistingSvgs();
+    writePortal(config, svgsBySlug, monoSvgs);
+    console.log(`Done (--banners-only): ${count} banner PNGs + SVGs across ${targets.length} theme(s).`);
     return;
   }
 

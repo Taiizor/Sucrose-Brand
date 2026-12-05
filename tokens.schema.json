@@ -112,6 +112,14 @@
             "platformSeparator": { "type": "string" },
             "socialSize": { "$ref": "#/definitions/pixelDimensions" },
             "heroSize": { "$ref": "#/definitions/pixelDimensions" },
+            "redditDesktopSizes": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/pixelDimensions" }
+            },
+            "redditMobileSizes": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/pixelDimensions" }
+            },
             "glowPrimaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
             "glowSecondaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
             "ringOpacity": { "type": "number", "minimum": 0, "maximum": 1 },

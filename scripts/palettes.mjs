@@ -35,6 +35,14 @@ export const DEFAULT_RENDERING = {
     platformSeparator: '  ·  ',
     socialSize: [1280, 640],
     heroSize: [1920, 1080],
+    redditDesktopSizes: [
+      [1072, 128],
+      [2144, 256],
+    ],
+    redditMobileSizes: [
+      [1080, 128],
+      [2160, 256],
+    ],
     glowPrimaryOpacity: 0.24,
     glowSecondaryOpacity: 0.12,
     ringOpacity: 0.07,

@@ -22,6 +22,10 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   const iconBase = meta.iconBaseName || 'sucrose';
   const [sw, sh] = rendering.banner.socialSize || [1280, 640];
   const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
+  const redditDesktopSizes = rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]];
+  const redditMobileSizes = rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]];
+  const [rdw, rdh] = redditDesktopSizes[0] || [1072, 128];
+  const [rmw, rmh] = redditMobileSizes[0] || [1080, 128];
   const badgesCfg = rendering.badges || {};
   const badgeLocales = Object.entries(badgesCfg.locales || {}).map(([code, data]) => ({
     code,
@@ -184,6 +188,8 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
       cssVarPrefix: pCfg.cssVarPrefix || 'sucrose',
       bannerSocialName: `banner-${sw}x${sh}.png`,
       bannerHeroName: `banner-${hw}x${hh}.png`,
+      redditDesktopNames: redditDesktopSizes.map(([w, h]) => `banner-reddit-desktop-${w}x${h}.png`),
+      redditMobileNames: redditMobileSizes.map(([w, h]) => `banner-reddit-mobile-${w}x${h}.png`),
       badgeLocales,
       badgeModes: badgesCfg.modes || ['dark', 'light'],
     },
@@ -599,6 +605,27 @@ try {
     block-size: auto;
     aspect-ratio: ${sw} / ${sh};
     object-fit: cover;
+  }
+
+  .reddit-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .reddit-banner-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--surface-alt);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .reddit-banner-card img {
+    aspect-ratio: auto;
   }
 
   .spec-row {
@@ -1071,6 +1098,23 @@ try {
         <img id="p-banner" alt="GitHub social preview banner" width="${sw}" height="${sh}">
       </div>
 
+      <div class="reddit-grid">
+        <div class="banner-card reddit-banner-card">
+          <div class="reddit-banner-head">
+            <span>Reddit Desktop Banner</span>
+            <code>${redditDesktopSizes.map(([w, h]) => `${w}×${h}`).join(' / ')}</code>
+          </div>
+          <img id="p-banner-reddit-desktop" alt="Reddit desktop banner" width="${rdw}" height="${rdh}">
+        </div>
+        <div class="banner-card reddit-banner-card">
+          <div class="reddit-banner-head">
+            <span>Reddit Mobile Banner</span>
+            <code>${redditMobileSizes.map(([w, h]) => `${w}×${h}`).join(' / ')}</code>
+          </div>
+          <img id="p-banner-reddit-mobile" alt="Reddit mobile banner" width="${rmw}" height="${rmh}">
+        </div>
+      </div>
+
       <div class="spec-row" id="p-swatches"></div>
 
       <div class="dl-grid" id="p-downloads"></div>
@@ -1342,6 +1386,8 @@ function renderTheme(slug) {
   document.getElementById('p-wordmark-light').src = base + '/svg/wordmark-horizontal-light.svg';
   document.getElementById('p-wordmark-dark').src = base + '/svg/wordmark-horizontal-dark.svg';
   document.getElementById('p-banner').src = base + '/svg/banner-social.svg';
+  document.getElementById('p-banner-reddit-desktop').src = base + '/svg/banner-reddit-desktop.svg';
+  document.getElementById('p-banner-reddit-mobile').src = base + '/svg/banner-reddit-mobile.svg';
 
   for (const px of [48, 32, 24, 16]) {
     document.getElementById('p-fav-' + px).src = base + '/png/mark/mark-' + px + '.png';
@@ -1397,6 +1443,8 @@ function renderTheme(slug) {
         { label: 'app-icon.svg', href: base + '/svg/app-icon.svg' },
         { label: 'favicon.svg', href: base + '/svg/favicon.svg' },
         { label: 'banner-social.svg', href: base + '/svg/banner-social.svg' },
+        { label: 'banner-reddit-desktop.svg', href: base + '/svg/banner-reddit-desktop.svg' },
+        { label: 'banner-reddit-mobile.svg', href: base + '/svg/banner-reddit-mobile.svg' },
       ],
     },
     {
@@ -1405,6 +1453,8 @@ function renderTheme(slug) {
         { label: 'preview-sheet.png', href: base + '/preview-sheet.png' },
         { label: cfg.bannerSocialName, href: base + '/png/banners/' + cfg.bannerSocialName },
         { label: cfg.bannerHeroName, href: base + '/png/banners/' + cfg.bannerHeroName },
+        ...(cfg.redditDesktopNames || []).map(n => ({ label: n, href: base + '/png/banners/' + n })),
+        ...(cfg.redditMobileNames || []).map(n => ({ label: n, href: base + '/png/banners/' + n })),
         { label: 'theme.json', href: base + '/theme.json' },
       ],
     },

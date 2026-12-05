@@ -347,6 +347,170 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
 }
 
 /**
+ * Builds ultra-wide Reddit community banners (`1072x128` Desktop, `1080x128` Mobile)
+ * with strictly centered safe-zone lockups so wide/mobile crops never clip the mark or wordmark.
+ */
+function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, rendering = DEFAULT_RENDERING) {
+  const bn = rendering.banner || DEFAULT_RENDERING.banner;
+  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+  const fontAttr = escapeXml(rendering.typography.fontFamily);
+  const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
+  const isDesktop = variant === 'desktop';
+  const k = height / 128;
+
+  const headline = bn.headline || 'Sucrose';
+  const subtitle = bn.subtitle || '';
+  const tagline = bn.tagline || '';
+  const sep = bn.platformSeparator ?? '  ·  ';
+  const platformLine = (bn.platforms || []).join(sep);
+
+  const defs =
+    lin(`${uid}-bg`, 0, 0, width, height, [
+      [0, theme.tileBg[0]],
+      [1, theme.tileBg[1]],
+    ]) +
+    lin(`${uid}-horizon`, 0, 0, width, 0, [
+      [0, theme.arms[0][0], 0],
+      [0.25, theme.arms[0][0], 0.16],
+      [0.5, theme.arms[1][0], 0.24],
+      [0.75, theme.arms[2][0], 0.16],
+      [1, theme.arms[2][0], 0],
+    ]) +
+    radial(`${uid}-glow-c`, width * 0.42, height * 0.5, 290 * k, [
+      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [1, theme.core, 0],
+    ]) +
+    radial(`${uid}-glow-r`, width * 0.65, height * 0.52, 260 * k, [
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [1, theme.arms[2][0], 0],
+    ]) +
+    layers.defs;
+
+  let lockupDefs = '';
+  let lockupSvg = '';
+  const markSize = (isDesktop ? 68 : 70) * k;
+  const markScale = markSize / 1024;
+  const markGap = 18 * k;
+
+  if (isDesktop) {
+    const titleFs = 40 * k;
+    const subFs = 16.5 * k;
+    const tagFs = 14.5 * k;
+    const pillFs = 12 * k;
+    const leftTextW = Math.max(
+      estimateTextPx(headline, titleFs) * 0.96,
+      subtitle ? estimateTextPx(subtitle, subFs) : 0
+    );
+    const leftW = markSize + markGap + leftTextW;
+
+    const pillW = platformLine ? Math.max(176 * k, estimateTextPx(platformLine, pillFs) + 34 * k) : 0;
+    const tagW = tagline ? estimateTextPx(tagline, tagFs) : 0;
+    const rightW = Math.max(pillW, tagW);
+    const hasRight = rightW > 0;
+    const divGap = hasRight ? 24 * k : 0;
+    const totalW = leftW + (hasRight ? divGap * 2 + rightW : 0);
+
+    const x0 = (width - totalW) * 0.5;
+    const markCx = x0 + markSize * 0.5;
+    const markCy = height * 0.5;
+    const markTx = markCx - CX * markScale;
+    const markTy = markCy - CY * markScale;
+    const txLeft = x0 + markSize + markGap;
+    const barW = Math.min(Math.max(128 * k, leftTextW), 164 * k);
+
+    lockupDefs += lin(`${uid}-bar`, txLeft, 0, txLeft + barW, 0, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]);
+
+    if (bn.showRings) {
+      lockupSvg +=
+        `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(46 * k)}" stroke-width="${f(1.2 * k)}"/>` +
+        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(68 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(5 * k)} ${f(6 * k)}"/>` +
+        `</g>`;
+    }
+
+    lockupSvg +=
+      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+      `<text x="${f(txLeft)}" y="${f(60 * k)}" font-family="${fontAttr}" font-size="${f(titleFs)}" font-weight="700" letter-spacing="${f(-1.4 * k)}" fill="${bn.headlineColor}">${escapeXml(headline)}</text>` +
+      (subtitle
+        ? `<text x="${f(txLeft + 1 * k)}" y="${f(83 * k)}" font-family="${fontAttr}" font-size="${f(subFs)}" font-weight="600" letter-spacing="${f(-0.2 * k)}" fill="${bn.subtitleColor}">${escapeXml(subtitle)}</text>`
+        : '') +
+      (bn.showAccentBar
+        ? `<rect x="${f(txLeft + 1 * k)}" y="${f(94 * k)}" width="${f(barW)}" height="${f(3.5 * k)}" rx="${f(1.75 * k)}" fill="url(#${uid}-bar)"/>`
+        : '');
+
+    if (hasRight) {
+      const divX = x0 + leftW + divGap;
+      const rx0 = divX + divGap;
+      const pillCol = bn.pillTextColor || '#E2E8F0';
+      lockupSvg += `<line x1="${f(divX)}" y1="${f(30 * k)}" x2="${f(divX)}" y2="${f(98 * k)}" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="${f(1.2 * k)}"/>`;
+      if (tagline) {
+        const tagY = bn.showPlatformPill && platformLine ? 52 * k : 69 * k;
+        lockupSvg += `<text x="${f(rx0)}" y="${f(tagY)}" font-family="${fontAttr}" font-size="${f(tagFs)}" font-weight="500" fill="${bn.taglineColor}">${escapeXml(tagline)}</text>`;
+      }
+      if (bn.showPlatformPill && platformLine) {
+        const pillY = tagline ? 66 * k : 50 * k;
+        lockupSvg +=
+          `<rect x="${f(rx0)}" y="${f(pillY)}" width="${f(pillW)}" height="${f(28 * k)}" rx="${f(14 * k)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.2 * k)}"/>` +
+          `<text x="${f(rx0 + pillW * 0.5)}" y="${f(pillY + 18.2 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(pillFs)}" font-weight="600" letter-spacing="${f(0.5 * k)}" fill="${pillCol}">${escapeXml(platformLine)}</text>`;
+      }
+    }
+  } else {
+    // Mobile (`1080x128` ratio): strictly centered high-contrast mark + wordmark + gradient rule
+    const titleFs = 43 * k;
+    const subFs = 17.5 * k;
+    const textW = Math.max(
+      estimateTextPx(headline, titleFs) * 0.96,
+      subtitle ? estimateTextPx(subtitle, subFs) : 0
+    );
+    const totalW = markSize + markGap + textW;
+    const x0 = (width - totalW) * 0.5;
+    const markCx = x0 + markSize * 0.5;
+    const markCy = height * 0.5;
+    const markTx = markCx - CX * markScale;
+    const markTy = markCy - CY * markScale;
+    const tx = x0 + markSize + markGap;
+    const barW = Math.min(Math.max(136 * k, textW), 172 * k);
+
+    lockupDefs += lin(`${uid}-bar`, tx, 0, tx + barW, 0, [
+      [0, theme.arms[0][0]],
+      [0.5, theme.arms[1][0]],
+      [1, theme.arms[2][0]],
+    ]);
+
+    if (bn.showRings) {
+      lockupSvg +=
+        `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(47 * k)}" stroke-width="${f(1.2 * k)}"/>` +
+        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(69 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(5 * k)} ${f(6 * k)}"/>` +
+        `</g>`;
+    }
+
+    lockupSvg +=
+      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+      `<text x="${f(tx)}" y="${f(61 * k)}" font-family="${fontAttr}" font-size="${f(titleFs)}" font-weight="700" letter-spacing="${f(-1.5 * k)}" fill="${bn.headlineColor}">${escapeXml(headline)}</text>` +
+      (subtitle
+        ? `<text x="${f(tx + 1 * k)}" y="${f(85 * k)}" font-family="${fontAttr}" font-size="${f(subFs)}" font-weight="600" letter-spacing="${f(-0.2 * k)}" fill="${bn.subtitleColor}">${escapeXml(subtitle)}</text>`
+        : '') +
+      (bn.showAccentBar
+        ? `<rect x="${f(tx + 1 * k)}" y="${f(96 * k)}" width="${f(barW)}" height="${f(3.5 * k)}" rx="${f(1.75 * k)}" fill="url(#${uid}-bar)"/>`
+        : '');
+  }
+
+  const body =
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-bg)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-c)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-r)"/>` +
+    `<rect x="0" y="${f(height - 2 * k)}" width="${width}" height="${f(2 * k)}" fill="url(#${uid}-horizon)"/>` +
+    lockupSvg;
+
+  return wrapSvg(width, height, `0 0 ${width} ${height}`, body, defs + lockupDefs);
+}
+
+/**
  * Generates the complete vector asset map for one theme using `rendering` tokens.
  */
 export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
@@ -364,6 +528,8 @@ export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
 
   const [sw, sh] = rendering.banner.socialSize || [1280, 640];
   const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
+  const [rdw, rdh] = (rendering.banner.redditDesktopSizes && rendering.banner.redditDesktopSizes[0]) || [1072, 128];
+  const [rmw, rmh] = (rendering.banner.redditMobileSizes && rendering.banner.redditMobileSizes[0]) || [1080, 128];
 
   return {
     mark,
@@ -375,6 +541,8 @@ export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
     wordmarkStackedDark: buildWordmark(theme, `${uid}-wsd`, { layout: 'stacked', mode: 'dark' }, rendering),
     bannerSocial: buildBanner(theme, `${uid}-bs`, { width: sw, height: sh }, rendering),
     bannerHero: buildBanner(theme, `${uid}-bh`, { width: hw, height: hh }, rendering),
+    bannerRedditDesktop: buildRedditBanner(theme, `${uid}-brd`, { width: rdw, height: rdh, variant: 'desktop' }, rendering),
+    bannerRedditMobile: buildRedditBanner(theme, `${uid}-brm`, { width: rmw, height: rmh, variant: 'mobile' }, rendering),
   };
 }
 
