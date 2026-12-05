@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://taiizor.github.io/Sucrose-Brand/">
-    <img src="./shared/banners/github-social-preview.png" alt="Sucrose Brand Kit — Visual Identity &amp; Design System" width="100%" />
+    <img src="./shared/banners/github-social-preview.png" alt="Sucrose Brand Kit - Visual Identity &amp; Design System" width="100%" />
   </a>
 </p>
 
@@ -162,13 +162,13 @@ brands/01-satin-spectrum/
       <a href="./shared/tray/menu/contact-sheet.png">
         <img src="./shared/tray/menu/contact-sheet.png" alt="Launcher Tray Menu Icons (13)" width="100%" />
       </a>
-      <br><sub><b>Launcher Tray Menu (13)</b> — <code>shared/tray/menu/</code></sub>
+      <br><sub><b>Launcher Tray Menu (13)</b> - <code>shared/tray/menu/</code></sub>
     </td>
     <td width="50%" align="center">
       <a href="./shared/social-media/contact-sheet.png">
         <img src="./shared/social-media/contact-sheet.png" alt="Portal Social Media Coins (7)" width="100%" />
       </a>
-      <br><sub><b>Portal Social Coins (7)</b> — <code>shared/social-media/</code></sub>
+      <br><sub><b>Portal Social Coins (7)</b> - <code>shared/social-media/</code></sub>
     </td>
   </tr>
   <tr>
@@ -176,13 +176,13 @@ brands/01-satin-spectrum/
       <a href="./shared/discord/animals/contact-sheet.png">
         <img src="./shared/discord/animals/contact-sheet.png" alt="Discord Animals Contact Sheet (36)" width="100%" />
       </a>
-      <br><sub><b>Discord Animals (36)</b> — <code>shared/discord/animals/</code></sub>
+      <br><sub><b>Discord Animals (36)</b> - <code>shared/discord/animals/</code></sub>
     </td>
     <td width="50%" align="center">
       <a href="./shared/discord/robots/contact-sheet.png">
         <img src="./shared/discord/robots/contact-sheet.png" alt="Discord Robots Contact Sheet (36)" width="100%" />
       </a>
-      <br><sub><b>Discord Robots (36)</b> — <code>shared/discord/robots/</code></sub>
+      <br><sub><b>Discord Robots (36)</b> - <code>shared/discord/robots/</code></sub>
     </td>
   </tr>
   <tr>
@@ -190,13 +190,13 @@ brands/01-satin-spectrum/
       <a href="./shared/discord/monsters/contact-sheet.png">
         <img src="./shared/discord/monsters/contact-sheet.png" alt="Discord Monsters Contact Sheet (36)" width="100%" />
       </a>
-      <br><sub><b>Discord Monsters (36)</b> — <code>shared/discord/monsters/</code></sub>
+      <br><sub><b>Discord Monsters (36)</b> - <code>shared/discord/monsters/</code></sub>
     </td>
     <td width="50%" align="center">
       <a href="./brands/05-aurora-nordic/png/banners/banner-1280x640.png">
         <img src="./brands/05-aurora-nordic/png/banners/banner-1280x640.png" alt="Aurora Nordic App Social Banner" width="100%" />
       </a>
-      <br><sub><b>Aurora Nordic App Banner</b> — <code>brands/05-aurora-nordic/</code></sub>
+      <br><sub><b>Aurora Nordic App Banner</b> - <code>brands/05-aurora-nordic/</code></sub>
     </td>
   </tr>
 </table>
@@ -230,14 +230,14 @@ bun run generate             # runs scripts/generate.mjs
 ```
 
 Partial rebuild targets:
-- `bun run scripts/generate.mjs --badges-only` — regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
-- `bun run scripts/generate.mjs --discord-only` — regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
-- `bun run scripts/generate.mjs --tray-only` — regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
-- `bun run scripts/generate.mjs --social-only` — regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.
-- `bun run scripts/generate.mjs --store-only` — regenerates Microsoft Partner Center desktop Store assets (`microsoft-store/{svg,clean,branded}/`); accepts optional `--theme=<slug>`.
-- `bun run scripts/generate.mjs --repo-banner-only` — regenerates only `shared/banners/github-social-preview.{svg,png}`.
-- `bun run scripts/generate.mjs --overview-only` — regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.
-- `bun run scripts/generate.mjs --portal-only` — regenerates only `index.html`.
+- `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
+- `bun run scripts/generate.mjs --discord-only` - regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
+- `bun run scripts/generate.mjs --tray-only` - regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
+- `bun run scripts/generate.mjs --social-only` - regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.
+- `bun run scripts/generate.mjs --store-only` - regenerates Microsoft Partner Center desktop Store assets (`microsoft-store/{svg,clean,branded}/`); accepts optional `--theme=<slug>`.
+- `bun run scripts/generate.mjs --repo-banner-only` - regenerates only `shared/banners/github-social-preview.{svg,png}`.
+- `bun run scripts/generate.mjs --overview-only` - regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.
+- `bun run scripts/generate.mjs --portal-only` - regenerates only `index.html`.
 
 Adding a new badge language (for example `es-ES`) requires only adding an entry under `rendering.badges.locales` in `tokens.json` using canonical BCP-47 `<lang>-<REGION>` format (`en-GB`, `ja-JP`, `tr-TR`, `zh-CN`, `es-ES`) and running `bun run scripts/generate.mjs --badges-only`.
 
