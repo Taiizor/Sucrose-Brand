@@ -610,6 +610,9 @@ export function buildOverviewSvg(themes, rendering = DEFAULT_RENDERING) {
 const GITHUB_OCTOCAT_PATH =
   'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
 
+const SOURCEFORGE_PATH =
+  'M9.998 1.4648c-.088 0-.1761.0395-.2402.1036L.1016 11.2148c-.1361.1281-.1361.3444 0 .4805l9.1523 9.1348c.064.072.1522.1054.2402.1054.0881 0 .1743-.0414.2383-.1054l1.3692-1.3848c.136-.128.136-.3444 0-.4805l-7.172-7.1738a.4682.4682 0 010-.664l9.0782-9.0782c.1201-.12.1123-.2728.0723-.377-.04-.096-.1444-.207-.3125-.207H9.998zm4.5313 1.5918c-.088 0-.1762.0415-.2402.1055l-1.3926 1.3926c-.1361.128-.1361.3444 0 .4805l7.1719 7.1816c.088.088.1367.208.1367.3281 0 .1201-.0487.24-.1367.3281l-9.0782 9.0782c-.12.12-.1123.2728-.0722.377.04.096.1443.207.3125.207v-.0079H14c.088 0 .1762-.0316.2402-.0957l9.6563-9.6543c.072-.064.1035-.1521.1035-.2402 0-.088-.0395-.1762-.1035-.2402l-9.127-9.1348c-.064-.072-.1521-.1055-.2402-.1055zM11.4336 6.213c-.1125.005-.2164.1007-.211.2383.1442 2.2176-2.6425 2.7635-2.6425 6.246v.0235c0 2.1216 1.6026 3.8418 3.58 3.8418 1.9775 0 3.5782-1.7202 3.5782-3.8418v-.0234c0-.9848-.3679-1.9225-.7442-2.627-.072-.136-.2896-.087-.2656.041.6725 2.9943-1.0156 4.8507-1.0156 2.545 0-3.931-1.3943-5.7162-2.1309-6.3887a.2072.2072 0 00-.1484-.0547Z';
+
 function estimateTextPx(str, fontSize) {
   let w = 0;
   for (const ch of String(str)) {
@@ -626,12 +629,19 @@ function fitFontSize(str, baseFs, maxWidth, minFs) {
   return Math.max(minFs, baseFs * (maxWidth / est));
 }
 
-function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCfg) {
+function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCfg, dark = true) {
   if (iconKind === 'github') {
     const s = size / 24;
     return {
       defs: '',
       group: `<path d="${GITHUB_OCTOCAT_PATH}" transform="translate(${f(cx - 12 * s)} ${f(cy - 12 * s)}) scale(${f(s)})" fill="${inkColor}"/>`,
+    };
+  }
+  if (iconKind === 'sourceforge') {
+    const s = size / 24;
+    return {
+      defs: '',
+      group: `<path d="${SOURCEFORGE_PATH}" transform="translate(${f(cx - 12 * s)} ${f(cy - 12 * s)}) scale(${f(s)})" fill="#FF6600"/>`,
     };
   }
   if (iconKind === 'microsoft') {
@@ -652,11 +662,40 @@ function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCf
         `</g>`,
     };
   }
-  const m = buildMarkLayers(theme, `${uid}-picon`, markCfg.scale * markCfg.smallScaleMultiplier, markCfg);
-  const s = (size * 1.06) / 1024;
+  // Official website (`sucrose`): themed Soft Glass web globe paired with the right-hand Kinetic Notch stamp
+  const r = size * 0.43;
+  const sw = size * 0.052;
+  const stopIdx = dark ? 0 : 1;
+  const cA = theme.arms[0][stopIdx];
+  const cB = theme.arms[1][stopIdx];
+  const cC = theme.arms[2][stopIdx];
+  const gDefs =
+    lin(`${uid}-web-grad`, cx - r, cy - r, cx + r, cy + r, [
+      [0, cA],
+      [0.52, cB],
+      [1, cC],
+    ]) +
+    radial(`${uid}-web-fill`, cx - r * 0.25, cy - r * 0.25, r * 1.45, [
+      [0, cA, dark ? 0.28 : 0.16],
+      [0.65, cB, dark ? 0.14 : 0.08],
+      [1, cC, dark ? 0.06 : 0.04],
+    ]);
+  const latY = r * 0.48;
+  const latX = r * 0.875;
+  const latSag = r * 0.14;
   return {
-    defs: m.defs,
-    group: `<g transform="translate(${f(cx - CX * s)} ${f(cy - CY * s)}) scale(${f(s)})">${m.group}</g>`,
+    defs: gDefs,
+    group:
+      `<g>` +
+      `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="url(#${uid}-web-fill)"/>` +
+      `<g fill="none" stroke="url(#${uid}-web-grad)" stroke-width="${f(sw)}" stroke-linecap="round" stroke-linejoin="round">` +
+      `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}"/>` +
+      `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r * 0.46)}" ry="${f(r)}"/>` +
+      `<line x1="${f(cx - r)}" y1="${f(cy)}" x2="${f(cx + r)}" y2="${f(cy)}"/>` +
+      `<path d="M${f(cx - latX)} ${f(cy - latY)} Q${f(cx)} ${f(cy - latY + latSag)} ${f(cx + latX)} ${f(cy - latY)}"/>` +
+      `<path d="M${f(cx - latX)} ${f(cy + latY)} Q${f(cx)} ${f(cy + latY - latSag)} ${f(cx + latX)} ${f(cy + latY)}"/>` +
+      `</g>` +
+      `</g>`,
   };
 }
 
@@ -682,7 +721,7 @@ export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, ent
 
   const iconCx = 62 * k;
   const iconCy = H * 0.5;
-  const pIcon = renderProviderIcon(providerCfg.icon, iconCx, iconCy, 62 * k, ink, theme, uid, markCfg);
+  const pIcon = renderProviderIcon(providerCfg.icon, iconCx, iconCy, 62 * k, ink, theme, uid, markCfg, dark);
 
   let sMarkDefs = '';
   let sMarkGroup = '';

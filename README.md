@@ -89,8 +89,8 @@ Each folder under `brands/<slug>/` uses an identical layout:
 ```text
 brands/01-satin-spectrum/
 ├── badges/
-│   ├── svg/                    # {github,microsoft}-{locale}-{dark,light}.svg
-│   └── png/                    # 500x148 localized store badges
+│   ├── svg/                    # {provider}-{locale}-{dark,light}.svg
+│   └── png/                    # 500x148 localized download & store badges
 ├── microsoft-store/
 │   ├── svg/                    # Partner Center vectors & store-tile-square
 │   ├── clean/                  # 36 PNGs: 29 squares + 7 scenes

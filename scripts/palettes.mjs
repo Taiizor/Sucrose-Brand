@@ -127,27 +127,37 @@ export const DEFAULT_RENDERING = {
     providers: {
       github: { icon: 'github', defaultTitle: 'GitHub' },
       microsoft: { icon: 'microsoft', defaultTitle: 'Microsoft' },
+      sourceforge: { icon: 'sourceforge', defaultTitle: 'SourceForge' },
+      sucrose: { icon: 'sucrose', defaultTitle: 'Sucrose' },
     },
     locales: {
       'en-GB': {
         label: 'English (UK)',
         github: { caption: 'Get it from', title: 'GitHub', titleFirst: false },
         microsoft: { caption: 'Get it from', title: 'Microsoft', titleFirst: false },
+        sourceforge: { caption: 'Get it from', title: 'SourceForge', titleFirst: false },
+        sucrose: { caption: 'Get it from', title: 'Sucrose', titleFirst: false },
       },
       'ja-JP': {
         label: 'Japanese',
         github: { caption: 'から入手', title: 'GitHub', titleFirst: true },
         microsoft: { caption: 'から入手', title: 'Microsoft', titleFirst: true },
+        sourceforge: { caption: 'から入手', title: 'SourceForge', titleFirst: true },
+        sucrose: { caption: 'から入手', title: 'Sucrose', titleFirst: true },
       },
       'tr-TR': {
         label: 'Turkish',
         github: { caption: 'Edinin', title: "GitHub'dan", titleFirst: true },
         microsoft: { caption: 'Alın', title: "Microsoft'tan", titleFirst: true },
+        sourceforge: { caption: 'Edinin', title: "SourceForge'dan", titleFirst: true },
+        sucrose: { caption: 'Edinin', title: "Sucrose'dan", titleFirst: true },
       },
       'zh-CN': {
         label: 'Chinese (Simplified)',
         github: { caption: '获取', title: 'GitHub', titleFirst: true },
         microsoft: { caption: '获取', title: 'Microsoft', titleFirst: true },
+        sourceforge: { caption: '获取', title: 'SourceForge', titleFirst: true },
+        sucrose: { caption: '获取', title: 'Sucrose', titleFirst: true },
       },
     },
   },
@@ -243,7 +253,7 @@ export const DEFAULT_RENDERING = {
 
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
 const LOCALE_RE = /^[a-z]{2,3}-([A-Z]{2}|[0-9]{3})$/;
-const VALID_ICONS = new Set(['github', 'microsoft', 'sucrose']);
+const VALID_ICONS = new Set(['github', 'microsoft', 'sourceforge', 'sucrose']);
 const VALID_STORE_LAYOUTS = new Set(['hero', 'portrait-poster', 'box-landscape', 'compact-wide']);
 const VALID_STORE_VARIANTS = new Set(['clean', 'branded']);
 const VALID_DISCORD_ANIMALS = new Set(['cat', 'axolotl', 'fox', 'frog', 'panda', 'penguin', 'bunny', 'shiba', 'owl']);
