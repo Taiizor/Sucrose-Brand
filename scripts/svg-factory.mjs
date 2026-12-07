@@ -473,158 +473,115 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
 
   let lockupDefs = '';
   let lockupSvg = '';
-  const markSize = (isDesktop ? 68 : 70) * k;
+  const markSize = 68 * k;
   const markScale = markSize / 1024;
   const visibleMarkW = 643 * markScale;
-  const markGap = 16 * k;
+  const markGap = (isDesktop ? 16 : 15) * k;
 
-  if (isDesktop) {
-    const titleFs = (subtitle ? 40 : 44) * k;
-    const titleLs = (subtitle ? -1.4 : -1.5) * k;
-    const subFs = 16.5 * k;
-    const tagFs = 14.5 * k;
-    const pillFs = 12 * k;
-    const headlineW = Math.max(0, estimateTextPx(headline, titleFs) * 0.9 + Math.max(0, headline.length - 1) * titleLs);
-    const subtitleW = subtitle
-      ? Math.max(0, estimateTextPx(subtitle, subFs) * 0.88 + Math.max(0, subtitle.length - 1) * (-0.2 * k))
-      : 0;
-    const leftTextW = Math.max(headlineW, subtitleW);
-    const leftW = visibleMarkW + markGap + leftTextW;
+  const titleFs = (subtitle ? 40 : 44) * k;
+  const titleLs = (subtitle ? -1.4 : -1.5) * k;
+  const subFs = 16.5 * k;
+  const tagFs = (isDesktop ? 14.5 : 15) * k;
+  const pillFs = (isDesktop ? 12 : 12.5) * k;
 
-    const pillW = platformLine
-      ? Math.max(156 * k, estimateTextPx(platformLine, pillFs) * 0.86 + Math.max(0, platformLine.length - 1) * (0.5 * k) + 34 * k)
-      : 0;
-    const tagW = tagline ? estimateTextPx(tagline, tagFs) * 0.84 : 0;
-    const midW = Math.max(pillW, tagW);
-    const hasMid = midW > 0;
-    const divGap = 20 * k;
+  const headlineW = Math.max(0, estimateTextPx(headline, titleFs) * 0.9 + Math.max(0, headline.length - 1) * titleLs);
+  const subtitleW = subtitle
+    ? Math.max(0, estimateTextPx(subtitle, subFs) * 0.88 + Math.max(0, subtitle.length - 1) * (-0.2 * k))
+    : 0;
+  const leftTextW = Math.max(headlineW, subtitleW);
+  const leftW = visibleMarkW + markGap + leftTextW;
 
-    const showThemeCard = bn.showThemeLabel !== false;
-    const themeLabel = `0${theme.index} · ${theme.name}`;
-    const themeLabelFs = 12 * k;
-    const themeCardW = showThemeCard
-      ? Math.max(134 * k, Math.round(estimateTextPx(themeLabel, themeLabelFs) * 0.84 + 34 * k))
-      : 0;
-    const themeGap = showThemeCard ? 20 * k : 0;
+  const pillW = platformLine
+    ? Math.max(156 * k, estimateTextPx(platformLine, pillFs) * 0.86 + Math.max(0, platformLine.length - 1) * (0.5 * k) + 34 * k)
+    : 0;
+  const tagW = tagline ? estimateTextPx(tagline, tagFs) * 0.84 : 0;
+  const midW = Math.max(pillW, tagW);
+  const hasMid = midW > 0;
+  const divGap = (isDesktop ? 20 : 18) * k;
 
-    const totalW =
-      leftW +
-      (hasMid ? divGap * 2 + midW : 0) +
-      (showThemeCard ? themeGap * 2 + themeCardW : 0);
+  const showThemeCard = isDesktop && bn.showThemeLabel !== false;
+  const themeLabel = `0${theme.index} · ${theme.name}`;
+  const themeLabelFs = 12 * k;
+  const themeCardW = showThemeCard
+    ? Math.max(134 * k, Math.round(estimateTextPx(themeLabel, themeLabelFs) * 0.84 + 34 * k))
+    : 0;
+  const themeGap = showThemeCard ? 20 * k : 0;
 
-    const x0 = (width - totalW) * 0.5;
-    const markCx = x0 + (CX - 181) * markScale;
-    const markCy = height * 0.5;
-    const markTx = markCx - CX * markScale;
-    const markTy = markCy - CY * markScale;
-    const txLeft = x0 + visibleMarkW + markGap;
-    const barX = txLeft + 1 * k;
-    const barW = subtitle ? Math.max(subtitleW, headlineW - 2 * k) : headlineW;
+  const totalW =
+    leftW +
+    (hasMid ? divGap * 2 + midW : 0) +
+    (showThemeCard ? themeGap * 2 + themeCardW : 0);
 
-    lockupDefs += lin(`${uid}-bar`, barX, 0, barX + barW, 0, [
-      [0, theme.arms[0][0]],
-      [0.5, theme.arms[1][0]],
-      [1, theme.arms[2][0]],
-    ]);
+  const x0 = (width - totalW) * 0.5;
+  const markCx = x0 + (CX - 181) * markScale;
+  const markCy = height * 0.5;
+  const markTx = markCx - CX * markScale;
+  const markTy = markCy - CY * markScale;
+  const txLeft = x0 + visibleMarkW + markGap;
+  const barX = txLeft + 1 * k;
+  const barW = subtitle ? Math.max(subtitleW, headlineW - 2 * k) : headlineW;
 
-    if (bn.showRings) {
-      lockupSvg +=
-        `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
-        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(40 * k)}" stroke-width="${f(1.2 * k)}"/>` +
-        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(55 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(4.5 * k)} ${f(5.5 * k)}"/>` +
-        `</g>`;
-    }
+  lockupDefs += lin(`${uid}-bar`, barX, 0, barX + barW, 0, [
+    [0, theme.arms[0][0]],
+    [0.5, theme.arms[1][0]],
+    [1, theme.arms[2][0]],
+  ]);
 
+  if (bn.showRings) {
     lockupSvg +=
-      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
-      `<text x="${f(txLeft)}" y="${f((subtitle ? 58 : 71) * k)}" font-family="${fontAttr}" font-size="${f(titleFs)}" font-weight="700" letter-spacing="${f(titleLs)}" fill="${bn.headlineColor}">${escapeXml(headline)}</text>` +
-      (subtitle
-        ? `<text x="${f(barX)}" y="${f(81 * k)}" font-family="${fontAttr}" font-size="${f(subFs)}" font-weight="600" letter-spacing="${f(-0.2 * k)}" fill="${bn.subtitleColor}">${escapeXml(subtitle)}</text>`
-        : '') +
-      (bn.showAccentBar
-        ? `<rect x="${f(barX)}" y="${f((subtitle ? 92 : 83) * k)}" width="${f(barW)}" height="${f((subtitle ? 3.5 : 4) * k)}" rx="${f(2 * k)}" fill="url(#${uid}-bar)"/>`
-        : '');
+      `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+      `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(40 * k)}" stroke-width="${f(1.2 * k)}"/>` +
+      `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(55 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(4.5 * k)} ${f(5.5 * k)}"/>` +
+      `</g>`;
+  }
 
-    let cursorX = x0 + leftW;
-    if (hasMid) {
-      const divX = cursorX + divGap;
-      const rx0 = divX + divGap;
-      const pillCol = bn.pillTextColor || '#E2E8F0';
-      const alignedPillW = Math.max(pillW, tagW);
-      lockupSvg += `<line x1="${f(divX)}" y1="${f(29 * k)}" x2="${f(divX)}" y2="${f(99 * k)}" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="${f(1.2 * k)}"/>`;
-      if (tagline) {
-        const tagY = bn.showPlatformPill && platformLine ? 50 * k : 68 * k;
-        lockupSvg += `<text x="${f(rx0)}" y="${f(tagY)}" font-family="${fontAttr}" font-size="${f(tagFs)}" font-weight="500" fill="${bn.taglineColor}">${escapeXml(tagline)}</text>`;
-      }
-      if (bn.showPlatformPill && platformLine) {
-        const pillY = tagline ? 64 * k : 50 * k;
-        lockupSvg +=
-          `<rect x="${f(rx0)}" y="${f(pillY)}" width="${f(alignedPillW)}" height="${f(28 * k)}" rx="${f(14 * k)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.2 * k)}"/>` +
-          `<text x="${f(rx0 + alignedPillW * 0.5)}" y="${f(pillY + 18.2 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(pillFs)}" font-weight="600" letter-spacing="${f(0.5 * k)}" fill="${pillCol}">${escapeXml(platformLine)}</text>`;
-      }
-      cursorX = rx0 + midW;
+  lockupSvg +=
+    `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
+    `<text x="${f(txLeft)}" y="${f((subtitle ? 58 : 71) * k)}" font-family="${fontAttr}" font-size="${f(titleFs)}" font-weight="700" letter-spacing="${f(titleLs)}" fill="${bn.headlineColor}">${escapeXml(headline)}</text>` +
+    (subtitle
+      ? `<text x="${f(barX)}" y="${f(81 * k)}" font-family="${fontAttr}" font-size="${f(subFs)}" font-weight="600" letter-spacing="${f(-0.2 * k)}" fill="${bn.subtitleColor}">${escapeXml(subtitle)}</text>`
+      : '') +
+    (bn.showAccentBar
+      ? `<rect x="${f(barX)}" y="${f((subtitle ? 92 : 83) * k)}" width="${f(barW)}" height="${f((subtitle ? 3.5 : 4) * k)}" rx="${f(2 * k)}" fill="url(#${uid}-bar)"/>`
+      : '');
+
+  let cursorX = x0 + leftW;
+  if (hasMid) {
+    const divX = cursorX + divGap;
+    const rx0 = divX + divGap;
+    const pillCol = bn.pillTextColor || '#E2E8F0';
+    const alignedPillW = Math.max(pillW, tagW);
+    const pillH = (isDesktop ? 28 : 29) * k;
+    lockupSvg += `<line x1="${f(divX)}" y1="${f(29 * k)}" x2="${f(divX)}" y2="${f(99 * k)}" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="${f(1.2 * k)}"/>`;
+    if (tagline) {
+      const tagY = bn.showPlatformPill && platformLine ? 50 * k : 68 * k;
+      lockupSvg += `<text x="${f(rx0)}" y="${f(tagY)}" font-family="${fontAttr}" font-size="${f(tagFs)}" font-weight="500" fill="${bn.taglineColor}">${escapeXml(tagline)}</text>`;
     }
-
-    if (showThemeCard) {
-      const div2X = cursorX + themeGap;
-      const cardX = div2X + themeGap;
-      const cardH = 56 * k;
-      const cardY = (height - cardH) * 0.5;
-      const barSpan = 28 * k;
-      const barGap = 5 * k;
-      const barsStart = cardX + (themeCardW - (barSpan * 3 + barGap * 2)) * 0.5;
-      const barY = cardY + 15 * k;
+    if (bn.showPlatformPill && platformLine) {
+      const pillY = tagline ? 64 * k : 50 * k;
       lockupSvg +=
-        `<line x1="${f(div2X)}" y1="${f(29 * k)}" x2="${f(div2X)}" y2="${f(99 * k)}" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="${f(1.2 * k)}"/>` +
-        `<rect x="${f(cardX)}" y="${f(cardY)}" width="${f(themeCardW)}" height="${f(cardH)}" rx="${f(12 * k)}" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="${f(1.2 * k)}"/>` +
-        `<rect x="${f(barsStart)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[0][0]}"/>` +
-        `<rect x="${f(barsStart + barSpan + barGap)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[1][0]}"/>` +
-        `<rect x="${f(barsStart + (barSpan + barGap) * 2)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[2][0]}"/>` +
-        `<text x="${f(cardX + themeCardW * 0.5)}" y="${f(cardY + 41 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(themeLabelFs)}" font-weight="600" fill="#CBD5E1">${escapeXml(themeLabel)}</text>`;
+        `<rect x="${f(rx0)}" y="${f(pillY)}" width="${f(alignedPillW)}" height="${f(pillH)}" rx="${f(pillH * 0.5)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.2 * k)}"/>` +
+        `<text x="${f(rx0 + alignedPillW * 0.5)}" y="${f(pillY + (isDesktop ? 18.2 : 18.8) * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(pillFs)}" font-weight="600" letter-spacing="${f(0.5 * k)}" fill="${pillCol}">${escapeXml(platformLine)}</text>`;
     }
-  } else {
-    // Mobile (`1080x128` ratio): strictly centered high-contrast mark + wordmark + gradient rule
-    const titleFs = (subtitle ? 43 : 46) * k;
-    const titleLs = (subtitle ? -1.5 : -1.6) * k;
-    const subFs = 17.5 * k;
-    const headlineW = Math.max(0, estimateTextPx(headline, titleFs) * 0.9 + Math.max(0, headline.length - 1) * titleLs);
-    const subtitleW = subtitle
-      ? Math.max(0, estimateTextPx(subtitle, subFs) * 0.88 + Math.max(0, subtitle.length - 1) * (-0.2 * k))
-      : 0;
-    const textW = Math.max(headlineW, subtitleW);
-    const totalW = visibleMarkW + markGap + textW;
-    const x0 = (width - totalW) * 0.5;
-    const markCx = x0 + (CX - 181) * markScale;
-    const markCy = height * 0.5;
-    const markTx = markCx - CX * markScale;
-    const markTy = markCy - CY * markScale;
-    const tx = x0 + visibleMarkW + markGap;
-    const barX = tx + 1 * k;
-    const barW = subtitle ? Math.max(subtitleW, headlineW - 2 * k) : headlineW;
+    cursorX = rx0 + midW;
+  }
 
-    lockupDefs += lin(`${uid}-bar`, barX, 0, barX + barW, 0, [
-      [0, theme.arms[0][0]],
-      [0.5, theme.arms[1][0]],
-      [1, theme.arms[2][0]],
-    ]);
-
-    if (bn.showRings) {
-      lockupSvg +=
-        `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
-        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(41 * k)}" stroke-width="${f(1.2 * k)}"/>` +
-        `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(56 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(4.5 * k)} ${f(5.5 * k)}"/>` +
-        `</g>`;
-    }
-
+  if (showThemeCard) {
+    const div2X = cursorX + themeGap;
+    const cardX = div2X + themeGap;
+    const cardH = 56 * k;
+    const cardY = (height - cardH) * 0.5;
+    const barSpan = 28 * k;
+    const barGap = 5 * k;
+    const barsStart = cardX + (themeCardW - (barSpan * 3 + barGap * 2)) * 0.5;
+    const barY = cardY + 15 * k;
     lockupSvg +=
-      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
-      `<text x="${f(tx)}" y="${f((subtitle ? 59 : 71) * k)}" font-family="${fontAttr}" font-size="${f(titleFs)}" font-weight="700" letter-spacing="${f(titleLs)}" fill="${bn.headlineColor}">${escapeXml(headline)}</text>` +
-      (subtitle
-        ? `<text x="${f(barX)}" y="${f(83 * k)}" font-family="${fontAttr}" font-size="${f(subFs)}" font-weight="600" letter-spacing="${f(-0.2 * k)}" fill="${bn.subtitleColor}">${escapeXml(subtitle)}</text>`
-        : '') +
-      (bn.showAccentBar
-        ? `<rect x="${f(barX)}" y="${f((subtitle ? 94 : 84) * k)}" width="${f(barW)}" height="${f((subtitle ? 3.5 : 4) * k)}" rx="${f(2 * k)}" fill="url(#${uid}-bar)"/>`
-        : '');
+      `<line x1="${f(div2X)}" y1="${f(29 * k)}" x2="${f(div2X)}" y2="${f(99 * k)}" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="${f(1.2 * k)}"/>` +
+      `<rect x="${f(cardX)}" y="${f(cardY)}" width="${f(themeCardW)}" height="${f(cardH)}" rx="${f(12 * k)}" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="${f(1.2 * k)}"/>` +
+      `<rect x="${f(barsStart)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[0][0]}"/>` +
+      `<rect x="${f(barsStart + barSpan + barGap)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[1][0]}"/>` +
+      `<rect x="${f(barsStart + (barSpan + barGap) * 2)}" y="${f(barY)}" width="${f(barSpan)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="${theme.arms[2][0]}"/>` +
+      `<text x="${f(cardX + themeCardW * 0.5)}" y="${f(cardY + 41 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(themeLabelFs)}" font-weight="600" fill="#CBD5E1">${escapeXml(themeLabel)}</text>`;
   }
 
   const body =
