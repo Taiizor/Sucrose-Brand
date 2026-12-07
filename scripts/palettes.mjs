@@ -50,7 +50,7 @@ export const DEFAULT_RENDERING = {
     showRings: true,
     showAccentBar: true,
     showPlatformPill: true,
-    showThemeLabel: false,
+    showThemeLabel: true,
     themeLabelSuffix: 'Palette',
   },
   mark: {

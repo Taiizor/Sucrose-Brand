@@ -319,20 +319,52 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
   const k = Math.min(width / 1280, height / 640);
   const includePill = showPlatformPill ?? bn.showPlatformPill;
 
+  const markSize = 350 * k;
+  const markScale = markSize / 1024;
+  const visibleMarkW = 643 * markScale;
+  const headlineFs = 114 * k;
+  const headlineLs = -3 * k;
+  const headlineEstW = Math.max(
+    0,
+    estimateTextPx(bn.headline, headlineFs) * 0.9 + Math.max(0, bn.headline.length - 1) * headlineLs
+  );
+  const subtitleFs = 38 * k;
+  const subtitleLs = -0.4 * k;
+  const subtitleEstW = bn.subtitle
+    ? Math.max(0, estimateTextPx(bn.subtitle, subtitleFs) * 0.88 + Math.max(0, bn.subtitle.length - 1) * subtitleLs)
+    : 0;
+  const taglineFs = 22 * k;
+  const taglineEstW = bn.tagline ? estimateTextPx(bn.tagline, taglineFs) * 0.88 : 0;
+
+  const platformLine = (bn.platforms || []).join(bn.platformSeparator ?? '  ·  ');
+  const pillW = Math.max(240, Math.round(platformLine.length * 10.8 + 44));
+  const alignTargetW = subtitleEstW > 0 ? Math.max(subtitleEstW, 240 * k) : 280 * k;
+  const barW = Math.max(240 * k, Math.min(headlineEstW, Math.max(alignTargetW, includePill && platformLine ? pillW * k : 0)));
+  const colW = Math.max(headlineEstW, subtitleEstW, taglineEstW, barW);
+
+  const lockupGap = 122 * k;
+  const totalLockupW = visibleMarkW + lockupGap + colW;
+  const leftMargin = Math.max(84 * k, (width - totalLockupW) * 0.5);
+  const markCx = leftMargin + (CX - 181) * markScale;
+  const markTx = markCx - CX * markScale;
+  const markTy = height * 0.49 - CY * markScale;
+  const tx = leftMargin + visibleMarkW + lockupGap - 5 * k;
+  const barX = tx + 4 * k;
+
   const defs =
     lin(`${uid}-bg`, 0, 0, width, height, [
       [0, theme.tileBg[0]],
       [1, theme.tileBg[1]],
     ]) +
-    radial(`${uid}-glow-a`, 286 * k, height * 0.49, 440 * k, [
+    radial(`${uid}-glow-a`, markCx, height * 0.49, 460 * k, [
       [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
       [1, theme.core, 0],
     ]) +
-    radial(`${uid}-glow-b`, width - 240 * k, height * 0.65, 420 * k, [
+    radial(`${uid}-glow-b`, width - 220 * k, height * 0.65, 420 * k, [
       [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
       [1, theme.arms[2][0], 0],
     ]) +
-    lin(`${uid}-bar`, 536 * k, 0, 770 * k, 0, [
+    lin(`${uid}-bar`, barX, 0, barX + barW, 0, [
       [0, theme.arms[0][0]],
       [0.5, theme.arms[1][0]],
       [1, theme.arms[2][0]],
@@ -341,39 +373,44 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
 
   const rings = bn.showRings
     ? `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
-      `<circle cx="${f(286 * k)}" cy="${f(height * 0.5)}" r="${f(230 * k)}" stroke-width="${f(1.5 * k)}"/>` +
-      `<circle cx="${f(286 * k)}" cy="${f(height * 0.5)}" r="${f(340 * k)}" stroke-width="${f(1 * k)}" stroke-dasharray="${f(8 * k)} ${f(10 * k)}"/>` +
+      `<circle cx="${f(markCx)}" cy="${f(height * 0.5)}" r="${f(218 * k)}" stroke-width="${f(1.5 * k)}"/>` +
+      `<circle cx="${f(markCx)}" cy="${f(height * 0.5)}" r="${f(304 * k)}" stroke-width="${f(1 * k)}" stroke-dasharray="${f(8 * k)} ${f(10 * k)}"/>` +
       `</g>`
     : '';
 
-  const markSize = 350 * k;
-  const markScale = markSize / 1024;
-  const markTx = 286 * k - CX * markScale;
-  const markTy = height * 0.49 - CY * markScale;
-  const tx = 532 * k;
-
-  const platformLine = (bn.platforms || []).join(bn.platformSeparator ?? '  ·  ');
-  const pillW = Math.max(240, platformLine.length * 10.8 + 44);
   const pillTextCol = bn.pillTextColor || '#E2E8F0';
+  const renderedPillW = Math.max(pillW * k, barW);
 
   let extra = '';
   if (bn.subtitle) {
-    extra += `<text x="${f(tx + 4 * k)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(38 * k)}" font-weight="600" letter-spacing="${f(-0.4 * k)}" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`;
+    extra += `<text x="${f(barX)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(subtitleFs)}" font-weight="600" letter-spacing="${f(subtitleLs)}" fill="${bn.subtitleColor}">${escapeXml(bn.subtitle)}</text>`;
   }
   if (bn.showAccentBar) {
-    extra += `<rect x="${f(tx + 4 * k)}" y="${f(height * 0.545)}" width="${f(230 * k)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="url(#${uid}-bar)"/>`;
+    extra += `<rect x="${f(barX)}" y="${f(height * 0.545)}" width="${f(barW)}" height="${f(5 * k)}" rx="${f(2.5 * k)}" fill="url(#${uid}-bar)"/>`;
   }
   if (bn.tagline) {
-    extra += `<text x="${f(tx + 4 * k)}" y="${f(height * 0.625)}" font-family="${fontAttr}" font-size="${f(22 * k)}" font-weight="400" fill="${bn.taglineColor}">${escapeXml(bn.tagline)}</text>`;
+    extra += `<text x="${f(barX)}" y="${f(height * 0.625)}" font-family="${fontAttr}" font-size="${f(taglineFs)}" font-weight="400" fill="${bn.taglineColor}">${escapeXml(bn.tagline)}</text>`;
   }
   if (includePill && platformLine) {
     extra +=
-      `<rect x="${f(tx + 4 * k)}" y="${f(height * 0.68)}" width="${f(pillW * k)}" height="${f(40 * k)}" rx="${f(20 * k)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.5 * k)}"/>` +
-      `<text x="${f(tx + (4 + pillW / 2) * k)}" y="${f(height * 0.68 + 26 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(18 * k)}" font-weight="600" letter-spacing="${f(0.8 * k)}" fill="${pillTextCol}">${escapeXml(platformLine)}</text>`;
+      `<rect x="${f(barX)}" y="${f(height * 0.68)}" width="${f(renderedPillW)}" height="${f(40 * k)}" rx="${f(20 * k)}" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="${f(1.5 * k)}"/>` +
+      `<text x="${f(barX + renderedPillW * 0.5)}" y="${f(height * 0.68 + 26 * k)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(18 * k)}" font-weight="600" letter-spacing="${f(0.8 * k)}" fill="${pillTextCol}">${escapeXml(platformLine)}</text>`;
   }
   if (bn.showThemeLabel) {
     const label = `${theme.name}${bn.themeLabelSuffix ? ` ${bn.themeLabelSuffix}` : ''}`;
-    extra += `<text x="${f(width - 42 * k)}" y="${f(height - 30 * k)}" text-anchor="end" font-family="${fontAttr}" font-size="${f(16 * k)}" font-weight="600" fill="#94A3B8" opacity="0.82">${escapeXml(label)}</text>`;
+    const labelFs = 14 * k;
+    const labelEstW = estimateTextPx(label, labelFs) * 0.86;
+    const badgeH = 34 * k;
+    const badgeW = Math.max(168 * k, Math.round(74 * k + labelEstW));
+    const bx = width - 36 * k - badgeW;
+    const by = height - 28 * k - badgeH;
+    const cyBadge = by + badgeH * 0.5;
+    extra +=
+      `<rect x="${f(bx)}" y="${f(by)}" width="${f(badgeW)}" height="${f(badgeH)}" rx="${f(badgeH * 0.5)}" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="${f(1.2 * k)}"/>` +
+      `<circle cx="${f(bx + 18 * k)}" cy="${f(cyBadge)}" r="${f(4.2 * k)}" fill="${theme.arms[0][0]}"/>` +
+      `<circle cx="${f(bx + 31 * k)}" cy="${f(cyBadge)}" r="${f(4.2 * k)}" fill="${theme.arms[1][0]}"/>` +
+      `<circle cx="${f(bx + 44 * k)}" cy="${f(cyBadge)}" r="${f(4.2 * k)}" fill="${theme.arms[2][0]}"/>` +
+      `<text x="${f(bx + 58 * k)}" y="${f(cyBadge + 4.8 * k)}" font-family="${fontAttr}" font-size="${f(labelFs)}" font-weight="600" fill="#CBD5E1">${escapeXml(label)}</text>`;
   }
 
   const body =
@@ -382,7 +419,7 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
     `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-b)"/>` +
     rings +
     `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
-    `<text x="${f(tx)}" y="${f(height * 0.41)}" font-family="${fontAttr}" font-size="${f(114 * k)}" font-weight="700" letter-spacing="${f(-3 * k)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
+    `<text x="${f(tx)}" y="${f(height * 0.41)}" font-family="${fontAttr}" font-size="${f(headlineFs)}" font-weight="700" letter-spacing="${f(headlineLs)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
     extra;
 
   return wrapSvg(width, height, `0 0 ${width} ${height}`, body, defs);
