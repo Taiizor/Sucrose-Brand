@@ -16,6 +16,7 @@ export const DEFAULT_RENDERING = {
   typography: {
     fontFamily: "'Segoe UI', 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif",
     wordmarkText: 'Sucrose',
+    horizontalSubtitle: 'Wallpaper Engine',
     stackedSubtitle: 'WALLPAPER ENGINE',
     wordmarkLetterSpacing: -4,
     wordmarkColorLight: '#0F172A',
@@ -111,7 +112,7 @@ export const DEFAULT_RENDERING = {
     windowsIcoSizes: [16, 24, 32, 48, 64, 128, 256],
     windowsTrayIcoSizes: [16, 24, 32, 48, 64],
     linuxHicolorSizes: [16, 24, 32, 48, 64, 128, 256, 512],
-    wordmarkHorizontalPngWidth: 1600,
+    wordmarkHorizontalPngWidth: 2400,
     wordmarkStackedPngWidth: 1000,
   },
   badges: {

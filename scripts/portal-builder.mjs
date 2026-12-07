@@ -6,6 +6,7 @@
 import { DISCORD_CRITTER_SPECS, DISCORD_ROBOT_SPECS, DISCORD_MONSTER_SPECS } from './discord-factory.mjs';
 import { TRAY_MENU_ICON_SPECS } from './tray-menu-factory.mjs';
 import { SOCIAL_ICON_SPECS } from './social-factory.mjs';
+import { getHorizontalWordmarkMetrics } from './svg-factory.mjs';
 
 function escapeHtml(str) {
   return String(str)
@@ -33,6 +34,10 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     providers: Object.keys(badgesCfg.providers || {}).filter((pid) => Boolean(data[pid])),
   }));
   const defaultMode = pCfg.defaultColorMode === 'dark' ? 'dark' : pCfg.defaultColorMode === 'light' ? 'light' : 'light dark';
+  const wmMetrics = getHorizontalWordmarkMetrics(rendering.typography);
+  const wmAspect = wmMetrics.height / wmMetrics.width;
+  const wmDisplayW = wmMetrics.hasLongTitle ? 576 : 360;
+  const wmDisplayH = Math.round(wmDisplayW * wmAspect);
 
   const tmCfg = rendering.trayMenu || {};
   const allowedTray = new Set(tmCfg.items || TRAY_MENU_ICON_SPECS.map((s) => s.id));
@@ -593,6 +598,11 @@ try {
     border-block-start: 1px solid rgba(148, 163, 184, 0.25);
   }
 
+  .lockup-frame img {
+    inline-size: min(100%, ${wmDisplayW}px);
+    block-size: auto;
+  }
+
   .banner-card {
     border-radius: 14px;
     overflow: clip;
@@ -1078,7 +1088,7 @@ try {
             </div>
           </div>
           <div class="lockup-frame">
-            <img id="p-wordmark-light" alt="Light wordmark" width="360" height="101">
+            <img id="p-wordmark-light" alt="Light wordmark" width="${wmDisplayW}" height="${wmDisplayH}">
           </div>
         </div>
 
@@ -1089,7 +1099,7 @@ try {
             <img id="p-mark-dark" alt="Dark background mark" width="144" height="144">
           </div>
           <div class="lockup-frame">
-            <img id="p-wordmark-dark" alt="Dark wordmark" width="360" height="101">
+            <img id="p-wordmark-dark" alt="Dark wordmark" width="${wmDisplayW}" height="${wmDisplayH}">
           </div>
         </div>
       </div>

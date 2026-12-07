@@ -178,6 +178,52 @@ export function buildAppIconLayers(theme, uid, markCfg = DEFAULT_RENDERING.mark)
   return { defs, group };
 }
 
+/** Computes layout metrics for horizontal typographic lockup using typography tokens. */
+export function getHorizontalWordmarkMetrics(typo = DEFAULT_RENDERING.typography) {
+  const fullText = typo.horizontalSubtitle
+    ? `${typo.wordmarkText} ${typo.horizontalSubtitle}`
+    : typo.wordmarkText;
+  const hasLongTitle = fullText.length > typo.wordmarkText.length;
+  const markSize = 264;
+  const markScale = markSize / 1024;
+  const fs = 146;
+  const ls = typo.wordmarkLetterSpacing;
+
+  if (!hasLongTitle) {
+    return {
+      width: 1280,
+      height: 360,
+      hasLongTitle,
+      fullText,
+      markScale,
+      markTx: 190 - CX * markScale,
+      markTy: 172 - CY * markScale,
+      textX: 368,
+      textY: 232,
+      fs,
+      ls,
+    };
+  }
+
+  const height = 280;
+  const textX = 276;
+  const estTextW = Math.max(0, estimateTextPx(fullText, fs) * 0.9 + Math.max(0, fullText.length - 1) * ls);
+  const width = Math.max(1280, Math.ceil((textX + estTextW + 70) / 10) * 10);
+  return {
+    width,
+    height,
+    hasLongTitle,
+    fullText,
+    markScale,
+    markTx: 142 - CX * markScale,
+    markTy: 140 - 494 * markScale,
+    textX,
+    textY: 192,
+    fs,
+    ls,
+  };
+}
+
 /** Builds horizontal or stacked typographic lockup SVG using typography tokens. */
 function buildWordmark(theme, uid, { layout, mode }, rendering = DEFAULT_RENDERING) {
   const typo = rendering.typography;
@@ -189,15 +235,11 @@ function buildWordmark(theme, uid, { layout, mode }, rendering = DEFAULT_RENDERI
   const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
 
   if (layout === 'horizontal') {
-    const W = 1280;
-    const H = 360;
-    const markScale = 264 / 1024;
-    const markTx = 190 - CX * markScale;
-    const markTy = 172 - CY * markScale;
+    const m = getHorizontalWordmarkMetrics(typo);
     const body =
-      `<g transform="translate(${f(markTx)} ${f(markTy)}) scale(${f(markScale)})">${layers.group}</g>` +
-      `<text x="368" y="218" font-family="${fontAttr}" font-size="146" font-weight="700" letter-spacing="${f(typo.wordmarkLetterSpacing)}" fill="${textColor}">${escapeXml(typo.wordmarkText)}</text>`;
-    return wrapSvg(W, H, `0 0 ${W} ${H}`, body, layers.defs);
+      `<g transform="translate(${f(m.markTx)} ${f(m.markTy)}) scale(${f(m.markScale)})">${layers.group}</g>` +
+      `<text x="${m.textX}" y="${m.textY}" font-family="${fontAttr}" font-size="${m.fs}" font-weight="700" letter-spacing="${f(m.ls)}" fill="${textColor}">${escapeXml(m.fullText)}</text>`;
+    return wrapSvg(m.width, m.height, `0 0 ${m.width} ${m.height}`, body, layers.defs);
   }
 
   const W = 800;

@@ -447,8 +447,31 @@ async function generateBrand(theme, config, shared) {
   await generateMicrosoftStoreForTheme(theme, config, getMarkPng, svgs);
 
   // Build single-brand presentation sheet (`preview-sheet.png`, 1440 x 960)
-  const wmLightThumb = await renderPng(svgs.wordmarkHorizontalLight, 460);
-  const wmDarkThumb = await renderPng(svgs.wordmarkHorizontalDark, 460);
+  await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
+
+  return {
+    svgs,
+    mark200: await getMarkPng(256),
+    tile140: await getTilePng(128),
+    small36: await getMarkPng(36),
+    small20: await getMarkPng(24),
+  };
+}
+
+async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared) {
+  const dir = join(BRANDS_DIR, theme.slug);
+  const iconBase = config.meta.iconBaseName || 'sucrose';
+  const [sw, sh] = config.rendering.banner.socialSize || [1280, 640];
+  const ps = config.rendering.previewSheet;
+
+  const wmVb = svgs.wordmarkHorizontalLight.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  const wmAspect = wmVb ? Number(wmVb[2]) / Number(wmVb[1]) : 360 / 1280;
+  const wmThumbW = wmAspect < 0.22 ? 604 : 456;
+  const wmThumbH = Math.round(wmThumbW * wmAspect);
+  const wmThumbY = Math.round(427 + (157 - wmThumbH) / 2);
+
+  const wmLightThumb = await renderPng(svgs.wordmarkHorizontalLight, wmThumbW);
+  const wmDarkThumb = await renderPng(svgs.wordmarkHorizontalDark, wmThumbW);
   const bannerThumb = await renderPng(svgs.bannerSocial, 512);
   const bannerThumbH = Math.round((512 * sh) / sw);
   const mark220 = await getMarkPng(256);
@@ -521,7 +544,7 @@ async function generateBrand(theme, config, shared) {
       { kind: 'img', x: 608, y: 316, size: 16, pngBuffer: await getMarkPng(16) },
       { kind: 'text', x: 344, y: 356, fs: 12, fw: 600, fill: '#64748B', text: '64px     48px     32px   24px  16px' },
       { kind: 'rect', x: 68, y: 426, w: 604, h: 1, fill: '#CBD5E1' },
-      { kind: 'img', x: 68, y: 444, w: 456, h: 128, pngBuffer: wmLightThumb },
+      { kind: 'img', x: 68, y: wmThumbY, w: wmThumbW, h: wmThumbH, pngBuffer: wmLightThumb },
 
       // Right Card: Dark surface
       { kind: 'rect', x: 740, y: 152, w: 660, h: 432, rx: 18, fill: ps.darkCardBg, stroke: '#222B42' },
@@ -532,7 +555,7 @@ async function generateBrand(theme, config, shared) {
       { kind: 'img', x: 1312, y: 272, size: 32, pngBuffer: await getMarkPng(32) },
       { kind: 'img', x: 1244, y: 326, size: 64, pngBuffer: await getTilePng(64) },
       { kind: 'rect', x: 768, y: 426, w: 604, h: 1, fill: '#1E293B' },
-      { kind: 'img', x: 768, y: 444, w: 456, h: 128, pngBuffer: wmDarkThumb },
+      { kind: 'img', x: 768, y: wmThumbY, w: wmThumbW, h: wmThumbH, pngBuffer: wmDarkThumb },
 
       // Bottom Left: Social Banner
       { kind: 'rect', x: 40, y: 608, w: 560, h: 312, rx: 18, fill: ps.darkCardBg, stroke: '#222B42' },
@@ -564,14 +587,61 @@ async function generateBrand(theme, config, shared) {
       { kind: 'text', x: 1048, y: 872, fs: 12, fw: 500, fill: '#94A3B8', text: 'Horizontal/Stacked SVGs, Banners, theme.json' },
     ],
   });
+}
 
-  return {
-    svgs,
-    mark200: await getMarkPng(256),
-    tile140: await getTilePng(128),
-    small36: await getMarkPng(36),
-    small20: await getMarkPng(24),
+async function generateWordmarksForTheme(theme, config, shared) {
+  const dir = join(BRANDS_DIR, theme.slug);
+  const svgDir = join(dir, 'svg');
+  const pngMarkDir = join(dir, 'png', 'mark');
+  const pngTileDir = join(dir, 'png', 'app-icon');
+  const pngWordmarkDir = join(dir, 'png', 'wordmarks');
+  ensureDirs([svgDir, pngWordmarkDir]);
+
+  const outCfg = config.rendering.outputs;
+  const smallMax = config.rendering.mark.opticalSmallMaxPx ?? 48;
+  const svgs = buildBrandSvgs(theme, config.rendering);
+
+  writeUtf8(join(svgDir, 'wordmark-horizontal-light.svg'), svgs.wordmarkHorizontalLight);
+  writeUtf8(join(svgDir, 'wordmark-horizontal-dark.svg'), svgs.wordmarkHorizontalDark);
+  writeUtf8(join(svgDir, 'wordmark-stacked-light.svg'), svgs.wordmarkStackedLight);
+  writeUtf8(join(svgDir, 'wordmark-stacked-dark.svg'), svgs.wordmarkStackedDark);
+
+  writeFileSync(
+    join(pngWordmarkDir, 'wordmark-horizontal-light.png'),
+    await renderPng(svgs.wordmarkHorizontalLight, outCfg.wordmarkHorizontalPngWidth)
+  );
+  writeFileSync(
+    join(pngWordmarkDir, 'wordmark-horizontal-dark.png'),
+    await renderPng(svgs.wordmarkHorizontalDark, outCfg.wordmarkHorizontalPngWidth)
+  );
+  writeFileSync(
+    join(pngWordmarkDir, 'wordmark-stacked-light.png'),
+    await renderPng(svgs.wordmarkStackedLight, outCfg.wordmarkStackedPngWidth)
+  );
+  writeFileSync(
+    join(pngWordmarkDir, 'wordmark-stacked-dark.png'),
+    await renderPng(svgs.wordmarkStackedDark, outCfg.wordmarkStackedPngWidth)
+  );
+
+  const getMarkPng = async (sz) => {
+    const file = join(pngMarkDir, `mark-${sz}.png`);
+    try {
+      return readFileSync(file);
+    } catch {
+      return renderPng(sz <= smallMax ? svgs.favicon : svgs.mark, sz);
+    }
   };
+  const getTilePng = async (sz) => {
+    const file = join(pngTileDir, `app-icon-${sz}.png`);
+    try {
+      return readFileSync(file);
+    } catch {
+      return renderPng(svgs.appIcon, sz);
+    }
+  };
+
+  await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
+  return 4;
 }
 
 async function generateBadgesForTheme(theme, config) {
@@ -823,6 +893,29 @@ async function main() {
       console.log(`clean=${res.clean} branded=${res.branded}`);
     }
     console.log(`Done (--store-only): ${totalClean} clean + ${totalBranded} branded PNGs across ${targets.length} theme(s).`);
+    return;
+  }
+
+  if (process.argv.includes('--wordmarks-only')) {
+    const themeArg = process.argv.find((a) => a.startsWith('--theme='));
+    const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
+    const targets = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;
+    if (targetSlug && targets.length === 0) {
+      throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
+    }
+    console.log('Generating wordmark lockups & preview sheets from tokens.json ...');
+    const { svgsBySlug, monoSvgs } = readExistingSvgs();
+    const shared = {
+      monoDarkPreview: await renderPng(monoSvgs.dark, 140),
+      monoLightPreview: await renderPng(monoSvgs.light, 140),
+      monoPausedPreview: await renderPng(monoSvgs.paused, 140),
+    };
+    let count = 0;
+    for (const theme of targets) {
+      count += await generateWordmarksForTheme(theme, config, shared);
+    }
+    writePortal(config, svgsBySlug, monoSvgs);
+    console.log(`Done (--wordmarks-only): ${count} lockup PNGs/SVGs + preview sheets across ${targets.length} theme(s).`);
     return;
   }
 

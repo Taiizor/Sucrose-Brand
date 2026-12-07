@@ -234,6 +234,7 @@ bun run generate             # runs scripts/generate.mjs
 Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
 - `bun run scripts/generate.mjs --banners-only` - regenerates social, hero, and Reddit desktop/mobile banners across all themes (`brands/*/png/banners/`) and `index.html`.
+- `bun run scripts/generate.mjs --wordmarks-only` - regenerates horizontal/stacked wordmark lockups and `preview-sheet.png` across all themes.
 - `bun run scripts/generate.mjs --discord-only` - regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
 - `bun run scripts/generate.mjs --tray-only` - regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.
 - `bun run scripts/generate.mjs --social-only` - regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.
