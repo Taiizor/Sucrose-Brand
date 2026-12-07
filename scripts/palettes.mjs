@@ -48,6 +48,7 @@ export const DEFAULT_RENDERING = {
     glowSecondaryOpacity: 0.12,
     ringOpacity: 0.07,
     showRings: true,
+    showSubtitle: false,
     showAccentBar: true,
     showPlatformPill: true,
     showThemeLabel: true,

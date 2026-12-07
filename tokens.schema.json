@@ -125,6 +125,7 @@
             "glowSecondaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
             "ringOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
             "showRings": { "type": "boolean" },
+            "showSubtitle": { "type": "boolean" },
             "showAccentBar": { "type": "boolean" },
             "showPlatformPill": { "type": "boolean" },
             "showThemeLabel": { "type": "boolean" },
