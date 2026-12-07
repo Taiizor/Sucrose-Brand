@@ -11,6 +11,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "generate": "bun run scripts/generate.mjs",
+    "verify": "bun run scripts/verify.mjs",
     "generate:wordmarks": "bun run scripts/generate.mjs --wordmarks-only",
     "generate:banners": "bun run scripts/generate.mjs --banners-only",
     "generate:badges": "bun run scripts/generate.mjs --badges-only",

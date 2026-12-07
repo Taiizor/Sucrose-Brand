@@ -589,16 +589,46 @@ async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTil
   });
 }
 
+function createThemePngGetters(theme, config, svgs) {
+  const dir = join(BRANDS_DIR, theme.slug);
+  const pngMarkDir = join(dir, 'png', 'mark');
+  const pngTileDir = join(dir, 'png', 'app-icon');
+  const smallMax = config.rendering.mark.opticalSmallMaxPx ?? 48;
+
+  const getMarkPng = async (sz) => {
+    const file = join(pngMarkDir, `mark-${sz}.png`);
+    try {
+      return readFileSync(file);
+    } catch {
+      return renderPng(sz <= smallMax ? svgs.favicon : svgs.mark, sz);
+    }
+  };
+  const getTilePng = async (sz) => {
+    const file = join(pngTileDir, `app-icon-${sz}.png`);
+    try {
+      return readFileSync(file);
+    } catch {
+      return renderPng(svgs.appIcon, sz);
+    }
+  };
+  return { getMarkPng, getTilePng };
+}
+
+async function renderSharedSheetSprites(monoSvgs) {
+  return {
+    monoDarkPreview: await renderPng(monoSvgs.dark, 140),
+    monoLightPreview: await renderPng(monoSvgs.light, 140),
+    monoPausedPreview: await renderPng(monoSvgs.paused, 140),
+  };
+}
+
 async function generateWordmarksForTheme(theme, config, shared) {
   const dir = join(BRANDS_DIR, theme.slug);
   const svgDir = join(dir, 'svg');
-  const pngMarkDir = join(dir, 'png', 'mark');
-  const pngTileDir = join(dir, 'png', 'app-icon');
   const pngWordmarkDir = join(dir, 'png', 'wordmarks');
   ensureDirs([svgDir, pngWordmarkDir]);
 
   const outCfg = config.rendering.outputs;
-  const smallMax = config.rendering.mark.opticalSmallMaxPx ?? 48;
   const svgs = buildBrandSvgs(theme, config.rendering);
 
   writeUtf8(join(svgDir, 'wordmark-horizontal-light.svg'), svgs.wordmarkHorizontalLight);
@@ -623,23 +653,7 @@ async function generateWordmarksForTheme(theme, config, shared) {
     await renderPng(svgs.wordmarkStackedDark, outCfg.wordmarkStackedPngWidth)
   );
 
-  const getMarkPng = async (sz) => {
-    const file = join(pngMarkDir, `mark-${sz}.png`);
-    try {
-      return readFileSync(file);
-    } catch {
-      return renderPng(sz <= smallMax ? svgs.favicon : svgs.mark, sz);
-    }
-  };
-  const getTilePng = async (sz) => {
-    const file = join(pngTileDir, `app-icon-${sz}.png`);
-    try {
-      return readFileSync(file);
-    } catch {
-      return renderPng(svgs.appIcon, sz);
-    }
-  };
-
+  const { getMarkPng, getTilePng } = createThemePngGetters(theme, config, svgs);
   await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
   return 4;
 }
@@ -745,7 +759,7 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
   return { clean: cleanCount, branded: brandedCount };
 }
 
-async function generateBannersForTheme(theme, config) {
+async function generateBannersForTheme(theme, config, shared = null) {
   const dir = join(BRANDS_DIR, theme.slug);
   const svgDir = join(dir, 'svg');
   const pngBannerDir = join(dir, 'png', 'banners');
@@ -769,6 +783,10 @@ async function generateBannersForTheme(theme, config) {
   }
   for (const [rw, rh] of rmSizes) {
     writeFileSync(join(pngBannerDir, `banner-reddit-mobile-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditMobile, rw));
+  }
+  if (shared) {
+    const { getMarkPng, getTilePng } = createThemePngGetters(theme, config, svgs);
+    await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
   }
   return 2 + rdSizes.length + rmSizes.length;
 }
@@ -905,11 +923,7 @@ async function main() {
     }
     console.log('Generating wordmark lockups & preview sheets from tokens.json ...');
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
-    const shared = {
-      monoDarkPreview: await renderPng(monoSvgs.dark, 140),
-      monoLightPreview: await renderPng(monoSvgs.light, 140),
-      monoPausedPreview: await renderPng(monoSvgs.paused, 140),
-    };
+    const shared = await renderSharedSheetSprites(monoSvgs);
     let count = 0;
     for (const theme of targets) {
       count += await generateWordmarksForTheme(theme, config, shared);
@@ -926,14 +940,15 @@ async function main() {
     if (targetSlug && targets.length === 0) {
       throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
     }
-    console.log('Generating social, hero, and Reddit banners from tokens.json ...');
+    console.log('Generating social, hero, and Reddit banners + preview sheets from tokens.json ...');
+    const { svgsBySlug, monoSvgs } = readExistingSvgs();
+    const shared = await renderSharedSheetSprites(monoSvgs);
     let count = 0;
     for (const theme of targets) {
-      count += await generateBannersForTheme(theme, config);
+      count += await generateBannersForTheme(theme, config, shared);
     }
-    const { svgsBySlug, monoSvgs } = readExistingSvgs();
     writePortal(config, svgsBySlug, monoSvgs);
-    console.log(`Done (--banners-only): ${count} banner PNGs + SVGs across ${targets.length} theme(s).`);
+    console.log(`Done (--banners-only): ${count} banner PNGs + SVGs + preview sheets across ${targets.length} theme(s).`);
     return;
   }
 

@@ -601,6 +601,19 @@ try {
   .lockup-frame img {
     inline-size: min(100%, ${wmDisplayW}px);
     block-size: auto;
+    aspect-ratio: ${wmMetrics.width} / ${wmMetrics.height};
+  }
+
+  .stacked-frame {
+    display: grid;
+    place-items: center;
+    padding-block: 0.35rem;
+  }
+
+  .stacked-frame img {
+    inline-size: min(100%, 240px);
+    block-size: auto;
+    aspect-ratio: 1 / 1;
   }
 
   .banner-card {
@@ -1104,6 +1117,22 @@ try {
         </div>
       </div>
 
+      <div class="showcase-grid">
+        <div class="stage-card stage-light">
+          <div class="stage-title">Light Surface · Stacked Lockup (1:1)</div>
+          <div class="stacked-frame">
+            <img id="p-wordmark-stacked-light" alt="Light stacked wordmark" width="240" height="240" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stage-card stage-dark">
+          <div class="stage-title">Dark Surface · Stacked Lockup (1:1)</div>
+          <div class="stacked-frame">
+            <img id="p-wordmark-stacked-dark" alt="Dark stacked wordmark" width="240" height="240" loading="lazy">
+          </div>
+        </div>
+      </div>
+
       <div class="banner-card">
         <img id="p-banner" alt="GitHub social preview banner" width="${sw}" height="${sh}">
       </div>
@@ -1395,6 +1424,8 @@ function renderTheme(slug) {
   document.getElementById('p-app-icon').src = base + '/svg/app-icon.svg';
   document.getElementById('p-wordmark-light').src = base + '/svg/wordmark-horizontal-light.svg';
   document.getElementById('p-wordmark-dark').src = base + '/svg/wordmark-horizontal-dark.svg';
+  document.getElementById('p-wordmark-stacked-light').src = base + '/svg/wordmark-stacked-light.svg';
+  document.getElementById('p-wordmark-stacked-dark').src = base + '/svg/wordmark-stacked-dark.svg';
   document.getElementById('p-banner').src = base + '/svg/banner-social.svg';
   document.getElementById('p-banner-reddit-desktop').src = base + '/svg/banner-reddit-desktop.svg';
   document.getElementById('p-banner-reddit-mobile').src = base + '/svg/banner-reddit-mobile.svg';
@@ -1452,7 +1483,12 @@ function renderTheme(slug) {
         { label: 'mark.svg', href: base + '/svg/mark.svg' },
         { label: 'app-icon.svg', href: base + '/svg/app-icon.svg' },
         { label: 'favicon.svg', href: base + '/svg/favicon.svg' },
+        { label: 'wordmark-horizontal-light.svg', href: base + '/svg/wordmark-horizontal-light.svg' },
+        { label: 'wordmark-horizontal-dark.svg', href: base + '/svg/wordmark-horizontal-dark.svg' },
+        { label: 'wordmark-stacked-light.svg', href: base + '/svg/wordmark-stacked-light.svg' },
+        { label: 'wordmark-stacked-dark.svg', href: base + '/svg/wordmark-stacked-dark.svg' },
         { label: 'banner-social.svg', href: base + '/svg/banner-social.svg' },
+        { label: 'banner-hero.svg', href: base + '/svg/banner-hero.svg' },
         { label: 'banner-reddit-desktop.svg', href: base + '/svg/banner-reddit-desktop.svg' },
         { label: 'banner-reddit-mobile.svg', href: base + '/svg/banner-reddit-mobile.svg' },
       ],

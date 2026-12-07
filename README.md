@@ -154,6 +154,43 @@ brands/01-satin-spectrum/
   </a>
 </p>
 
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="./brands/05-aurora-nordic/png/banners/banner-reddit-desktop-2144x256.png">
+        <img src="./brands/05-aurora-nordic/png/banners/banner-reddit-desktop-1072x128.png" alt="Aurora Nordic Reddit Desktop Banner" width="100%" />
+      </a>
+      <br><sub><b>Reddit Desktop Banner</b> - <code>1072x128</code> / <code>2144x256</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="./brands/05-aurora-nordic/png/banners/banner-reddit-mobile-2160x256.png">
+        <img src="./brands/05-aurora-nordic/png/banners/banner-reddit-mobile-1080x128.png" alt="Aurora Nordic Reddit Mobile Banner" width="100%" />
+      </a>
+      <br><sub><b>Reddit Mobile Banner</b> - <code>1080x128</code> / <code>2160x256</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./brands/05-aurora-nordic/badges/png/microsoft-en-GB-dark.png">
+        <img src="./brands/05-aurora-nordic/badges/png/microsoft-en-GB-dark.png" alt="Microsoft Store Badge" width="240" />
+      </a>
+      <a href="./brands/05-aurora-nordic/badges/png/github-en-GB-dark.png">
+        <img src="./brands/05-aurora-nordic/badges/png/github-en-GB-dark.png" alt="GitHub Releases Badge" width="240" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="./brands/05-aurora-nordic/badges/png/sourceforge-en-GB-dark.png">
+        <img src="./brands/05-aurora-nordic/badges/png/sourceforge-en-GB-dark.png" alt="SourceForge Badge" width="240" />
+      </a>
+      <a href="./brands/05-aurora-nordic/badges/png/sucrose-en-GB-dark.png">
+        <img src="./brands/05-aurora-nordic/badges/png/sucrose-en-GB-dark.png" alt="Official Sucrose Website Badge" width="240" />
+      </a>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Shared Visual Sets
@@ -212,7 +249,7 @@ Because `Sucrose-Brand` is maintained separately from the main application repos
 | Source in `Sucrose-Brand` | Target in `Taiizor/Sucrose` | Notes |
 |---|---|---|
 | `brands/<theme>/platforms/windows/`<br>`{sucrose,TrayIcon}.ico`<br>`shared/tray/TrayIconGray.ico` | App binary<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | Active theme app & tray icons |
-| `brands/<theme>/badges/png/*.png` | `.images/Badges/` | Localized GitHub & Store badges |
+| `brands/<theme>/badges/png/*.png` | `.images/Badges/` | Localized Microsoft, GitHub, SourceForge &amp; Website badges |
 | `brands/<theme>/microsoft-store/`<br>`{clean,branded}/*.png` | `.images/Microsoft Store/`<br>Partner Center | Non-stretched Win32 Store artwork |
 | `shared/discord/`<br>`{animals,robots,monsters}/`<br>`png/*.png` | `.images/Discord/`<br>Discord Dev Portal | 108 circle-safe `512x512` RPC assets |
 | `shared/tray/menu/{ico,png}/*` | `src/Shared/`<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | 32-bit GDI+ DIB `.ico` + `64x64` `.png` menu icons |
@@ -229,11 +266,12 @@ From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 ```sh
 bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
+bun run verify               # validates schema, SVGs, links & LF endings
 ```
 
 Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
-- `bun run scripts/generate.mjs --banners-only` - regenerates social, hero, and Reddit desktop/mobile banners across all themes (`brands/*/png/banners/`) and `index.html`.
+- `bun run scripts/generate.mjs --banners-only` - regenerates social, hero, and Reddit desktop/mobile banners, `preview-sheet.png`, and `index.html`.
 - `bun run scripts/generate.mjs --wordmarks-only` - regenerates horizontal/stacked wordmark lockups and `preview-sheet.png` across all themes.
 - `bun run scripts/generate.mjs --discord-only` - regenerates shared 512x512 Discord Rich Presence assets (`shared/discord/{animals,robots,monsters}/`) and `index.html`.
 - `bun run scripts/generate.mjs --tray-only` - regenerates Launcher tray menu icons (`shared/tray/menu/{svg,png,ico}/`) and `index.html`.

@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 
 let CachedResvg = null;
 
-async function getResvg() {
+export async function getResvg() {
   if (CachedResvg) return CachedResvg;
   try {
     const mod = await import('@resvg/resvg-js');
