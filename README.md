@@ -20,11 +20,14 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 
 ```text
 ├── .github/
-│   ├── dependabot.yml          # Monthly GitHub Actions updates
-│   └── workflows/pages.yml     # GitHub Pages deploy for index.html
+│   ├── dependabot.yml          # Monthly dependabot updates (bun & actions)
+│   └── workflows/
+│       ├── pages.yml           # Verify & deploy static Pages for develop
+│       ├── release.yml         # Tag/manual ZIP release bundle workflow
+│       └── verify.yml          # PR verification gate (tokens, SVGs, links)
 ├── .editorconfig               # Consistent UTF-8, LF & 2-space formatting
 ├── .gitattributes              # LF normalization + strict binary rules
-├── .gitignore                  # Dependencies, archives, OS, _site, editors
+├── .gitignore                  # Deps, archives, OS, _site, dist, editors
 ├── .nojekyll                   # Static Pages serving without Jekyll
 ├── LICENSE                     # Strict All-Rights-Reserved visual license
 ├── README.md                   # Brand manual & asset sync reference
@@ -46,7 +49,9 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   ├── discord-factory.mjs     # 108 circle-safe Discord RPC vector assets
 │   ├── containers.mjs          # Native .ico (PNG/DIB) & .icns encoders
 │   ├── render-helper.mjs       # @resvg/resvg-js rasterizer & compositor
-│   └── portal-builder.mjs      # Offline-capable index.html generator
+│   ├── portal-builder.mjs      # Offline-capable index.html generator
+│   ├── verify.mjs              # Schema, SVG bbox, link & LF verifier
+│   └── bundle.mjs              # Zero-dep ZIP packager for dist/ archives
 ├── shared/                     # Theme-independent shared assets
 │   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
 │   ├── png/                    # Monochrome cutouts (64..1024px)
@@ -267,6 +272,7 @@ From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
 bun run verify               # validates schema, SVGs, links & LF endings
+bun run bundle               # writes theme/shared/full ZIPs into dist/
 ```
 
 Partial rebuild targets:

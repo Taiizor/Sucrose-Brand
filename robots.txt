@@ -47,6 +47,8 @@ Disallow: /
 User-agent: *
 Disallow: /brands/
 Disallow: /shared/
+Allow: /shared/banners/github-social-preview.png
+Allow: /shared/banners/github-social-preview.svg
 Allow: /$
 Allow: /index.html
 Allow: /favicon.ico

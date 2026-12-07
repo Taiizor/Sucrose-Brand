@@ -3,6 +3,7 @@ node_modules/
 .npm/
 .bun/
 _site/
+dist/
 
 # Generated archives & temporary backups
 *.7z

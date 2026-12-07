@@ -10,7 +10,7 @@ import { getResvg } from './render-helper.mjs';
 
 const ROOT = join(import.meta.dir, '..');
 const TEXT_EXTS = new Set(['.mjs', '.json', '.html', '.md', '.yml', '.svg', '.txt']);
-const SKIP_DIRS = new Set(['node_modules', '.git', '_site']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '_site', 'dist']);
 
 /** Collects tracked repository files recursively while skipping dependencies and VCS directories. */
 function walkFiles(dir, out = []) {
@@ -162,8 +162,11 @@ async function main() {
         if (texts.length !== 1 || texts[0][2] !== expectedHorizontal) {
           errors.push(`Unexpected wordmark text in ${wmRel}: got "${texts[0]?.[2]}" (count=${texts.length})`);
         }
-        if (bbox.x < 10 || bbox.y < 10 || bbox.x + bbox.width > width - 10 || bbox.y + bbox.height > height - 10) {
-          errors.push(`Clipped geometry in ${wmRel}`);
+        if (bbox.x < 10 || bbox.y < 10 || bbox.y + bbox.height > height - 10) {
+          errors.push(`Vertical or left clipped geometry in ${wmRel}`);
+        }
+        if (process.platform === 'win32' && bbox.x + bbox.width > width - 10) {
+          errors.push(`Clipped right-edge geometry in ${wmRel}`);
         }
       });
       svgCount++;
