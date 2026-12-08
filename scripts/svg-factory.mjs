@@ -74,9 +74,9 @@ export function buildMarkLayers(theme, uid, scale, markCfg) {
 
   rots.forEach((r, i) => {
     const ang = r + rotOff;
-    const g0 = polar(0, 0, 250, ang - 120);
-    const g1 = polar(0, 0, 250, ang + 60);
-    defs += lin(`${uid}-g${i}`, g0[0], g0[1], g1[0], g1[1], [
+    // Light source at the mark's centre: each arm is brightest along the inner triangle and deepens
+    // toward its outer corners. The centre is the rotation origin, so all three arms match exactly.
+    defs += radial(`${uid}-g${i}`, 0, 0, 470 * (markCfg.dOut / 195), [
       [0, theme.arms[i][0]],
       [1, theme.arms[i][1]],
     ]);
@@ -115,25 +115,34 @@ export function buildMarkLayers(theme, uid, scale, markCfg) {
   };
 }
 
-/** Builds a monochrome stencil SVG with configurable separation gaps across the woven folds. */
-export function buildMonoSvg(uid, fill, opacity, markCfg) {
+/**
+ * Builds a monochrome stencil SVG with configurable separation gaps across the woven folds.
+ * `small` applies `smallScaleMultiplier` (tray-size icons); otherwise it matches the colour mark's size.
+ */
+export function buildMonoSvg(uid, fill, opacity, markCfg, small = false) {
   const barLocal = buildKineticNotchArmPath(markCfg.dOut);
   const rotOff = markCfg.rotationDeg;
+  const gap = f(markCfg.monoGapWidth);
+  const armAt = (ang, attrs) => `<path d="${barLocal}" transform="rotate(${ang})" ${attrs}/>`;
+  // An arm drawn "over" earlier ones: its gap-wide black outline cuts them, then its fill restores itself.
+  const cutArm = (ang) => armAt(ang, `fill="#fff" stroke="#000" stroke-width="${gap}"`) + armAt(ang, 'fill="#fff"');
+  const [a0, a1, a2] = [0, 120, 240].map((r) => r + rotOff);
   const defs =
+    // Arm 2 grown slightly past half a gap: covers the strip that arm 2's own cut removed from arm 0.
+    // The extra margin keeps this edge off the cut's anti-aliased edge, which would leave a hairline seam.
+    `<mask id="${uid}-halo" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024">` +
+    armAt(a2, `fill="#fff" stroke="#fff" stroke-width="${f(markCfg.monoGapWidth + 6)}"`) +
+    `</mask>` +
     `<mask id="${uid}-mo">` +
     `<rect x="-512" y="-512" width="1024" height="1024" fill="#000"/>` +
-    [0, 120, 240]
-      .map((r) => {
-        const ang = r + rotOff;
-        return (
-          `<path d="${barLocal}" transform="rotate(${ang})" fill="#fff" stroke="#000" stroke-width="${f(markCfg.monoGapWidth)}"/>` +
-          `<path d="${barLocal}" transform="rotate(${ang})" fill="#fff"/>`
-        );
-      })
-      .join('') +
+    cutArm(a0) +
+    cutArm(a1) +
+    cutArm(a2) +
+    // Close the cyclic weave like the colour mark: arm 0 crosses over arm 2.
+    `<g mask="url(#${uid}-halo)">${cutArm(a0)}</g>` +
     `</mask>`;
   const opAttr = opacity < 1 ? ` fill-opacity="${f(opacity)}"` : '';
-  const monoScale = markCfg.scale * markCfg.smallScaleMultiplier;
+  const monoScale = markCfg.scale * (small ? markCfg.smallScaleMultiplier : 1);
   const body =
     `<g transform="translate(${CX} ${CY}) scale(${f(monoScale)})">` +
     `<rect x="-512" y="-512" width="1024" height="1024" fill="${fill}"${opAttr} mask="url(#${uid}-mo)"/>` +

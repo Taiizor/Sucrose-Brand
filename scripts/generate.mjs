@@ -65,7 +65,11 @@ async function generateShared(rendering) {
   const monoDark = buildMonoSvg('sucrose-mono-dark', m.monoDarkColor, 1, m);
   const monoLight = buildMonoSvg('sucrose-mono-light', m.monoLightColor, 1, m);
   const monoPaused = buildMonoSvg('sucrose-mono-paused', m.monoPausedColor, m.monoPausedOpacity, m);
-  const monoTemplate = buildMonoSvg('sucrose-mono-tpl', '#000000', 1, m);
+  // Tray icons keep the enlarged small-size optical scale; the shared mono logos match the colour mark.
+  const monoTemplate = buildMonoSvg('sucrose-mono-tpl', '#000000', 1, m, true);
+  const trayDark = buildMonoSvg('sucrose-tray-dark', m.monoDarkColor, 1, m, true);
+  const trayLight = buildMonoSvg('sucrose-tray-light', m.monoLightColor, 1, m, true);
+  const trayPaused = buildMonoSvg('sucrose-tray-paused', m.monoPausedColor, m.monoPausedOpacity, m, true);
 
   writeUtf8(join(SHARED_DIR, 'svg', 'mark-mono.svg'), monoCurrent);
   writeUtf8(join(SHARED_DIR, 'svg', 'mark-mono-dark.svg'), monoDark);
@@ -83,15 +87,15 @@ async function generateShared(rendering) {
 
   const pausedFrames = [];
   for (const sz of traySizes) {
-    const buf = await renderPng(monoPaused, sz);
+    const buf = await renderPng(trayPaused, sz);
     pausedFrames.push({ size: sz, buffer: buf });
     writeFileSync(join(SHARED_DIR, 'tray', `tray-paused-${sz}.png`), buf);
   }
   writeFileSync(join(SHARED_DIR, 'tray', 'TrayIconGray.ico'), encodeIco(pausedFrames));
 
   for (const sz of traySizes) {
-    writeFileSync(join(SHARED_DIR, 'tray', `tray-mono-light-${sz}.png`), await renderPng(monoLight, sz));
-    writeFileSync(join(SHARED_DIR, 'tray', `tray-mono-dark-${sz}.png`), await renderPng(monoDark, sz));
+    writeFileSync(join(SHARED_DIR, 'tray', `tray-mono-light-${sz}.png`), await renderPng(trayLight, sz));
+    writeFileSync(join(SHARED_DIR, 'tray', `tray-mono-dark-${sz}.png`), await renderPng(trayDark, sz));
   }
 
   await generateTrayMenuAssets(rendering);
