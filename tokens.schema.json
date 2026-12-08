@@ -230,12 +230,17 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "title", "subtitle", "defaultColorMode", "cssVarPrefix", "lightStageBg", "darkStageBg"
+            "title", "subtitle", "siteUrl", "defaultColorMode", "cssVarPrefix", "lightStageBg", "darkStageBg"
           ],
           "properties": {
             "title": { "type": "string", "minLength": 1 },
             "subtitle": { "type": "string" },
             "defaultColorMode": { "type": "string", "enum": ["system", "light", "dark"] },
+            "siteUrl": {
+              "type": "string",
+              "pattern": "^https?://\\S+/$",
+              "description": "Public URL of the deployed portal, with a trailing slash; used for canonical and Open Graph links."
+            },
             "cssVarPrefix": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
             "lightStageBg": { "$ref": "#/definitions/hexColor" },
             "darkStageBg": { "$ref": "#/definitions/hexColor" }

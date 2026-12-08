@@ -7,6 +7,7 @@ import { DISCORD_CRITTER_SPECS, DISCORD_ROBOT_SPECS, DISCORD_MONSTER_SPECS } fro
 import { TRAY_MENU_ICON_SPECS } from './tray-menu-factory.mjs';
 import { SOCIAL_ICON_SPECS } from './social-factory.mjs';
 import { getHorizontalWordmarkMetrics } from './svg-factory.mjs';
+import { WEB_FONT } from './fonts.mjs';
 
 function escapeHtml(str) {
   return String(str)
@@ -38,6 +39,12 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   const wmAspect = wmMetrics.height / wmMetrics.width;
   const wmDisplayW = wmMetrics.hasLongTitle ? 576 : 360;
   const wmDisplayH = Math.round(wmDisplayW * wmAspect);
+  const siteUrl = pCfg.siteUrl;
+  // Split "Product - Brand Kit" titles so narrow screens can stack them instead of wrapping at the separator.
+  const titleParts = pCfg.title.match(/^(.+?)(\s+[-–—·|]\s+)(.+)$/);
+  const titleHtml = titleParts
+    ? `<span class="brand-title-main">${escapeHtml(titleParts[1])}</span><span class="brand-title-sep" aria-hidden="true">${escapeHtml(titleParts[2])}</span><span class="brand-title-sub">${escapeHtml(titleParts[3])}</span>`
+    : escapeHtml(pCfg.title);
 
   const tmCfg = rendering.trayMenu;
   const allowedTray = new Set(tmCfg.items);
@@ -60,7 +67,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
           <strong>${escapeHtml(item.label)}</strong>
           <span><code>${escapeHtml(item.resourceKey)}</code> · ${escapeHtml(item.command)}</span>
         </div>
-        <div class="dl-links">
+        <div class="dl-links dl-links--quiet">
           <a class="dl-chip" href="shared/tray/menu/svg/${item.id}.svg" download>SVG</a>
           <a class="dl-chip" href="shared/tray/menu/png/${item.id}.png" download>64 PNG</a>
           <a class="dl-chip" href="shared/tray/menu/ico/${item.id}.ico" download>.ico</a>
@@ -70,7 +77,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     .join('\n');
   const trayMenuHtml = trayMenuItems.length
     ? `
-  <section aria-labelledby="tray-menu-title">
+  <section id="tray-menu" aria-labelledby="tray-menu-title">
     <div class="section-head">
       <div>
         <h2 id="tray-menu-title">Shared Launcher Tray Menu Icons (${trayMenuItems.length})</h2>
@@ -105,7 +112,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
           <strong>${escapeHtml(item.label)}</strong>
           <span><code>${escapeHtml(item.target)}</code></span>
         </div>
-        <div class="dl-links">
+        <div class="dl-links dl-links--quiet">
           <a class="dl-chip" href="shared/social-media/svg/${item.id}.svg" download>SVG</a>
           <a class="dl-chip" href="shared/social-media/png/${item.id}.png" download>64 PNG</a>
         </div>
@@ -114,7 +121,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     .join('\n');
   const socialHtml = socialItems.length
     ? `
-  <section aria-labelledby="social-title">
+  <section id="social" aria-labelledby="social-title">
     <div class="section-head">
       <div>
         <h2 id="social-title">Shared Portal Social Icons (${socialItems.length})</h2>
@@ -164,7 +171,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     .join('\n');
   const discordHtml = defaultDiscordCat
     ? `
-  <section aria-labelledby="discord-title">
+  <section id="discord" aria-labelledby="discord-title">
     <div class="section-head">
       <div>
         <h2 id="discord-title">Shared Discord Rich Presence Assets (${totalDiscordCount})</h2>
@@ -173,7 +180,7 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
       <a class="btn" id="discord-sheet-dl" href="${defaultDiscordCat.subPath}/contact-sheet.png" download="${defaultDiscordCat.dlName}">Contact Sheet PNG</a>
     </div>
     <div class="tablist-wrap">
-      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Discord Rich Presence Categories">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Discord Rich Presence Categories" data-scroll-fade>
         ${discordTabButtons}
       </div>
     </div>
@@ -184,6 +191,18 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     </div>
   </section>`
     : '';
+
+  const sectionNavLinks = [
+    ['explorer', 'Theme Explorer'],
+    ['all-themes', 'All Themes'],
+    ['shared', 'Shared Assets'],
+    trayMenuItems.length ? ['tray-menu', 'Tray Menu'] : null,
+    socialItems.length ? ['social', 'Social Icons'] : null,
+    defaultDiscordCat ? ['discord', 'Discord'] : null,
+  ]
+    .filter(Boolean)
+    .map(([id, label]) => `<a href="#${id}">${label}</a>`)
+    .join('');
 
   const payload = {
     meta,
@@ -257,18 +276,24 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="${defaultMode}">
 <meta name="robots" content="noai, noimageai">
+<meta name="description" content="${escapeHtml(pCfg.subtitle)}">
+<meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="${siteUrl}">
+<meta property="og:url" content="${siteUrl}">
 <meta property="og:title" content="${escapeHtml(rendering.portal.title)}">
 <meta property="og:description" content="${escapeHtml(rendering.portal.subtitle)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
+<meta property="og:image" content="${siteUrl}shared/banners/github-social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://taiizor.github.io/Sucrose-Brand/shared/banners/github-social-preview.png">
+<meta name="twitter:image" content="${siteUrl}shared/banners/github-social-preview.png">
 <link rel="icon" type="image/svg+xml" id="fav-svg" href="brands/${defaultSlug}/svg/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" id="fav-48" href="brands/${defaultSlug}/png/mark/mark-48.png">
 <link rel="icon" type="image/png" sizes="32x32" id="fav-32" href="brands/${defaultSlug}/png/mark/mark-32.png">
 <link rel="icon" type="image/png" sizes="16x16" id="fav-16" href="brands/${defaultSlug}/png/mark/mark-16.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="256x256" id="fav-apple" href="brands/${defaultSlug}/png/app-icon/app-icon-256.png">
+<link rel="preload" href="${WEB_FONT.file}" as="font" type="font/woff2" crossorigin>
 <script>
 try {
   document.querySelector('meta[name="color-scheme"]').content =
@@ -277,7 +302,19 @@ try {
 </script>
 <title>${escapeHtml(rendering.portal.title)}</title>
 <style>
+  @font-face {
+    font-family: '${WEB_FONT.family}';
+    src: url('${WEB_FONT.file}') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: ${WEB_FONT.unicodeRange};
+  }
+
   :root {
+    --font-sans: ${rendering.typography.fontFamily};
+    --font-mono: ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+    --dot-ring: light-dark(rgb(15 23 42 / 0.22), rgb(255 255 255 / 0.16));
     --bg: light-dark(#f3f5fa, #0b0e17);
     --surface: light-dark(#ffffff, #121726);
     --surface-alt: light-dark(#eef2f8, #192034);
@@ -304,6 +341,7 @@ try {
       --border: #263149;
       --accent: #60a5fa;
       --accent-fg: #081120;
+      --dot-ring: rgb(255 255 255 / 0.16);
     }
   }
 
@@ -317,6 +355,7 @@ try {
     --border: #263149;
     --accent: #60a5fa;
     --accent-fg: #081120;
+    --dot-ring: rgb(255 255 255 / 0.16);
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -329,6 +368,7 @@ try {
     --border: #cbd5e1;
     --accent: #2563eb;
     --accent-fg: #ffffff;
+    --dot-ring: rgb(15 23 42 / 0.22);
   }
 
   @supports not (scrollbar-color: auto) {
@@ -341,15 +381,21 @@ try {
 
   html { scrollbar-gutter: stable; }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.5;
   }
 
   img, svg { display: block; max-inline-size: 100%; }
+
+  code, pre { font-family: var(--font-mono); }
 
   .shell {
     inline-size: min(1400px, 100%);
@@ -371,16 +417,17 @@ try {
   }
 
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand downloads toggle";
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
+    gap: 1rem 0.65rem;
     padding-block-end: 1.25rem;
     border-block-end: 1px solid var(--border);
   }
 
   .brand-head {
+    grid-area: brand;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -432,15 +479,15 @@ try {
   }
 
   .scheme-toggle .label-light { display: none; }
-  .scheme-toggle .label-dark { display: inline; }
+  .scheme-toggle .label-dark { display: inline-flex; }
   @media (prefers-color-scheme: dark) {
-    .scheme-toggle .label-light { display: inline; }
+    .scheme-toggle .label-light { display: inline-flex; }
     .scheme-toggle .label-dark { display: none; }
   }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-light { display: inline; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-light { display: inline-flex; }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .label-dark { display: none; }
   :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-light { display: none; }
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-dark { display: inline; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .scheme-toggle .label-dark { display: inline-flex; }
 
   .tablist-wrap {
     position: relative;
@@ -449,7 +496,7 @@ try {
 
   .tablist {
     display: flex;
-    gap: 0.2rem;
+    gap: 0.15rem;
     overflow-x: auto;
     scroll-snap-type: inline proximity;
     padding-block: 0.25rem 0;
@@ -462,14 +509,14 @@ try {
     scroll-snap-align: start;
     display: inline-flex;
     align-items: center;
-    gap: 0.34rem;
-    padding: 0.54rem 0.48rem;
+    gap: 0.3rem;
+    padding: 0.54rem 0.4rem;
     border: 1px solid transparent;
     border-radius: 10px 10px 0 0;
     background: transparent;
     color: var(--muted);
     font: inherit;
-    font-size: 0.785rem;
+    font-size: 0.77rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -611,7 +658,7 @@ try {
   }
 
   .stacked-frame img {
-    inline-size: min(100%, 240px);
+    inline-size: min(100%, 340px);
     block-size: auto;
     aspect-ratio: 1 / 1;
   }
@@ -836,7 +883,6 @@ try {
     border-radius: 12px;
     border: 1px solid var(--border);
     background: var(--surface-alt);
-    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
     font-size: 0.82rem;
     overflow-x: auto;
     color: var(--text);
@@ -980,11 +1026,15 @@ try {
     font-size: 0.85rem;
   }
 
+  /* 2 / 3 / 4 / 6 columns all divide the 36 cards of a Discord category evenly. */
   .critter-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
+  @media (min-width: 560px) { .critter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 800px) { .critter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .critter-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
   .critter-card {
     padding: 0.85rem;
@@ -999,7 +1049,7 @@ try {
 
   .critter-preview {
     inline-size: 100%;
-    min-block-size: 112px;
+    aspect-ratio: 1;
     border-radius: 10px;
     background: #2b2d31;
     display: grid;
@@ -1007,6 +1057,7 @@ try {
     padding: 0.65rem;
   }
 
+  .critter-preview img { inline-size: min(78%, 136px); block-size: auto; }
   .critter-card strong { font-size: 0.85rem; }
   .critter-card code { font-size: 0.72rem; color: var(--muted); }
 
@@ -1031,6 +1082,112 @@ try {
 
   .portal-footer a:hover { text-decoration: underline; }
 
+  .topbar-downloads { grid-area: downloads; }
+  .topbar .scheme-toggle { grid-area: toggle; }
+  .scheme-toggle :is(.label-light, .label-dark) { align-items: center; gap: 0.45rem; }
+
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -4rem;
+    z-index: 100;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { inset-block-start: 1rem; }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-inline-size: 0;
+  }
+  main:focus { outline: none; }
+
+  .section-nav {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-block: -0.75rem -0.5rem;
+  }
+  .section-nav a {
+    flex: none;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .section-nav a:hover { color: var(--text); border-color: var(--accent); }
+  .section-nav a:focus-visible, .dl-chip:focus-visible, .locale-pill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Fades the edge of a horizontal strip that still hides content (flags set by script). */
+  [data-scroll-fade] {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+  [data-scroll-fade][data-fade-start] { --fade-start: 1.75rem; }
+  [data-scroll-fade][data-fade-end] { --fade-end: 1.75rem; }
+
+  .tablist-wrap--sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    background: var(--bg);
+  }
+
+  .tab-dots span, .swatch-bar i { box-shadow: inset 0 0 0 1px var(--dot-ring); }
+
+  .dl-links--quiet { justify-content: center; }
+  .dl-links--quiet .dl-chip {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.74rem;
+    background: transparent;
+    color: var(--muted);
+  }
+  :is(.tray-menu-card, .critter-card):is(:hover, :focus-within) .dl-links--quiet .dl-chip { color: var(--text); }
+  .dl-links--quiet .dl-chip:hover { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .topbar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "brand toggle" "downloads downloads";
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-head { gap: 0.75rem; }
+    .brand-head > img { inline-size: 44px; block-size: 44px; }
+    .brand-title { display: grid; }
+    .brand-title-main { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    .brand-title-sep { display: none; }
+    .brand-title-sub { font-size: 1.65rem; }
+    .brand-head p { font-size: 0.85rem; }
+    .topbar-downloads { flex-wrap: nowrap; }
+    .topbar-downloads .btn { flex: 1 1 0; padding-inline: 0.5rem; font-size: 0.8rem; white-space: nowrap; }
+    .scheme-toggle { padding-inline: 0.6rem; }
+    .scheme-toggle .toggle-text { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .overview-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.85rem; padding: 0.7rem; }
+    .overview-stage { padding: 0.5rem; }
+    .overview-stage img:first-child { inline-size: 56px; block-size: 56px; }
+    .overview-stage img + img { display: none; }
+    .shared-grid, .tray-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tray-menu-card { padding: 0.7rem; }
+    .tray-half img + img { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
@@ -1042,29 +1199,33 @@ try {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
   <header class="topbar">
     <div class="brand-head">
       <img id="hdr-emblem" src="brands/${defaultSlug}/svg/mark.svg" alt="${escapeHtml(meta.brandName)} mark" width="52" height="52">
       <div>
-        <h1>${escapeHtml(rendering.portal.title)}</h1>
-        <p>${escapeHtml(rendering.portal.subtitle)}</p>
+        <h1 class="brand-title">${titleHtml}</h1>
+        <p>${escapeHtml(pCfg.subtitle)}</p>
       </div>
     </div>
-    <div class="controls">
+    <div class="controls topbar-downloads">
       <a class="btn" href="overview-9-themes.svg" download="sucrose-overview-9-themes.svg">Overview SVG</a>
       <a class="btn" href="overview-9-themes.png" download="sucrose-overview-9-themes.png">Overview PNG</a>
       <a class="btn" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
-      <button type="button" class="btn scheme-toggle" id="scheme-toggle">
-        <span class="label-light">Light Mode</span>
-        <span class="label-dark">Dark Mode</span>
-      </button>
     </div>
+    <button type="button" class="btn scheme-toggle" id="scheme-toggle">
+      <span class="label-light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="toggle-text">Light Mode</span></span>
+      <span class="label-dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="toggle-text">Dark Mode</span></span>
+    </button>
   </header>
 
-  <section aria-label="Brand Theme Explorer">
-    <div class="tablist-wrap">
-      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="9 Brand Color Themes">
+  <nav class="section-nav" aria-label="Page sections" data-scroll-fade>${sectionNavLinks}</nav>
+
+  <main id="main" tabindex="-1">
+  <section id="explorer" aria-label="Brand Theme Explorer">
+    <div class="tablist-wrap tablist-wrap--sticky">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="9 Brand Color Themes" data-scroll-fade>
         ${tabButtons}
       </div>
     </div>
@@ -1121,14 +1282,14 @@ try {
         <div class="stage-card stage-light">
           <div class="stage-title">Light Surface · Stacked Lockup (1:1)</div>
           <div class="stacked-frame">
-            <img id="p-wordmark-stacked-light" alt="Light stacked wordmark" width="240" height="240" loading="lazy">
+            <img id="p-wordmark-stacked-light" alt="Light stacked wordmark" width="340" height="340" loading="lazy">
           </div>
         </div>
 
         <div class="stage-card stage-dark">
           <div class="stage-title">Dark Surface · Stacked Lockup (1:1)</div>
           <div class="stacked-frame">
-            <img id="p-wordmark-stacked-dark" alt="Dark stacked wordmark" width="240" height="240" loading="lazy">
+            <img id="p-wordmark-stacked-dark" alt="Dark stacked wordmark" width="340" height="340" loading="lazy">
           </div>
         </div>
       </div>
@@ -1176,7 +1337,7 @@ try {
     </div>
   </section>
 
-  <section aria-labelledby="all-themes-title">
+  <section id="all-themes" aria-labelledby="all-themes-title">
     <div class="section-head">
       <h2 id="all-themes-title">All 9 Brand Color Themes</h2>
       <p>Select any card to inspect its icons, lockups, banners, and platform containers</p>
@@ -1186,7 +1347,7 @@ try {
     </div>
   </section>
 
-  <section aria-labelledby="shared-title">
+  <section id="shared" aria-labelledby="shared-title">
     <div class="section-head">
       <div>
         <h2 id="shared-title">Shared Monochrome, Repo Banner &amp; Tray Assets</h2>
@@ -1257,6 +1418,7 @@ try {
   ${socialHtml}
 
   ${discordHtml}
+  </main>
 
   <footer class="portal-footer">
     <span>© 2023–2026 Taiizor · <strong>Sucrose Wallpaper Engine</strong> Brand Assets — All Rights Reserved. No redistribution, derivative branding, or AI training permitted.</span>
@@ -1274,6 +1436,39 @@ const panel = document.getElementById('active-panel');
 let activeSlug = DATA.portalConfig.defaultSlug;
 let activeLocale = DATA.portalConfig.badgeLocales[0]?.code || 'en-GB';
 let activeDiscordCat = DATA.discordCategories[0]?.id || 'animals';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+const themeFromUrl = new URLSearchParams(location.search).get('theme');
+if (DATA.themes.some(t => t.slug === themeFromUrl)) activeSlug = themeFromUrl;
+
+// Mirrors the selected theme into ?theme= so the current view can be shared as a link.
+function syncThemeUrl(slug) {
+  try {
+    const url = new URL(location.href);
+    if (slug === DATA.portalConfig.defaultSlug) url.searchParams.delete('theme');
+    else url.searchParams.set('theme', slug);
+    history.replaceState(null, '', url);
+  } catch {}
+}
+
+// Centers a tab inside its horizontal strip without scrolling the page.
+function revealTab(tab, behavior) {
+  const list = tab.closest('.tablist');
+  if (!list) return;
+  const listRect = list.getBoundingClientRect();
+  const tabRect = tab.getBoundingClientRect();
+  const left = list.scrollLeft + (tabRect.left - listRect.left) - (list.clientWidth - tabRect.width) / 2;
+  list.scrollTo({ left, behavior: behavior || scrollBehavior() });
+}
+
+// Flags which edges of a horizontal strip hide content, for the CSS edge fade.
+function updateScrollFade(el) {
+  el.toggleAttribute('data-fade-start', el.scrollLeft > 1);
+  el.toggleAttribute('data-fade-end', el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+}
+const fadeEls = [...document.querySelectorAll('[data-scroll-fade]')];
+for (const el of fadeEls) el.addEventListener('scroll', () => updateScrollFade(el), { passive: true });
+addEventListener('resize', () => fadeEls.forEach(updateScrollFade));
 
 function renderDiscordCategory(catId) {
   const cat = DATA.discordCategories.find(c => c.id === catId) || DATA.discordCategories[0];
@@ -1301,8 +1496,8 @@ function renderDiscordCategory(catId) {
       const img = document.createElement('img');
       img.src = cat.subPath + '/svg/' + c.id + '.svg';
       img.alt = c.label;
-      img.width = 84;
-      img.height = 84;
+      img.width = 136;
+      img.height = 136;
       img.loading = 'lazy';
       prev.append(img);
 
@@ -1312,7 +1507,7 @@ function renderDiscordCategory(catId) {
       code.textContent = c.id + '.png';
 
       const links = document.createElement('div');
-      links.className = 'dl-links';
+      links.className = 'dl-links dl-links--quiet';
       const aSvg = document.createElement('a');
       aSvg.className = 'dl-chip';
       aSvg.href = cat.subPath + '/svg/' + c.id + '.svg';
@@ -1553,7 +1748,7 @@ function wireTablist(tabList, onActivate) {
   tabList.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
       onActivate(tab);
-      tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      revealTab(tab);
     });
     tab.addEventListener('keydown', (e) => {
       let nextIdx = -1;
@@ -1565,20 +1760,26 @@ function wireTablist(tabList, onActivate) {
         e.preventDefault();
         tabList[nextIdx].focus();
         onActivate(tabList[nextIdx]);
-        tabList[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        revealTab(tabList[nextIdx]);
       }
     });
   });
 }
 
-wireTablist(tabs, (tab) => renderTheme(tab.dataset.themeSlug));
+wireTablist(tabs, (tab) => {
+  renderTheme(tab.dataset.themeSlug);
+  syncThemeUrl(tab.dataset.themeSlug);
+});
 wireTablist(discordTabs, (tab) => renderDiscordCategory(tab.dataset.discordCat));
 
 quickCards.forEach(card => {
   card.addEventListener('click', () => {
     const slug = card.dataset.jumpTheme;
     renderTheme(slug);
-    document.querySelector('.tablist-wrap').scrollIntoView({ behavior: 'smooth' });
+    syncThemeUrl(slug);
+    const tab = tabs.find(t => t.dataset.themeSlug === slug);
+    if (tab) revealTab(tab, 'auto');
+    document.getElementById('explorer').scrollIntoView({ behavior: scrollBehavior() });
   });
 });
 
@@ -1650,6 +1851,9 @@ if (!('CommandEvent' in window)) {
 
 renderTheme(activeSlug);
 renderDiscordCategory(activeDiscordCat);
+const initialTab = tabs.find(t => t.dataset.themeSlug === activeSlug);
+if (initialTab) revealTab(initialTab, 'auto');
+fadeEls.forEach(updateScrollFade);
 </script>
 </body>
 </html>

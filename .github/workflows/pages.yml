@@ -54,6 +54,9 @@ jobs:
           cp overview-9-themes.svg overview-9-themes.png _site/
           cp tokens.json tokens.schema.json _site/
           cp -r brands shared _site/
+          mkdir -p _site/fonts
+          cp -r fonts/web _site/fonts/
+          cp fonts/LICENSE-Inter.txt _site/fonts/
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

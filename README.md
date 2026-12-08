@@ -319,6 +319,14 @@ pyftsubset NotoSansJP-Medium.otf --text="から入手" \
 
 Keep the two character sets disjoint. resvg picks a fallback glyph by font load order, so a Han character present in both subsets would always be drawn in its Japanese form.
 
+The Brand Kit portal (`index.html`) uses `fonts/web/InterVariable-latin.woff2`, a Latin-only subset of Inter Variable (weights 100-900, optical sizes) that the browser loads with `font-display: swap`. Rebuild it from `InterVariable.ttf` in the [Inter release](https://github.com/rsms/inter/releases) if the character range in `scripts/fonts.mjs` (`WEB_FONT.unicodeRange`) changes:
+
+```sh
+pyftsubset InterVariable.ttf --layout-features='*' --flavor=woff2 \
+  --unicodes="U+0000-024F,U+2000-206F,U+2190-21FF,..." \
+  --output-file=fonts/web/InterVariable-latin.woff2
+```
+
 ---
 
 ## Releasing

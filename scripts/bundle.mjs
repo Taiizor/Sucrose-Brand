@@ -186,6 +186,8 @@ function main() {
       'shared',
       'index.html',
       'favicon.ico',
+      'fonts/web',
+      'fonts/LICENSE-Inter.txt',
       'overview-9-themes.svg',
       'overview-9-themes.png',
       'tokens.json',

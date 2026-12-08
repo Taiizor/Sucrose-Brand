@@ -17,6 +17,16 @@ export const FONT_FILES = readdirSync(FONT_DIR)
   .sort()
   .map((name) => join(FONT_DIR, name));
 
+/**
+ * Latin subset of Inter Variable served by the Brand Kit portal (index.html).
+ * Rebuild it with the pyftsubset command in README "Fonts" when the range changes.
+ */
+export const WEB_FONT = {
+  family: SANS_FAMILY,
+  file: 'fonts/web/InterVariable-latin.woff2',
+  unicodeRange: 'U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0308, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD',
+};
+
 /** `font` options shared by every `Resvg` instance in the pipeline. */
 export const RESVG_FONT_OPTIONS = {
   loadSystemFonts: false,
