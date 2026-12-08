@@ -54,3 +54,10 @@ asset generation pipelines for Sucrose Wallpaper Engine ("Brand Assets").
    Unauthorized use constitutes copyright and trademark infringement and may
    result in DMCA / platform takedown notices, store delisting requests, and
    all available legal remedies. Permission inquiries: taiizor@vegalya.com.
+
+5. THIRD-PARTY FONTS
+   The font files in fonts/ (Inter, Cascadia Mono, and the Noto Sans JP and
+   Noto Sans SC subsets) are not Brand Assets. They are third-party works
+   licensed under the SIL Open Font License, Version 1.1, as stated in the
+   LICENSE-*.txt file next to each font. Nothing in this license restricts
+   their use under the OFL.

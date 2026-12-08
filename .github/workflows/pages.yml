@@ -50,7 +50,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html LICENSE robots.txt .nojekyll favicon.ico _site/
+          cp index.html LICENSE .nojekyll favicon.ico _site/
           cp overview-9-themes.svg overview-9-themes.png _site/
           cp tokens.json tokens.schema.json _site/
           cp -r brands shared _site/

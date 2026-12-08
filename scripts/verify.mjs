@@ -425,7 +425,7 @@ async function main() {
   exitOnErrors();
   const config = loadTokensConfig(ROOT);
 
-  for (const rootFile of ['index.html', 'README.md', 'robots.txt']) assertFileExists(rootFile);
+  for (const rootFile of ['index.html', 'README.md']) assertFileExists(rootFile);
   verifySvg('overview-9-themes.svg', Resvg);
   verifyPngFromSvg('overview-9-themes.png', 'overview-9-themes.svg', (config.rendering.overview.columns || 3) * 480);
 

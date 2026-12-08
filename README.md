@@ -38,7 +38,6 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
 ├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
 ├── package.json                # Scripts & dev deps (@resvg/resvg-js, ajv)
-├── robots.txt                  # Opts out of AI/ML scraping & crawlers
 ├── tokens.json                 # Single source of truth (palettes & config)
 ├── tokens.schema.json          # JSON Schema (Draft-07) for tokens.json
 ├── scripts/                    # Bun + @resvg/resvg-js generator pipeline
@@ -343,8 +342,12 @@ In your GitHub repository settings:
 2. Set **Source** to **GitHub Actions**.
 3. Push `develop` to publish the portal at `https://taiizor.github.io/Sucrose-Brand/`.
 
+Crawler rules (the AI/ML scraping opt-out) are not in this repository: crawlers read `robots.txt` only from the root of a host, so they live in [`Taiizor/taiizor.github.io`](https://github.com/Taiizor/taiizor.github.io/blob/main/robots.txt) and are served at `https://taiizor.github.io/robots.txt`, scoped to `/Sucrose-Brand/`.
+
 ---
 
 ## Brand & Visual Asset License
 
 **All Rights Reserved.** Unlike the open-source application code in [`Taiizor/Sucrose`](https://github.com/Taiizor/Sucrose), every visual asset in this repository (logos, wordmarks, Kinetic Notch emblems, 9 theme packs, Discord critters/robots/monsters, tray menu icons, social coins, Store banners, and color tokens) is strictly proprietary and protected under [`LICENSE`](./LICENSE). Unauthorized redistribution, derivative branding, commercial use, or AI/ML dataset training is prohibited without express written permission (`taiizor@vegalya.com`).
+
+The fonts in [`fonts/`](./fonts/) are third-party works under the SIL Open Font License 1.1 and are not covered by this restriction; see [Fonts](#fonts).
