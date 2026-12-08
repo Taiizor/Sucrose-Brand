@@ -10,6 +10,7 @@ import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, s
 import { join, relative } from 'node:path';
 import { ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
 import { DISCORD_CRITTER_SPECS, DISCORD_MONSTER_SPECS, DISCORD_ROBOT_SPECS } from './discord-factory.mjs';
+import { kitArchiveName } from './bundle.mjs';
 import { versionErrors } from './check-version.mjs';
 import { RESVG_FONT_OPTIONS } from './fonts.mjs';
 import { loadTokensConfig, tokenErrors } from './palettes.mjs';
@@ -202,8 +203,8 @@ function verifySvg(relPath, Resvg, customCheck = null) {
   }
 }
 
-/** Verifies local relative links in Markdown/HTML exist on disk. */
-function verifyLocalLinks(relPath, linkPattern) {
+/** Verifies local relative links in Markdown/HTML exist on disk, except the listed build artifacts. */
+function verifyLocalLinks(relPath, linkPattern, buildArtifacts = new Set()) {
   const content = readFileSync(join(ROOT, relPath), 'utf8');
   for (const match of content.matchAll(linkPattern)) {
     const rawTarget = match[1] || match[2];
@@ -211,7 +212,7 @@ function verifyLocalLinks(relPath, linkPattern) {
       continue;
     }
     const clean = rawTarget.replace(/^\.\//, '').split('#')[0].split('?')[0];
-    if (!clean) continue;
+    if (!clean || buildArtifacts.has(clean)) continue;
     if (!existsSync(join(ROOT, clean))) {
       errors.push(`Broken local reference in ${relPath}: ${rawTarget}`);
     }
@@ -440,7 +441,13 @@ async function main() {
   verifyShared(Resvg, config);
   for (const theme of config.themes) verifyTheme(Resvg, theme, config);
 
-  verifyLocalLinks('index.html', /\b(?:href|src)="([^"]+)"/g);
+  // The kit ZIP only exists after `bun run bundle` (the Pages workflow runs it), so the
+  // portal link is checked against the archive name instead of the disk.
+  const kitZip = `dist/${kitArchiveName(config.meta.version)}`;
+  if (!readFileSync(join(ROOT, 'index.html'), 'utf8').includes(`href="${kitZip}"`)) {
+    errors.push(`index.html does not link the kit archive ${kitZip}`);
+  }
+  verifyLocalLinks('index.html', /\b(?:href|src)="([^"]+)"/g, new Set([kitZip]));
   verifyLocalLinks('README.md', /(?:\b(?:href|src)="([^"]+)"|\]\(([^)]+)\))/g);
 
   const readmeLines = readFileSync(join(ROOT, 'README.md'), 'utf8').split('\n');

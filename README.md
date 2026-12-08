@@ -343,7 +343,7 @@ The workflow runs `check:version` (the tag, `meta.version`, and `package.json` m
 
 ## GitHub Pages Deployment
 
-The interactive explorer (`index.html` + `brands/` + `shared/`) deploys automatically via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `develop` (and supports manual `workflow_dispatch`).
+The interactive explorer (`index.html` + `brands/` + `shared/`) deploys automatically via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `develop` (and supports manual `workflow_dispatch`). The workflow also runs `bun run bundle` and publishes the complete kit archive as `dist/sucrose-brand-kit-v<version>.zip`, which the portal's **Download Kit** button serves, so downloads do not depend on GitHub Releases.
 
 In your GitHub repository settings:
 1. Open **Settings → Pages → Build and deployment**.

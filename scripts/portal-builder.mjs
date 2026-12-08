@@ -8,6 +8,7 @@ import { TRAY_MENU_ICON_SPECS } from './tray-menu-factory.mjs';
 import { SOCIAL_ICON_SPECS } from './social-factory.mjs';
 import { getHorizontalWordmarkMetrics } from './svg-factory.mjs';
 import { WEB_FONT } from './fonts.mjs';
+import { kitArchiveName } from './bundle.mjs';
 
 function escapeHtml(str) {
   return String(str)
@@ -208,6 +209,8 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   const defaultTheme = themes.find((t) => t.slug === defaultSlug);
   const repoUrl = `https://github.com/${rendering.repoBanner.repository}`;
   const markSrc = `brands/${defaultSlug}/svg/mark.svg`;
+  // Built by `bun run bundle` and published next to the portal by the Pages workflow.
+  const kitZipHref = `dist/${kitArchiveName(meta.version)}`;
   const armVars = defaultTheme.arms.map((arm, i) => `--a${i + 1}:${arm[0]}`).join(';');
   const iconSvg = (paths) =>
     `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
@@ -1627,7 +1630,7 @@ try {
       <h1 class="hero-title" id="hero-title">${titleHtml}</h1>
       <p class="hero-lead">${escapeHtml(pCfg.subtitle)}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="${repoUrl}/releases/latest">${downloadIcon}Download Kit <span class="btn-meta">v${escapeHtml(meta.version)} · ZIP</span></a>
+        <a class="btn btn-primary btn-lg" href="${kitZipHref}" download>${downloadIcon}Download Kit <span class="btn-meta">v${escapeHtml(meta.version)} · ZIP</span></a>
         <a class="btn btn-lg" href="#explorer">Explore Themes</a>
         <a class="btn btn-lg btn-ghost" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
       </div>

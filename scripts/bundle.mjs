@@ -45,8 +45,6 @@ function archiveDate() {
   return new Date(Date.UTC(1980, 0, 1));
 }
 
-const ARCHIVE_DATE = archiveDate();
-
 /** Converts a Date into MS-DOS packed time and date in UTC, so archives do not depend on the local time zone. */
 function dosTimestamp(date) {
   const yr = Math.max(1980, date.getUTCFullYear()) - 1980;
@@ -122,7 +120,7 @@ function encodeZip(entries) {
 }
 
 /** Collects ZIP entry descriptors cleanly from files or recursive directories relative to `ROOT`. */
-function collectEntries(relTargets) {
+function collectEntries(relTargets, mtime) {
   const entries = [];
   const visit = (absPath) => {
     const st = statSync(absPath);
@@ -135,16 +133,21 @@ function collectEntries(relTargets) {
     entries.push({
       name: relative(ROOT, absPath).replace(/\\/g, '/'),
       data: readFileSync(absPath),
-      mtime: ARCHIVE_DATE,
+      mtime,
     });
   };
   for (const rel of relTargets) visit(join(ROOT, rel));
   return entries;
 }
 
+/** File name of the complete kit archive; the portal's download button links to it. */
+export function kitArchiveName(version) {
+  return `sucrose-brand-kit-v${version}.zip`;
+}
+
 /** Writes one archive file inside `dist/` and prints its summary. */
-function writeBundle(filename, targets) {
-  const entries = collectEntries(targets);
+function writeBundle(filename, targets, mtime) {
+  const entries = collectEntries(targets, mtime);
   const zipBuf = encodeZip(entries);
   const outPath = join(DIST_DIR, filename);
   writeFileSync(outPath, zipBuf);
@@ -162,6 +165,7 @@ function main() {
     throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
   }
 
+  const mtime = archiveDate();
   rmSync(DIST_DIR, { recursive: true, force: true });
   mkdirSync(DIST_DIR, { recursive: true });
   console.log(`Building Sucrose Brand Kit v${version} bundles in dist/ ...`);
@@ -171,17 +175,17 @@ function main() {
       join('brands', theme.slug),
       'tokens.json',
       'LICENSE',
-    ]);
+    ], mtime);
   }
 
   writeBundle(`sucrose-brand-shared-v${version}.zip`, [
     'shared',
     'tokens.json',
     'LICENSE',
-  ]);
+  ], mtime);
 
   if (!targetSlug) {
-    writeBundle(`sucrose-brand-kit-v${version}.zip`, [
+    writeBundle(kitArchiveName(version), [
       'brands',
       'shared',
       'index.html',
@@ -194,10 +198,10 @@ function main() {
       'tokens.schema.json',
       'LICENSE',
       'README.md',
-    ]);
+    ], mtime);
   }
 
   console.log('Done! Brand archive bundles ready in dist/.');
 }
 
-main();
+if (import.meta.main) main();
