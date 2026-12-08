@@ -54,6 +54,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   ├── portal-builder.mjs      # Offline-capable index.html generator
 │   ├── verify.mjs              # Schema, SVG/PNG/ICO/ICNS, link & LF checks
 │   ├── check-drift.mjs         # Fails when any committed output is stale
+│   ├── check-version.mjs       # Tag, tokens.json & package.json versions
 │   └── bundle.mjs              # Zero-dep ZIP packager for dist/ archives
 ├── shared/                     # Theme-independent shared assets
 │   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
@@ -276,6 +277,7 @@ bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
 bun run verify               # checks schema, every asset, links & LF
 bun run check:drift          # regenerates, fails on any stale output
+bun run check:version        # package.json & tokens.json versions agree
 bun run bundle               # writes theme/shared/full ZIPs into dist/
 ```
 
@@ -317,6 +319,18 @@ pyftsubset NotoSansJP-Medium.otf --text="から入手" \
 ```
 
 Keep the two character sets disjoint. resvg picks a fallback glyph by font load order, so a Han character present in both subsets would always be drawn in its Japanese form.
+
+---
+
+## Releasing
+
+[`.github/workflows/release.yml`](./.github/workflows/release.yml) builds and publishes the ZIP archives when a `v*` tag is pushed:
+
+1. Set the new version in both `tokens.json` (`meta.version`) and `package.json` (`version`).
+2. Run `bun run generate` (the portal embeds the version), then commit.
+3. Tag that commit `v<version>`, for example `v2.1.0`, and push the tag.
+
+The workflow runs `check:version` (the tag, `meta.version`, and `package.json` must agree), `verify`, and `check:drift`, then attaches the archives from `bun run bundle` to a GitHub Release. Archive entries carry the commit time (or `SOURCE_DATE_EPOCH` when set), so the same commit always produces byte-identical ZIPs.
 
 ---
 

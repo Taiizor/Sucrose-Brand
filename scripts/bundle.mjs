@@ -3,6 +3,7 @@
  * shared assets, and the complete Sucrose Brand Kit with zero external dependencies.
  */
 
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
@@ -31,11 +32,26 @@ function crc32(buf) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/** Converts a Date into MS-DOS packed time and date integers for PKZIP headers. */
+/**
+ * Timestamp stored on every archive entry: `SOURCE_DATE_EPOCH` when set, else
+ * the HEAD commit time, so the same commit always yields byte-identical archives.
+ */
+function archiveDate() {
+  const fromEnv = Number(process.env.SOURCE_DATE_EPOCH);
+  if (Number.isInteger(fromEnv) && fromEnv > 0) return new Date(fromEnv * 1000);
+  const res = spawnSync('git', ['log', '-1', '--format=%ct'], { cwd: ROOT, encoding: 'utf8' });
+  const seconds = Number(res.stdout?.trim());
+  if (res.status === 0 && Number.isInteger(seconds) && seconds > 0) return new Date(seconds * 1000);
+  return new Date(Date.UTC(1980, 0, 1));
+}
+
+const ARCHIVE_DATE = archiveDate();
+
+/** Converts a Date into MS-DOS packed time and date in UTC, so archives do not depend on the local time zone. */
 function dosTimestamp(date) {
-  const yr = Math.max(1980, date.getFullYear()) - 1980;
-  const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
-  const dosDate = (yr << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+  const yr = Math.max(1980, date.getUTCFullYear()) - 1980;
+  const dosTime = (date.getUTCHours() << 11) | (date.getUTCMinutes() << 5) | (date.getUTCSeconds() >> 1);
+  const dosDate = (yr << 9) | ((date.getUTCMonth() + 1) << 5) | date.getUTCDate();
   return { dosTime, dosDate };
 }
 
@@ -52,7 +68,7 @@ function encodeZip(entries) {
     const payload = useStore ? raw : deflateRawSync(raw, { level: 9 });
     const method = useStore ? 0 : 8;
     const crc = crc32(raw);
-    const { dosTime, dosDate } = dosTimestamp(entry.mtime || new Date());
+    const { dosTime, dosDate } = dosTimestamp(entry.mtime);
 
     const localHdr = Buffer.alloc(30);
     localHdr.writeUInt32LE(0x04034b50, 0);
@@ -119,7 +135,7 @@ function collectEntries(relTargets) {
     entries.push({
       name: relative(ROOT, absPath).replace(/\\/g, '/'),
       data: readFileSync(absPath),
-      mtime: st.mtime,
+      mtime: ARCHIVE_DATE,
     });
   };
   for (const rel of relTargets) visit(join(ROOT, rel));
@@ -138,7 +154,7 @@ function writeBundle(filename, targets) {
 
 function main() {
   const config = loadTokensConfig(ROOT);
-  const version = config.meta.version || '2.0.0';
+  const version = config.meta.version || '1.0.0';
   const themeArg = process.argv.find((a) => a.startsWith('--theme='));
   const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
   const themes = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;

@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Check release version
+        run: bun run check:version
+
       - name: Verify Brand Kit
         run: bun run verify
 

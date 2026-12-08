@@ -10,6 +10,7 @@ import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, s
 import { join, relative } from 'node:path';
 import { ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
 import { DISCORD_CRITTER_SPECS, DISCORD_MONSTER_SPECS, DISCORD_ROBOT_SPECS } from './discord-factory.mjs';
+import { versionErrors } from './check-version.mjs';
 import { RESVG_FONT_OPTIONS } from './fonts.mjs';
 import { loadTokensConfig, tokenErrors } from './palettes.mjs';
 import { getResvg } from './render-helper.mjs';
@@ -419,6 +420,7 @@ async function main() {
   const rawTokens = JSON.parse(readFileSync(join(ROOT, 'tokens.json'), 'utf8'));
   const schema = JSON.parse(readFileSync(join(ROOT, 'tokens.schema.json'), 'utf8'));
   errors.push(...tokenErrors(rawTokens, schema));
+  errors.push(...versionErrors());
   // Asset checks below derive their expectations from tokens.json, so stop on schema errors first.
   exitOnErrors();
   const config = loadTokensConfig(ROOT);

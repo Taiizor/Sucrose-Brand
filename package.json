@@ -1,6 +1,6 @@
 {
   "name": "sucrose-brand-kit",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Official visual identity studio, brand kit, logos, icons, Store artwork, and design tokens for Sucrose Wallpaper Engine.",
   "type": "module",
@@ -14,6 +14,7 @@
     "verify": "bun run scripts/verify.mjs",
     "bundle": "bun run scripts/bundle.mjs",
     "check:drift": "bun run scripts/check-drift.mjs",
+    "check:version": "bun run scripts/check-version.mjs",
     "generate:wordmarks": "bun run scripts/generate.mjs --wordmarks-only",
     "generate:banners": "bun run scripts/generate.mjs --banners-only",
     "generate:badges": "bun run scripts/generate.mjs --badges-only",
