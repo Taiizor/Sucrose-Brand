@@ -84,7 +84,7 @@
       "additionalProperties": false,
       "required": [
         "typography", "banner", "mark", "overview", "previewSheet", "portal", "outputs", "badges",
-        "microsoftStore", "discord", "trayMenu", "social", "repoBanner"
+        "microsoftStore", "updater", "discord", "trayMenu", "social", "repoBanner"
       ],
       "properties": {
         "typography": {
@@ -371,6 +371,30 @@
                     "type": "string",
                     "enum": ["hero", "portrait-poster", "box-landscape", "compact-wide"]
                   }
+                }
+              }
+            }
+          }
+        },
+        "updater": {
+          "type": "object",
+          "description": "Updater window backgrounds: dark, low-contrast abstract textures drawn in each theme's palette on a 1024 x 1024 canvas.",
+          "additionalProperties": false,
+          "required": ["enabled", "pngSizes", "backgrounds"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "pngSizes": { "$ref": "#/definitions/sizeList" },
+            "backgrounds": {
+              "type": "array",
+              "minItems": 1,
+              "description": "One background per style; the seed picks the variant of that style.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["style", "seed"],
+                "properties": {
+                  "style": { "type": "string", "enum": ["circuit", "shards", "streaks", "waves", "ribbon"] },
+                  "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
                 }
               }
             }

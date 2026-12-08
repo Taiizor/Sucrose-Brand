@@ -1,6 +1,6 @@
 /**
  * Master brand generation pipeline for the Sucrose Wallpaper Engine brand kit.
- * Outputs 9 complete color themes (`brands/01-*`..`brands/09-*`), shared monochrome/tray assets,
+ * Outputs 9 complete color themes (`brands/01-*`..`brands/09-*`, updater backgrounds included), shared monochrome/tray assets,
  * machine-readable tokens (`tokens.json`), 3x3 overview PNG, interactive HTML Brand Kit, and README.
  */
 
@@ -33,6 +33,7 @@ import {
   buildSocialIconSvg,
   buildSocialContactSheetSvg,
 } from './social-factory.mjs';
+import { buildUpdaterBackgroundSvg } from './updater-factory.mjs';
 import { encodeIco, encodeDibIco, encodeIcns, ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
 import { buildSheetSvg, outlineSvgText, renderPng, renderRgba } from './render-helper.mjs';
 import { buildBrandPortalHtml } from './portal-builder.mjs';
@@ -436,6 +437,9 @@ async function generateBrand(theme, config, shared) {
   // Write Microsoft Partner Center desktop Store assets (`microsoft-store/`)
   await generateMicrosoftStoreForTheme(theme, config, getMarkPng, svgs);
 
+  // Write updater window backgrounds (`updater/svg`, `updater/png`)
+  await generateUpdaterForTheme(theme, config);
+
   // Build single-brand presentation sheet (`preview-sheet.png`, 1440 x 960)
   await buildPreviewSheetForTheme(theme, config, svgs, shared);
 
@@ -723,6 +727,28 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
   return { clean: cleanCount, branded: brandedCount };
 }
 
+/** Writes the updater window backgrounds in the theme's palette: one SVG per style and its PNG sizes. */
+async function generateUpdaterForTheme(theme, config) {
+  const upCfg = config.rendering.updater;
+  const upRoot = join(BRANDS_DIR, theme.slug, 'updater');
+  rmSync(upRoot, { recursive: true, force: true });
+  if (!upCfg.enabled) return 0;
+
+  const svgDir = join(upRoot, 'svg');
+  const pngDir = join(upRoot, 'png');
+  ensureDirs([svgDir, pngDir]);
+  let count = 0;
+  for (const bg of upCfg.backgrounds) {
+    const svg = buildUpdaterBackgroundSvg(theme, bg);
+    writeUtf8(join(svgDir, `background-${bg.style}.svg`), svg);
+    for (const sz of upCfg.pngSizes) {
+      writeFileSync(join(pngDir, `background-${bg.style}-${sz}.png`), await renderPng(svg, sz));
+      count++;
+    }
+  }
+  return count;
+}
+
 async function generateBannersForTheme(theme, config, shared = null) {
   const dir = join(BRANDS_DIR, theme.slug);
   const svgDir = join(dir, 'svg');
@@ -870,6 +896,24 @@ async function main() {
       console.log(`clean=${res.clean} branded=${res.branded}`);
     }
     console.log(`Done (--store-only): ${totalClean} clean + ${totalBranded} branded PNGs across ${targets.length} theme(s).`);
+    return;
+  }
+
+  if (process.argv.includes('--updater-only')) {
+    const themeArg = process.argv.find((a) => a.startsWith('--theme='));
+    const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
+    const targets = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;
+    if (targetSlug && targets.length === 0) {
+      throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
+    }
+    console.log('Generating updater window backgrounds from tokens.json ...');
+    let count = 0;
+    for (const theme of targets) {
+      count += await generateUpdaterForTheme(theme, config);
+    }
+    const { svgsBySlug, monoSvgs } = readExistingSvgs();
+    writePortal(config, svgsBySlug, monoSvgs);
+    console.log(`Done (--updater-only): ${count} background PNGs and their SVGs across ${targets.length} theme(s).`);
     return;
   }
 

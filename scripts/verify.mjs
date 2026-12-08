@@ -1,7 +1,7 @@
 /**
  * Validates tokens.json against tokens.schema.json and checks every generated
- * output: SVG geometry, PNG pixel sizes, ICO/ICNS frames, the Store, Discord,
- * tray menu, and social sets, portal and README links, and LF line endings.
+ * output: SVG geometry, PNG pixel sizes, ICO/ICNS frames, the Store, updater,
+ * Discord, tray menu, and social sets, portal and README links, and LF line endings.
  * Expected files and sizes are derived from tokens.json the same way
  * generate.mjs derives them.
  */
@@ -313,7 +313,18 @@ function verifyStore(Resvg, theme, msCfg) {
   }
 }
 
-/** Per-theme SVG, PNG, platform icon, badge, and Store outputs. */
+/** Updater window backgrounds: one SVG per style and a PNG for each configured size. */
+function verifyUpdater(Resvg, theme, upCfg) {
+  if (!upCfg.enabled) return;
+  const base = join('brands', theme.slug, 'updater');
+  for (const bg of upCfg.backgrounds) {
+    const svgRel = join(base, 'svg', `background-${bg.style}.svg`);
+    verifySvg(svgRel, Resvg);
+    for (const sz of upCfg.pngSizes) verifyPngFromSvg(join(base, 'png', `background-${bg.style}-${sz}.png`), svgRel, sz);
+  }
+}
+
+/** Per-theme SVG, PNG, platform icon, badge, Store, and updater outputs. */
 function verifyTheme(Resvg, theme, config) {
   const r = config.rendering;
   const out = r.outputs;
@@ -408,6 +419,7 @@ function verifyTheme(Resvg, theme, config) {
   }
 
   verifyStore(Resvg, theme, r.microsoftStore);
+  verifyUpdater(Resvg, theme, r.updater);
 }
 
 /** Prints collected errors and exits with code 1 when there are any. */

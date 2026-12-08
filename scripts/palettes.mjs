@@ -31,6 +31,13 @@ export function tokenErrors(tokens, schema) {
   if (!slugs.has(tokens.meta.defaultTheme)) {
     errors.push(`tokens.json/meta/defaultTheme "${tokens.meta.defaultTheme}" does not match any theme slug`);
   }
+  const updaterStyles = new Set();
+  for (const bg of tokens.rendering.updater.backgrounds) {
+    if (updaterStyles.has(bg.style)) {
+      errors.push(`tokens.json/rendering/updater/backgrounds has duplicate style "${bg.style}"`);
+    }
+    updaterStyles.add(bg.style);
+  }
   const storeThemes = tokens.rendering.microsoftStore.themes;
   if (Array.isArray(storeThemes)) {
     for (const slug of storeThemes) {

@@ -22,6 +22,7 @@
     "generate:tray": "bun run scripts/generate.mjs --tray-only",
     "generate:social": "bun run scripts/generate.mjs --social-only",
     "generate:store": "bun run scripts/generate.mjs --store-only",
+    "generate:updater": "bun run scripts/generate.mjs --updater-only",
     "generate:repo-banner": "bun run scripts/generate.mjs --repo-banner-only",
     "generate:overview": "bun run scripts/generate.mjs --overview-only",
     "generate:portal": "bun run scripts/generate.mjs --portal-only"

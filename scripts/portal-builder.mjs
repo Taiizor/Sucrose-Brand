@@ -319,6 +319,9 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
       redditMobileNames: redditMobileSizes.map(([w, h]) => `banner-reddit-mobile-${w}x${h}.png`),
       badgeLocales,
       badgeModes: badgesCfg.modes,
+      updater: rendering.updater.enabled
+        ? { styles: rendering.updater.backgrounds.map((bg) => bg.style), pngSizes: rendering.updater.pngSizes }
+        : null,
     },
     themes,
     svgs: svgsBySlug,
@@ -1058,6 +1061,39 @@ try {
 
   .dl-chip:hover { border-color: var(--accent); color: var(--accent); }
 
+  /* Updater window backgrounds */
+  .updater-section {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .updater-section h4 { margin: 0; font-size: var(--fs-md); }
+
+  .updater-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+    gap: 1rem;
+  }
+
+  .updater-card {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+  }
+
+  .updater-card img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+  }
+
+  .updater-card:hover { color: var(--accent); }
+
   /* Localized Store Badges */
   .badges-section {
     display: grid;
@@ -1646,7 +1682,7 @@ try {
     <div class="section-head">
       <div>
         <h2 id="explorer-title">Theme Explorer</h2>
-        <p>Pick a theme to preview its marks, lockups, banners, store badges, and platform files</p>
+        <p>Pick a theme to preview its marks, lockups, banners, store badges, updater backgrounds, and platform files</p>
       </div>
     </div>
     <div class="tablist-wrap tablist-wrap--sticky">
@@ -1751,7 +1787,16 @@ try {
         </div>
         <div class="badge-stages" id="p-badges"></div>
       </div>
-
+${
+        rendering.updater.enabled
+          ? `
+      <div class="updater-section">
+        <h4>Updater Window Backgrounds</h4>
+        <div class="updater-grid" id="p-updater"></div>
+      </div>
+`
+          : ''
+      }
       <div class="token-block">
         <div class="token-bar">
           <strong>Selected Theme CSS Variables</strong>
@@ -2143,6 +2188,15 @@ function renderTheme(slug) {
         { label: 'theme.json', href: base + '/theme.json' },
       ],
     },
+    ...(cfg.updater
+      ? [{
+          title: 'Updater Backgrounds',
+          links: cfg.updater.styles.map(s => {
+            const name = 'background-' + s + '-' + Math.max(...cfg.updater.pngSizes) + '.png';
+            return { label: name, href: base + '/updater/png/' + name };
+          }),
+        }]
+      : []),
   ];
 
   const dlEl = document.getElementById('p-downloads');
@@ -2167,6 +2221,26 @@ function renderTheme(slug) {
 
   const pfx = '--' + cfg.cssVarPrefix + '-';
   renderBadges(slug, activeLocale);
+  const upEl = document.getElementById('p-updater');
+  if (upEl && cfg.updater) {
+    const thumb = Math.min(...cfg.updater.pngSizes);
+    upEl.replaceChildren(...cfg.updater.styles.map(style => {
+      const card = document.createElement('a');
+      card.className = 'updater-card';
+      card.href = base + '/updater/svg/background-' + style + '.svg';
+      card.download = '';
+      const img = document.createElement('img');
+      img.src = base + '/updater/png/background-' + style + '-' + thumb + '.png';
+      img.alt = 'Updater background: ' + style;
+      img.width = thumb;
+      img.height = thumb;
+      img.loading = 'lazy';
+      const label = document.createElement('span');
+      label.textContent = 'background-' + style + '.svg';
+      card.append(img, label);
+      return card;
+    }));
+  }
   document.getElementById('css-tokens-code').textContent =
     ':root { /* ' + DATA.meta.productName + ' — ' + theme.name + ' */\\n' +
     '  ' + pfx + 'arm-1-start: ' + theme.arms[0][0] + '; ' + pfx + 'arm-1-end: ' + theme.arms[0][1] + ';\\n' +
