@@ -38,6 +38,13 @@ export function tokenErrors(tokens, schema) {
     }
     updaterStyles.add(bg.style);
   }
+  const installerScenes = new Set();
+  for (const scene of tokens.rendering.installer.scenes) {
+    if (installerScenes.has(scene.name)) {
+      errors.push(`tokens.json/rendering/installer/scenes has duplicate name "${scene.name}"`);
+    }
+    installerScenes.add(scene.name);
+  }
   const storeThemes = tokens.rendering.microsoftStore.themes;
   if (Array.isArray(storeThemes)) {
     for (const slug of storeThemes) {

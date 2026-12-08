@@ -322,6 +322,9 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
       updater: rendering.updater.enabled
         ? { styles: rendering.updater.backgrounds.map((bg) => bg.style), pngSizes: rendering.updater.pngSizes }
         : null,
+      installer: rendering.installer.enabled
+        ? { scenes: rendering.installer.scenes.map((s) => ({ name: s.name, size: s.size, pngWidths: s.pngWidths })) }
+        : null,
     },
     themes,
     svgs: svgsBySlug,
@@ -1682,7 +1685,7 @@ try {
     <div class="section-head">
       <div>
         <h2 id="explorer-title">Theme Explorer</h2>
-        <p>Pick a theme to preview its marks, lockups, banners, store badges, updater backgrounds, and platform files</p>
+        <p>Pick a theme to preview its marks, lockups, banners, store badges, updater and installer backgrounds, and platform files</p>
       </div>
     </div>
     <div class="tablist-wrap tablist-wrap--sticky">
@@ -1793,6 +1796,15 @@ ${
       <div class="updater-section">
         <h4>Updater Window Backgrounds</h4>
         <div class="updater-grid" id="p-updater"></div>
+      </div>
+`
+          : ''
+      }${
+        rendering.installer.enabled
+          ? `
+      <div class="updater-section">
+        <h4>Installer Window Backgrounds</h4>
+        <div class="updater-grid" id="p-installer"></div>
       </div>
 `
           : ''
@@ -2197,6 +2209,16 @@ function renderTheme(slug) {
           }),
         }]
       : []),
+    ...(cfg.installer
+      ? [{
+          title: 'Installer Backgrounds',
+          links: cfg.installer.scenes.map(sc => {
+            const pw = Math.max(...sc.pngWidths);
+            const name = 'background-' + sc.name + '-' + pw + 'x' + Math.round(pw * sc.size[1] / sc.size[0]) + '.png';
+            return { label: name, href: base + '/installer/png/' + name };
+          }),
+        }]
+      : []),
   ];
 
   const dlEl = document.getElementById('p-downloads');
@@ -2237,6 +2259,28 @@ function renderTheme(slug) {
       img.loading = 'lazy';
       const label = document.createElement('span');
       label.textContent = 'background-' + style + '.svg';
+      card.append(img, label);
+      return card;
+    }));
+  }
+  const inEl = document.getElementById('p-installer');
+  if (inEl && cfg.installer) {
+    inEl.replaceChildren(...cfg.installer.scenes.map(sc => {
+      const pw = Math.min(...sc.pngWidths);
+      const ph = Math.round(pw * sc.size[1] / sc.size[0]);
+      const card = document.createElement('a');
+      card.className = 'updater-card';
+      card.href = base + '/installer/svg/background-' + sc.name + '.svg';
+      card.download = '';
+      const img = document.createElement('img');
+      img.src = base + '/installer/png/background-' + sc.name + '-' + pw + 'x' + ph + '.png';
+      img.alt = 'Installer background: ' + sc.name;
+      img.width = pw;
+      img.height = ph;
+      img.style.aspectRatio = sc.size[0] + ' / ' + sc.size[1];
+      img.loading = 'lazy';
+      const label = document.createElement('span');
+      label.textContent = 'background-' + sc.name + '.svg';
       card.append(img, label);
       return card;
     }));

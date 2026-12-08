@@ -43,7 +43,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── scripts/                    # Bun + @resvg/resvg-js generator pipeline
 │   ├── generate.mjs            # Main CLI & orchestration entry point
 │   ├── palettes.mjs            # tokens.json loader & schema validation
-│   ├── svg-factory.mjs         # Marks, lockups, banners, Store & badges
+│   ├── svg-factory.mjs         # Marks, lockups, banners, Store, installer
 │   ├── tray-menu-factory.mjs   # 13 Soft Glass Launcher tray menu vectors
 │   ├── social-factory.mjs      # 7 Portal social media coin vectors
 │   ├── discord-factory.mjs     # 108 circle-safe Discord RPC vector assets
@@ -107,6 +107,9 @@ brands/01-satin-spectrum/
 ├── updater/
 │   ├── svg/                    # background-{circuit,shards,...}.svg (1024px)
 │   └── png/                    # background-<style>-{350,700}.png
+├── installer/
+│   ├── svg/                    # background-{wide,square}.svg (no text)
+│   └── png/                    # wide 1920x1080, square 400 & 800 px
 ├── theme.json                  # Single-theme color palette specification
 ├── preview-sheet.svg           # Vector sheet (surfaces, sizes, banner)
 ├── preview-sheet.png           # 1440x960 render of preview-sheet.svg
@@ -267,6 +270,7 @@ Because `Sucrose-Brand` is maintained separately from the main application repos
 | `shared/discord/`<br>`{animals,robots,monsters}/`<br>`png/*.png` | `.images/Discord/`<br>Discord Dev Portal | 108 circle-safe `512x512` RPC assets |
 | `shared/tray/menu/{ico,png}/*` | `src/Shared/`<br>`Sucrose.Shared.Launcher/`<br>`Assets/` | 32-bit GDI+ DIB `.ico` + `64x64` `.png` menu icons |
 | `shared/social-media/png/*.png` | `src/Portal/Sucrose.Portal/`<br>`Assets/Social/` | `64x64` HiDPI coins for `OtherAbout.xaml` |
+| `brands/<theme>/installer/png/*.png` | `src/Bundle/Sucrose.Bundle/`<br>`Assets/` | Installer window background (replaces `Background1..36.jpg`) |
 | `brands/<theme>/updater/png/*.png` | `src/Update/Sucrose.Update/`<br>`Assets/` | Updater window backgrounds (replace `Back1..5.jpg`) |
 
 ---
@@ -297,6 +301,7 @@ Partial rebuild targets:
 - `bun run scripts/generate.mjs --social-only` - regenerates Portal social media coins (`shared/social-media/{svg,png}/`) and `index.html`.
 - `bun run scripts/generate.mjs --store-only` - regenerates Microsoft Partner Center desktop Store assets (`microsoft-store/{svg,clean,branded}/`); accepts optional `--theme=<slug>`.
 - `bun run scripts/generate.mjs --updater-only` - regenerates the updater window backgrounds (`brands/*/updater/{svg,png}/`) and `index.html`; accepts optional `--theme=<slug>`.
+- `bun run scripts/generate.mjs --installer-only` - regenerates the installer window backgrounds (`brands/*/installer/{svg,png}/`) and `index.html`; accepts optional `--theme=<slug>`.
 - `bun run scripts/generate.mjs --repo-banner-only` - regenerates only `shared/banners/github-social-preview.{svg,png}`.
 - `bun run scripts/generate.mjs --overview-only` - regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.
 - `bun run scripts/generate.mjs --portal-only` - regenerates only `index.html`.

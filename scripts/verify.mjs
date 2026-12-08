@@ -1,7 +1,8 @@
 /**
  * Validates tokens.json against tokens.schema.json and checks every generated
  * output: SVG geometry, PNG pixel sizes, ICO/ICNS frames, the Store, updater,
- * Discord, tray menu, and social sets, portal and README links, and LF line endings.
+ * installer, Discord, tray menu, and social sets, portal and README links, and LF
+ * line endings.
  * Expected files and sizes are derived from tokens.json the same way
  * generate.mjs derives them.
  */
@@ -324,7 +325,22 @@ function verifyUpdater(Resvg, theme, upCfg) {
   }
 }
 
-/** Per-theme SVG, PNG, platform icon, badge, Store, and updater outputs. */
+/** Installer window backgrounds: one SVG per scene and a PNG for each configured width. */
+function verifyInstaller(Resvg, theme, inCfg) {
+  if (!inCfg.enabled) return;
+  const base = join('brands', theme.slug, 'installer');
+  for (const scene of inCfg.scenes) {
+    const svgRel = join(base, 'svg', `background-${scene.name}.svg`);
+    verifySvg(svgRel, Resvg);
+    const [w, h] = scene.size;
+    for (const pw of scene.pngWidths) {
+      const ph = Math.round((pw * h) / w);
+      verifyPng(join(base, 'png', `background-${scene.name}-${pw}x${ph}.png`), pw, ph);
+    }
+  }
+}
+
+/** Per-theme SVG, PNG, platform icon, badge, Store, updater, and installer outputs. */
 function verifyTheme(Resvg, theme, config) {
   const r = config.rendering;
   const out = r.outputs;
@@ -420,6 +436,7 @@ function verifyTheme(Resvg, theme, config) {
 
   verifyStore(Resvg, theme, r.microsoftStore);
   verifyUpdater(Resvg, theme, r.updater);
+  verifyInstaller(Resvg, theme, r.installer);
 }
 
 /** Prints collected errors and exits with code 1 when there are any. */

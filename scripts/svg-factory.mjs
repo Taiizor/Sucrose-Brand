@@ -319,6 +319,66 @@ function placeCenteredMark(theme, uid, mx, my, markSize, markCfg) {
   };
 }
 
+/**
+ * Builds an installer window background: the Kinetic Notch mark at `scene.markCenter` (fractions of the
+ * canvas) with the hero banner's glows and orbital rings, and no text, so the installer draws its own.
+ * Glow and ring strengths follow `rendering.banner`, so the installer stays in step with the hero banner.
+ */
+export function buildInstallerBackgroundSvg(theme, scene, rendering) {
+  const bn = rendering.banner;
+  const [width, height] = scene.size;
+  const uid = `ib-${scene.name}`;
+  const mx = width * scene.markCenter[0];
+  const my = height * scene.markCenter[1];
+  const markSize = scene.markSize;
+  const minD = Math.min(width, height);
+  const sw = Math.max(1, minD * 0.0016);
+  const mark = placeCenteredMark(theme, uid, mx, my, markSize, rendering.mark);
+
+  const defs =
+    lin(`${uid}-bg`, 0, 0, width, height, [
+      [0, theme.tileBg[0]],
+      [1, theme.tileBg[1]],
+    ]) +
+    radial(`${uid}-glow-a`, mx, my, markSize * 1.55, [
+      [0, theme.core, f(bn.glowPrimaryOpacity * 1.25)],
+      [0.55, theme.arms[1][1], 0.08],
+      [1, theme.core, 0],
+    ]) +
+    radial(`${uid}-glow-b`, width - minD * 0.2, height * 0.85, minD * 0.7, [
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity],
+      [1, theme.arms[2][0], 0],
+    ]) +
+    radial(`${uid}-glow-c`, minD * 0.15, height * 0.1, minD * 0.6, [
+      [0, theme.arms[0][0], f(bn.glowSecondaryOpacity * 0.7)],
+      [1, theme.arms[0][0], 0],
+    ]) +
+    radial(`${uid}-vig`, width / 2, height / 2, Math.max(width, height) * 0.7, [
+      [0.55, '#000000', 0],
+      [1, '#000000', 0.45],
+    ]) +
+    mark.defs;
+
+  const rings = bn.showRings
+    ? `<g fill="none" stroke="#FFFFFF">` +
+      `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.66)}" stroke-width="${f(sw * 1.4)}" stroke-opacity="${f(bn.ringOpacity * 1.3)}"/>` +
+      `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.95)}" stroke-width="${f(sw)}" stroke-opacity="${f(bn.ringOpacity)}" stroke-dasharray="${f(sw * 7)} ${f(sw * 9)}"/>` +
+      `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 1.35)}" stroke-width="${f(sw)}" stroke-opacity="${f(bn.ringOpacity * 0.65)}"/>` +
+      `</g>`
+    : '';
+
+  const body =
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-bg)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-c)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-b)"/>` +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-glow-a)"/>` +
+    rings +
+    mark.group +
+    `<rect width="${width}" height="${height}" fill="url(#${uid}-vig)"/>`;
+
+  return wrapSvg(width, height, `0 0 ${width} ${height}`, body, defs);
+}
+
 /** Builds widescreen social / hero brand banners (`1280x640`, `1920x1080`, `2400x1200`, `3840x2160`) driven by `rendering.banner`. */
 function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering) {
   const bn = rendering.banner;

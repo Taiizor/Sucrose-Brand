@@ -1,6 +1,6 @@
 /**
  * Master brand generation pipeline for the Sucrose Wallpaper Engine brand kit.
- * Outputs 9 complete color themes (`brands/01-*`..`brands/09-*`, updater backgrounds included), shared monochrome/tray assets,
+ * Outputs 9 complete color themes (`brands/01-*`..`brands/09-*`, updater and installer backgrounds included), shared monochrome/tray assets,
  * machine-readable tokens (`tokens.json`), 3x3 overview PNG, interactive HTML Brand Kit, and README.
  */
 
@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { loadTokensConfig } from './palettes.mjs';
 import {
   buildBrandSvgs,
+  buildInstallerBackgroundSvg,
   buildMicrosoftStoreSceneSvg,
   buildMicrosoftStoreTileSvg,
   buildMonoSvg,
@@ -440,6 +441,9 @@ async function generateBrand(theme, config, shared) {
   // Write updater window backgrounds (`updater/svg`, `updater/png`)
   await generateUpdaterForTheme(theme, config);
 
+  // Write installer window backgrounds (`installer/svg`, `installer/png`)
+  await generateInstallerForTheme(theme, config);
+
   // Build single-brand presentation sheet (`preview-sheet.png`, 1440 x 960)
   await buildPreviewSheetForTheme(theme, config, svgs, shared);
 
@@ -749,6 +753,30 @@ async function generateUpdaterForTheme(theme, config) {
   return count;
 }
 
+/** Writes the installer window backgrounds in the theme's palette: one SVG per scene and its PNG widths. */
+async function generateInstallerForTheme(theme, config) {
+  const inCfg = config.rendering.installer;
+  const inRoot = join(BRANDS_DIR, theme.slug, 'installer');
+  rmSync(inRoot, { recursive: true, force: true });
+  if (!inCfg.enabled) return 0;
+
+  const svgDir = join(inRoot, 'svg');
+  const pngDir = join(inRoot, 'png');
+  ensureDirs([svgDir, pngDir]);
+  let count = 0;
+  for (const scene of inCfg.scenes) {
+    const svg = buildInstallerBackgroundSvg(theme, scene, config.rendering);
+    const [w, h] = scene.size;
+    writeUtf8(join(svgDir, `background-${scene.name}.svg`), svg);
+    for (const pw of scene.pngWidths) {
+      const ph = Math.round((pw * h) / w);
+      writeFileSync(join(pngDir, `background-${scene.name}-${pw}x${ph}.png`), await renderPng(svg, pw));
+      count++;
+    }
+  }
+  return count;
+}
+
 async function generateBannersForTheme(theme, config, shared = null) {
   const dir = join(BRANDS_DIR, theme.slug);
   const svgDir = join(dir, 'svg');
@@ -914,6 +942,24 @@ async function main() {
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
     writePortal(config, svgsBySlug, monoSvgs);
     console.log(`Done (--updater-only): ${count} background PNGs and their SVGs across ${targets.length} theme(s).`);
+    return;
+  }
+
+  if (process.argv.includes('--installer-only')) {
+    const themeArg = process.argv.find((a) => a.startsWith('--theme='));
+    const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
+    const targets = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;
+    if (targetSlug && targets.length === 0) {
+      throw new Error(`Unknown theme slug for --theme=: "${targetSlug}"`);
+    }
+    console.log('Generating installer window backgrounds from tokens.json ...');
+    let count = 0;
+    for (const theme of targets) {
+      count += await generateInstallerForTheme(theme, config);
+    }
+    const { svgsBySlug, monoSvgs } = readExistingSvgs();
+    writePortal(config, svgsBySlug, monoSvgs);
+    console.log(`Done (--installer-only): ${count} background PNGs and their SVGs across ${targets.length} theme(s).`);
     return;
   }
 
