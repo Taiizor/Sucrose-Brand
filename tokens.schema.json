@@ -134,10 +134,12 @@
             "heroSize": { "$ref": "#/definitions/pixelDimensions" },
             "redditDesktopSizes": {
               "type": "array",
+              "minItems": 1,
               "items": { "$ref": "#/definitions/pixelDimensions" }
             },
             "redditMobileSizes": {
               "type": "array",
+              "minItems": 1,
               "items": { "$ref": "#/definitions/pixelDimensions" }
             },
             "glowPrimaryOpacity": { "type": "number", "minimum": 0, "maximum": 1 },

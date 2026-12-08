@@ -110,8 +110,8 @@ async function generateShared(rendering) {
 }
 
 async function renderDiscordCategory(discordRoot, subDir, catalog, groupCfg, size, includeSheet, sheetTitle) {
-  if (groupCfg?.enabled === false) return 0;
-  const allowed = new Set(groupCfg?.collections || catalog.map((s) => s.species));
+  if (!groupCfg.enabled) return 0;
+  const allowed = new Set(groupCfg.collections);
   const specs = catalog.filter((s) => allowed.has(s.species));
   if (specs.length === 0) return 0;
 
@@ -145,10 +145,10 @@ async function generateDiscordCritters(rendering) {
   const dc = rendering.discord;
   const discordDir = join(SHARED_DIR, 'discord');
   rmSync(discordDir, { recursive: true, force: true });
-  if (!dc || dc.enabled === false) return { animals: 0, robots: 0 };
+  if (!dc.enabled) return { animals: 0, robots: 0, monsters: 0 };
 
-  const size = dc.size || 512;
-  const includeSheet = dc.includeContactSheet !== false;
+  const size = dc.size;
+  const includeSheet = dc.includeContactSheet;
   const animals = await renderDiscordCategory(
     discordDir,
     'animals',
@@ -184,9 +184,9 @@ async function generateTrayMenuAssets(rendering) {
   const tm = rendering.trayMenu;
   const menuDir = join(SHARED_DIR, 'tray', 'menu');
   rmSync(menuDir, { recursive: true, force: true });
-  if (!tm || tm.enabled === false) return 0;
+  if (!tm.enabled) return 0;
 
-  const allowed = new Set(tm.items || TRAY_MENU_ICON_SPECS.map((s) => s.id));
+  const allowed = new Set(tm.items);
   const specs = TRAY_MENU_ICON_SPECS.filter((s) => allowed.has(s.id));
   if (specs.length === 0) return 0;
 
@@ -195,9 +195,9 @@ async function generateTrayMenuAssets(rendering) {
   const icoDir = join(menuDir, 'ico');
   ensureDirs([svgDir, pngDir, icoDir]);
 
-  const pngSize = tm.pngSize || 64;
-  const icoSizes = tm.icoSizes || [16, 24, 32, 48, 64];
-  const includeSheet = tm.includeContactSheet !== false;
+  const pngSize = tm.pngSize;
+  const icoSizes = tm.icoSizes;
+  const includeSheet = tm.includeContactSheet;
   const sheetItems = [];
 
   for (const spec of specs) {
@@ -231,9 +231,9 @@ async function generateSocialAssets(rendering) {
   const socialDir = join(SHARED_DIR, 'social-media');
   rmSync(join(SHARED_DIR, 'social'), { recursive: true, force: true });
   rmSync(socialDir, { recursive: true, force: true });
-  if (!sc || sc.enabled === false) return 0;
+  if (!sc.enabled) return 0;
 
-  const allowed = new Set(sc.items || SOCIAL_ICON_SPECS.map((s) => s.id));
+  const allowed = new Set(sc.items);
   const specs = SOCIAL_ICON_SPECS.filter((s) => allowed.has(s.id));
   if (specs.length === 0) return 0;
 
@@ -241,8 +241,8 @@ async function generateSocialAssets(rendering) {
   const pngDir = join(socialDir, 'png');
   ensureDirs([svgDir, pngDir]);
 
-  const pngSize = sc.pngSize || 64;
-  const includeSheet = sc.includeContactSheet !== false;
+  const pngSize = sc.pngSize;
+  const includeSheet = sc.includeContactSheet;
   const sheetItems = [];
 
   for (const spec of specs) {
@@ -269,9 +269,9 @@ async function generateBrand(theme, config, shared) {
   const outCfg = config.rendering.outputs;
   const markCfg = config.rendering.mark;
   const ps = config.rendering.previewSheet;
-  const iconBase = config.meta.iconBaseName || 'sucrose';
-  const [sw, sh] = config.rendering.banner.socialSize || [1280, 640];
-  const [hw, hh] = config.rendering.banner.heroSize || [1920, 1080];
+  const iconBase = config.meta.iconBaseName;
+  const [sw, sh] = config.rendering.banner.socialSize;
+  const [hw, hh] = config.rendering.banner.heroSize;
 
   const dir = join(BRANDS_DIR, theme.slug);
   const svgDir = join(dir, 'svg');
@@ -340,7 +340,7 @@ async function generateBrand(theme, config, shared) {
   writeUtf8(join(linuxRoot, 'scalable', 'apps', `${iconBase}.svg`), svgs.mark);
 
   // Cache rendered PNG sizes for reuse across containers & Linux hicolor
-  const smallMax = markCfg.opticalSmallMaxPx ?? 48;
+  const smallMax = markCfg.opticalSmallMaxPx;
   const markPngCache = new Map();
   const faviconPngCache = new Map();
   const tilePngCache = new Map();
@@ -392,10 +392,10 @@ async function generateBrand(theme, config, shared) {
 
   writeFileSync(join(pngBannerDir, `banner-${sw}x${sh}.png`), await renderPng(svgs.bannerSocial, sw));
   writeFileSync(join(pngBannerDir, `banner-${hw}x${hh}.png`), await renderPng(svgs.bannerHero, hw));
-  for (const [rw, rh] of config.rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]]) {
+  for (const [rw, rh] of config.rendering.banner.redditDesktopSizes) {
     writeFileSync(join(pngBannerDir, `banner-reddit-desktop-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditDesktop, rw));
   }
-  for (const [rw, rh] of config.rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]]) {
+  for (const [rw, rh] of config.rendering.banner.redditMobileSizes) {
     writeFileSync(join(pngBannerDir, `banner-reddit-mobile-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditMobile, rw));
   }
 
@@ -449,8 +449,8 @@ async function generateBrand(theme, config, shared) {
 
 async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared) {
   const dir = join(BRANDS_DIR, theme.slug);
-  const iconBase = config.meta.iconBaseName || 'sucrose';
-  const [sw, sh] = config.rendering.banner.socialSize || [1280, 640];
+  const iconBase = config.meta.iconBaseName;
+  const [sw, sh] = config.rendering.banner.socialSize;
   const ps = config.rendering.previewSheet;
 
   const wmVb = svgs.wordmarkHorizontalLight.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
@@ -582,7 +582,7 @@ function createThemePngGetters(theme, config, svgs) {
   const dir = join(BRANDS_DIR, theme.slug);
   const pngMarkDir = join(dir, 'png', 'mark');
   const pngTileDir = join(dir, 'png', 'app-icon');
-  const smallMax = config.rendering.mark.opticalSmallMaxPx ?? 48;
+  const smallMax = config.rendering.mark.opticalSmallMaxPx;
 
   const getMarkPng = async (sz) => {
     const file = join(pngMarkDir, `mark-${sz}.png`);
@@ -655,14 +655,14 @@ async function generateBadgesForTheme(theme, config) {
   rmSync(join(dir, 'badges'), { recursive: true, force: true });
   ensureDirs([badgeSvgDir, badgePngDir]);
 
-  const pngWidth = bCfg.pngWidth || bCfg.size?.[0] || 500;
+  const pngWidth = bCfg.pngWidth;
   let count = 0;
 
-  for (const [locale, locData] of Object.entries(bCfg.locales || {})) {
-    for (const [providerId, providerCfg] of Object.entries(bCfg.providers || {})) {
+  for (const [locale, locData] of Object.entries(bCfg.locales)) {
+    for (const [providerId, providerCfg] of Object.entries(bCfg.providers)) {
       const entry = locData[providerId];
       if (!entry) continue;
-      for (const mode of bCfg.modes || ['dark', 'light']) {
+      for (const mode of bCfg.modes) {
         const stem = `${providerId}-${locale}-${mode}`;
         const svg = buildStoreBadgeSvg(
           theme,
@@ -679,9 +679,8 @@ async function generateBadgesForTheme(theme, config) {
 }
 
 function shouldGenerateStoreForTheme(theme, msCfg) {
-  if (!msCfg || msCfg.enabled === false) return false;
-  if (!msCfg.themes || msCfg.themes === 'all') return true;
-  return Array.isArray(msCfg.themes) && msCfg.themes.includes(theme.slug);
+  if (!msCfg.enabled) return false;
+  return msCfg.themes === 'all' || msCfg.themes.includes(theme.slug);
 }
 
 async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, prebuiltSvgs = null) {
@@ -690,9 +689,9 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
   rmSync(storeRoot, { recursive: true, force: true });
   if (!shouldGenerateStoreForTheme(theme, msCfg)) return { clean: 0, branded: 0 };
 
-  const variants = msCfg.variants || ['clean', 'branded'];
-  const prefix = msCfg.filePrefix ?? 'Logo-';
-  const smallMax = msCfg.faviconMaxPx ?? 48;
+  const variants = msCfg.variants;
+  const prefix = msCfg.filePrefix;
+  const smallMax = msCfg.faviconMaxPx;
   const storeSvgDir = join(storeRoot, 'svg');
   ensureDirs([storeSvgDir, ...variants.map((v) => join(storeRoot, v))]);
 
@@ -707,11 +706,11 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
 
   if (variants.includes('clean')) {
     const cleanDir = join(storeRoot, 'clean');
-    for (const sz of msCfg.squareSizes || []) {
+    for (const sz of msCfg.squareSizes) {
       writeFileSync(join(cleanDir, `${prefix}${sz}x${sz}.png`), await renderMarkSquare(sz));
       cleanCount++;
     }
-    for (const sc of msCfg.scenes || []) {
+    for (const sc of msCfg.scenes) {
       const [w, h] = sc.size;
       const svg = buildMicrosoftStoreSceneSvg(
         theme,
@@ -728,11 +727,11 @@ async function generateMicrosoftStoreForTheme(theme, config, getMarkPng = null, 
     const brandedDir = join(storeRoot, 'branded');
     const tileSvg = buildMicrosoftStoreTileSvg(theme, 1080, config.rendering);
     writeUtf8(join(storeSvgDir, 'store-tile-square.svg'), tileSvg);
-    for (const sz of msCfg.tileSizes || []) {
+    for (const sz of msCfg.tileSizes) {
       writeFileSync(join(brandedDir, `${prefix}${sz}x${sz}.png`), await renderPng(tileSvg, sz));
       brandedCount++;
     }
-    for (const sc of msCfg.scenes || []) {
+    for (const sc of msCfg.scenes) {
       const [w, h] = sc.size;
       const svg = buildMicrosoftStoreSceneSvg(
         theme,
@@ -755,10 +754,10 @@ async function generateBannersForTheme(theme, config, shared = null) {
   ensureDirs([svgDir, pngBannerDir]);
 
   const svgs = buildBrandSvgs(theme, config.rendering);
-  const [sw, sh] = config.rendering.banner.socialSize || [1280, 640];
-  const [hw, hh] = config.rendering.banner.heroSize || [1920, 1080];
-  const rdSizes = config.rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]];
-  const rmSizes = config.rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]];
+  const [sw, sh] = config.rendering.banner.socialSize;
+  const [hw, hh] = config.rendering.banner.heroSize;
+  const rdSizes = config.rendering.banner.redditDesktopSizes;
+  const rmSizes = config.rendering.banner.redditMobileSizes;
 
   writeUtf8(join(svgDir, 'banner-social.svg'), svgs.bannerSocial);
   writeUtf8(join(svgDir, 'banner-hero.svg'), svgs.bannerHero);
@@ -784,27 +783,25 @@ async function generateRepoBannerAssets(config) {
   const rb = config.rendering.repoBanner;
   const bannerDir = join(SHARED_DIR, 'banners');
   rmSync(bannerDir, { recursive: true, force: true });
-  if (rb && rb.enabled === false) return;
+  if (!rb.enabled) return;
 
   ensureDirs([bannerDir]);
-  const [sw] = rb?.size || config.rendering.banner?.socialSize || [1280, 640];
+  const [sw] = rb.size;
   const svg = buildRepoSocialBannerSvg(config);
   writeUtf8(join(bannerDir, 'github-social-preview.svg'), svg);
   writeFileSync(join(bannerDir, 'github-social-preview.png'), await renderPng(svg, sw));
 }
 
 async function generateOverviewAssets(config) {
-  const cols = config.rendering.overview.columns || 3;
+  const cols = config.rendering.overview.columns;
   const overviewSvg = buildOverviewSvg(config.themes, config.rendering);
   writeUtf8(join(ROOT, 'overview-9-themes.svg'), overviewSvg);
   writeFileSync(join(ROOT, 'overview-9-themes.png'), await renderPng(overviewSvg, cols * 480));
 }
 
 function writePortal(config, svgsBySlug, monoSvgs) {
-  const defaultSlug = config.themes.some((t) => t.slug === config.meta.defaultTheme)
-    ? config.meta.defaultTheme
-    : config.themes[0].slug;
-  const iconBase = config.meta.iconBaseName || 'sucrose';
+  const defaultSlug = config.meta.defaultTheme;
+  const iconBase = config.meta.iconBaseName;
   copyFileSync(join(BRANDS_DIR, defaultSlug, 'platforms', 'windows', `${iconBase}.ico`), join(ROOT, 'favicon.ico'));
 
   writeUtf8(

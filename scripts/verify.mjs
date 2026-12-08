@@ -249,62 +249,62 @@ function verifyShared(Resvg, config) {
   verifyIco(join('shared', 'tray', 'TrayIconGray.ico'), traySizes, 'png');
 
   const tm = r.trayMenu;
-  if (tm && tm.enabled !== false) {
-    const allowed = new Set(tm.items || TRAY_MENU_ICON_SPECS.map((s) => s.id));
+  if (tm.enabled) {
+    const allowed = new Set(tm.items);
     const ids = TRAY_MENU_ICON_SPECS.filter((s) => allowed.has(s.id)).map((s) => s.id);
     const menuDir = join('shared', 'tray', 'menu');
-    verifyIconSet(Resvg, menuDir, ids, tm.pngSize || 64, tm.includeContactSheet !== false && ids.length ? 1440 : 0);
-    for (const id of ids) verifyIco(join(menuDir, 'ico', `${id}.ico`), tm.icoSizes || [16, 24, 32, 48, 64], 'dib');
+    verifyIconSet(Resvg, menuDir, ids, tm.pngSize, tm.includeContactSheet && ids.length ? 1440 : 0);
+    for (const id of ids) verifyIco(join(menuDir, 'ico', `${id}.ico`), tm.icoSizes, 'dib');
   }
 
   const sc = r.social;
-  if (sc && sc.enabled !== false) {
-    const allowed = new Set(sc.items || SOCIAL_ICON_SPECS.map((s) => s.id));
+  if (sc.enabled) {
+    const allowed = new Set(sc.items);
     const ids = SOCIAL_ICON_SPECS.filter((s) => allowed.has(s.id)).map((s) => s.id);
-    verifyIconSet(Resvg, join('shared', 'social-media'), ids, sc.pngSize || 64, sc.includeContactSheet !== false && ids.length ? 1440 : 0);
+    verifyIconSet(Resvg, join('shared', 'social-media'), ids, sc.pngSize, sc.includeContactSheet && ids.length ? 1440 : 0);
   }
 
   const dc = r.discord;
-  if (dc && dc.enabled !== false) {
+  if (dc.enabled) {
     const groups = [
       ['animals', DISCORD_CRITTER_SPECS, dc.animals],
       ['robots', DISCORD_ROBOT_SPECS, dc.robots],
       ['monsters', DISCORD_MONSTER_SPECS, dc.monsters],
     ];
     for (const [subDir, catalog, groupCfg] of groups) {
-      if (groupCfg?.enabled === false) continue;
-      const allowed = new Set(groupCfg?.collections || catalog.map((s) => s.species));
+      if (!groupCfg.enabled) continue;
+      const allowed = new Set(groupCfg.collections);
       const ids = catalog.filter((s) => allowed.has(s.species)).map((s) => s.id);
-      const sheet = dc.includeContactSheet !== false && ids.length ? 1424 : 0;
-      verifyIconSet(Resvg, join('shared', 'discord', subDir), ids, dc.size || 512, sheet);
+      const sheet = dc.includeContactSheet && ids.length ? 1424 : 0;
+      verifyIconSet(Resvg, join('shared', 'discord', subDir), ids, dc.size, sheet);
     }
   }
 
   const rb = r.repoBanner;
-  if (!rb || rb.enabled !== false) {
+  if (rb.enabled) {
     const bannerSvg = join('shared', 'banners', 'github-social-preview.svg');
     verifySvg(bannerSvg, Resvg);
-    const [rbw] = rb?.size || r.banner?.socialSize || [1280, 640];
+    const [rbw] = rb.size;
     verifyPngFromSvg(join('shared', 'banners', 'github-social-preview.png'), bannerSvg, rbw);
   }
 }
 
 /** Microsoft Store Partner Center assets for one theme, when tokens.json enables them for it. */
 function verifyStore(Resvg, theme, msCfg) {
-  if (!msCfg || msCfg.enabled === false) return;
-  if (msCfg.themes && msCfg.themes !== 'all' && !(Array.isArray(msCfg.themes) && msCfg.themes.includes(theme.slug))) return;
+  if (!msCfg.enabled) return;
+  if (msCfg.themes !== 'all' && !msCfg.themes.includes(theme.slug)) return;
   const base = join('brands', theme.slug, 'microsoft-store');
-  const variants = msCfg.variants || ['clean', 'branded'];
-  const prefix = msCfg.filePrefix ?? 'Logo-';
+  const variants = msCfg.variants;
+  const prefix = msCfg.filePrefix;
   if (variants.includes('clean')) {
-    for (const sz of msCfg.squareSizes || []) verifyPng(join(base, 'clean', `${prefix}${sz}x${sz}.png`), sz, sz);
+    for (const sz of msCfg.squareSizes) verifyPng(join(base, 'clean', `${prefix}${sz}x${sz}.png`), sz, sz);
   }
   if (variants.includes('branded')) {
     verifySvg(join(base, 'svg', 'store-tile-square.svg'), Resvg);
-    for (const sz of msCfg.tileSizes || []) verifyPng(join(base, 'branded', `${prefix}${sz}x${sz}.png`), sz, sz);
+    for (const sz of msCfg.tileSizes) verifyPng(join(base, 'branded', `${prefix}${sz}x${sz}.png`), sz, sz);
   }
   for (const variant of variants) {
-    for (const sc of msCfg.scenes || []) {
+    for (const sc of msCfg.scenes) {
       const [w, h] = sc.size;
       verifySvg(join(base, 'svg', `${variant}-${w}x${h}.svg`), Resvg);
       verifyPng(join(base, variant, `${prefix}${w}x${h}.png`), w, h);
@@ -317,7 +317,7 @@ function verifyTheme(Resvg, theme, config) {
   const r = config.rendering;
   const out = r.outputs;
   const bn = r.banner;
-  const iconBase = config.meta.iconBaseName || 'sucrose';
+  const iconBase = config.meta.iconBaseName;
   const base = join('brands', theme.slug);
   const typo = r.typography;
   const expectedHorizontal = typo.horizontalSubtitle ? `${typo.wordmarkText} ${typo.horizontalSubtitle}` : typo.wordmarkText;
@@ -355,7 +355,7 @@ function verifyTheme(Resvg, theme, config) {
   for (const bFile of ['banner-social.svg', 'banner-hero.svg', 'banner-reddit-desktop.svg', 'banner-reddit-mobile.svg']) {
     const bRel = join(base, 'svg', bFile);
     verifySvg(bRel, Resvg, (svg, { height }) => {
-      if (bn.showSubtitle === false && bn.subtitle && svg.includes(bn.subtitle)) {
+      if (!bn.showSubtitle && bn.subtitle && svg.includes(bn.subtitle)) {
         errors.push(`Unexpected subtitle "${bn.subtitle}" in ${bRel}`);
       }
       if (bFile.includes('reddit')) {
@@ -370,11 +370,11 @@ function verifyTheme(Resvg, theme, config) {
     });
   }
   const bannerSizes = [
-    bn.socialSize || [1280, 640],
-    bn.heroSize || [1920, 1080],
+    bn.socialSize,
+    bn.heroSize,
   ].map(([w, h]) => [`banner-${w}x${h}.png`, w, h]);
-  for (const [w, h] of bn.redditDesktopSizes || [[1072, 128], [2144, 256]]) bannerSizes.push([`banner-reddit-desktop-${w}x${h}.png`, w, h]);
-  for (const [w, h] of bn.redditMobileSizes || [[1080, 128], [2160, 256]]) bannerSizes.push([`banner-reddit-mobile-${w}x${h}.png`, w, h]);
+  for (const [w, h] of bn.redditDesktopSizes) bannerSizes.push([`banner-reddit-desktop-${w}x${h}.png`, w, h]);
+  for (const [w, h] of bn.redditMobileSizes) bannerSizes.push([`banner-reddit-mobile-${w}x${h}.png`, w, h]);
   for (const [file, w, h] of bannerSizes) verifyPng(join(base, 'png', 'banners', file), w, h);
 
   const win = join(base, 'platforms', 'windows');
@@ -389,13 +389,13 @@ function verifyTheme(Resvg, theme, config) {
   assertFileExists(join(hicolor, 'scalable', 'apps', `${iconBase}.svg`));
   for (const sz of out.linuxHicolorSizes) verifyPng(join(hicolor, `${sz}x${sz}`, 'apps', `${iconBase}.png`), sz, sz);
 
-  const badges = r.badges || {};
-  const [bw, bh] = badges.size || [500, 148];
-  const badgePngW = badges.pngWidth || bw;
-  for (const [localeCode, localeData] of Object.entries(badges.locales || {})) {
-    for (const pid of Object.keys(badges.providers || {})) {
+  const badges = r.badges;
+  const [bw, bh] = badges.size;
+  const badgePngW = badges.pngWidth;
+  for (const [localeCode, localeData] of Object.entries(badges.locales)) {
+    for (const pid of Object.keys(badges.providers)) {
       if (!localeData?.[pid]) continue;
-      for (const mode of badges.modes || ['dark', 'light']) {
+      for (const mode of badges.modes) {
         const stem = `${pid}-${localeCode}-${mode}`;
         verifySvg(join(base, 'badges', 'svg', `${stem}.svg`), Resvg);
         verifyPng(join(base, 'badges', 'png', `${stem}.png`), badgePngW, (bh * badgePngW) / bw);
@@ -427,10 +427,10 @@ async function main() {
 
   for (const rootFile of ['index.html', 'README.md']) assertFileExists(rootFile);
   verifySvg('overview-9-themes.svg', Resvg);
-  verifyPngFromSvg('overview-9-themes.png', 'overview-9-themes.svg', (config.rendering.overview.columns || 3) * 480);
+  verifyPngFromSvg('overview-9-themes.png', 'overview-9-themes.svg', config.rendering.overview.columns * 480);
 
-  const defaultSlug = config.themes.some((t) => t.slug === config.meta.defaultTheme) ? config.meta.defaultTheme : config.themes[0].slug;
-  const defaultIco = join('brands', defaultSlug, 'platforms', 'windows', `${config.meta.iconBaseName || 'sucrose'}.ico`);
+  const defaultSlug = config.meta.defaultTheme;
+  const defaultIco = join('brands', defaultSlug, 'platforms', 'windows', `${config.meta.iconBaseName}.ico`);
   if (assertFileExists('favicon.ico') && existsSync(join(ROOT, defaultIco))) {
     if (!readFileSync(join(ROOT, 'favicon.ico')).equals(readFileSync(join(ROOT, defaultIco)))) {
       errors.push(`favicon.ico differs from ${defaultIco}`);

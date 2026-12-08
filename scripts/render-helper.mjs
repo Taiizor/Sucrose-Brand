@@ -97,6 +97,7 @@ export function outlineSvgText(svg) {
   if (!root) throw new Error('outlineSvgText: SVG root element not found');
   return svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (textEl) => {
     const label = decodeXml(textEl.replace(/<[^>]+>/g, ''));
+    if (!label.trim()) return '';
     if (textEl.includes('url(')) throw new Error(`outlineSvgText: paint servers are not supported on text "${label}"`);
     const mini = `${root}${textEl}</svg>`;
     assertGlyphCoverage(mini, `Outlined text "${label}"`);

@@ -67,7 +67,7 @@ export function buildKineticNotchArmPath(dOut = 198) {
  */
 export function buildMarkLayers(theme, uid, scale, markCfg) {
   const barLocal = buildKineticNotchArmPath(markCfg.dOut);
-  const rotOff = markCfg.rotationDeg || 0;
+  const rotOff = markCfg.rotationDeg;
   const rots = [0, 120, 240];
   let defs = '';
   let inner = '';
@@ -94,7 +94,7 @@ export function buildMarkLayers(theme, uid, scale, markCfg) {
   inner += `<g clip-path="url(#${uid}-c2)"><path d="${barLocal}" transform="rotate(${ang0})" fill="url(#${uid}-g0)"/></g>`;
 
   // Symmetric fold cast shadows & translucent overlap darkening across all 3 corners
-  const shadowOff = markCfg.castShadowOffset ?? 10;
+  const shadowOff = markCfg.castShadowOffset;
   for (let i = 0; i < 3; i++) {
     const next = (i + 1) % 3;
     const angNext = rots[next] + rotOff;
@@ -118,7 +118,7 @@ export function buildMarkLayers(theme, uid, scale, markCfg) {
 /** Builds a monochrome stencil SVG with configurable separation gaps across the woven folds. */
 export function buildMonoSvg(uid, fill, opacity, markCfg) {
   const barLocal = buildKineticNotchArmPath(markCfg.dOut);
-  const rotOff = markCfg.rotationDeg || 0;
+  const rotOff = markCfg.rotationDeg;
   const defs =
     `<mask id="${uid}-mo">` +
     `<rect x="-512" y="-512" width="1024" height="1024" fill="#000"/>` +
@@ -144,11 +144,11 @@ export function buildMonoSvg(uid, fill, opacity, markCfg) {
 /** Builds reusable vector layers (defs + group) for the squircle app icon container. */
 export function buildAppIconLayers(theme, uid, markCfg) {
   const tileLayers = buildMarkLayers(theme, `${uid}-mark`, markCfg.scale, markCfg);
-  const pad = markCfg.tilePadding ?? 32;
+  const pad = markCfg.tilePadding;
   const boxSize = 1024 - pad * 2;
   const rx = markCfg.tileRadius;
   const trimRx = Math.max(0, rx - 3);
-  const trimTop = markCfg.tileTrimOpacityTop ?? 0.24;
+  const trimTop = markCfg.tileTrimOpacityTop;
 
   const defs =
     lin(`${uid}-tbg`, 512, pad, 512, 1024 - pad, [
@@ -268,11 +268,11 @@ function buildSceneCanvas(theme, uid, width, height, mx, my, markSize, bn) {
       [1, theme.tileBg[1]],
     ]) +
     radial(`${uid}-glow-a`, mx, my, minD * 0.74, [
-      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [0, theme.core, bn.glowPrimaryOpacity],
       [1, theme.core, 0],
     ]) +
     radial(`${uid}-glow-b`, width - minD * 0.26, height * 0.72, minD * 0.68, [
-      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity],
       [1, theme.arms[2][0], 0],
     ]) +
     lin(`${uid}-bar`, barSpanStart, 0, barSpanEnd, 0, [
@@ -283,7 +283,7 @@ function buildSceneCanvas(theme, uid, width, height, mx, my, markSize, bn) {
 
   const strokeW = Math.max(0.8, minD * 0.0022);
   const rings = bn.showRings
-    ? `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+    ? `<g opacity="${f(bn.ringOpacity)}" fill="none" stroke="#FFFFFF">` +
       `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.66)}" stroke-width="${f(strokeW * 1.4)}"/>` +
       `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(markSize * 0.96)}" stroke-width="${f(strokeW)}" stroke-dasharray="${f(strokeW * 7)} ${f(strokeW * 9)}"/>` +
       `</g>`
@@ -326,7 +326,7 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering)
   const headlineLs = -3 * k;
   const family = rendering.typography.fontFamily;
   const headlineEstW = measureTextPx(bn.headline, headlineFs, { weight: 700, letterSpacing: headlineLs, family });
-  const showSubtitle = bn.showSubtitle !== false && Boolean(bn.subtitle);
+  const showSubtitle = bn.showSubtitle && Boolean(bn.subtitle);
   const subtitleFs = 38 * k;
   const subtitleLs = -0.4 * k;
   const subtitleEstW = showSubtitle
@@ -335,7 +335,7 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering)
   const taglineFs = 22 * k;
   const taglineEstW = bn.tagline ? measureTextPx(bn.tagline, taglineFs, { weight: 400, family }) : 0;
 
-  const platformLine = (bn.platforms || []).join(bn.platformSeparator ?? '  ·  ');
+  const platformLine = bn.platforms.join(bn.platformSeparator);
   const pillW = Math.max(240, Math.round(measureTextPx(platformLine, 18, { weight: 600, letterSpacing: 0.8, family }) + 44));
   const alignTargetW = showSubtitle ? Math.max(subtitleEstW, 240 * k) : Math.max(taglineEstW, 260 * k);
   const barW = Math.max(240 * k, Math.min(headlineEstW, Math.max(alignTargetW, includePill && platformLine ? pillW * k : 0)));
@@ -356,11 +356,11 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering)
       [1, theme.tileBg[1]],
     ]) +
     radial(`${uid}-glow-a`, markCx, height * 0.49, 460 * k, [
-      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [0, theme.core, bn.glowPrimaryOpacity],
       [1, theme.core, 0],
     ]) +
     radial(`${uid}-glow-b`, width - 220 * k, height * 0.65, 420 * k, [
-      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity],
       [1, theme.arms[2][0], 0],
     ]) +
     lin(`${uid}-bar`, barX, 0, barX + barW, 0, [
@@ -371,13 +371,13 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering)
     layers.defs;
 
   const rings = bn.showRings
-    ? `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+    ? `<g opacity="${f(bn.ringOpacity)}" fill="none" stroke="#FFFFFF">` +
       `<circle cx="${f(markCx)}" cy="${f(height * 0.5)}" r="${f(218 * k)}" stroke-width="${f(1.5 * k)}"/>` +
       `<circle cx="${f(markCx)}" cy="${f(height * 0.5)}" r="${f(304 * k)}" stroke-width="${f(1 * k)}" stroke-dasharray="${f(8 * k)} ${f(10 * k)}"/>` +
       `</g>`
     : '';
 
-  const pillTextCol = bn.pillTextColor || '#E2E8F0';
+  const pillTextCol = bn.pillTextColor;
   const renderedPillW = Math.max(pillW * k, barW);
 
   const headlineY = height * (showSubtitle ? 0.41 : 0.44);
@@ -441,11 +441,10 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
   const isDesktop = variant === 'desktop';
   const k = height / 128;
 
-  const headline = bn.headline || 'Sucrose';
-  const subtitle = bn.showSubtitle !== false ? bn.subtitle || '' : '';
-  const tagline = bn.tagline || '';
-  const sep = bn.platformSeparator ?? '  ·  ';
-  const platformLine = (bn.platforms || []).join(sep);
+  const headline = bn.headline;
+  const subtitle = bn.showSubtitle ? bn.subtitle : '';
+  const tagline = bn.tagline;
+  const platformLine = bn.platforms.join(bn.platformSeparator);
 
   const defs =
     lin(`${uid}-bg`, 0, 0, width, height, [
@@ -460,11 +459,11 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
       [1, theme.arms[2][0], 0],
     ]) +
     radial(`${uid}-glow-c`, width * 0.42, height * 0.5, 290 * k, [
-      [0, theme.core, bn.glowPrimaryOpacity ?? 0.24],
+      [0, theme.core, bn.glowPrimaryOpacity],
       [1, theme.core, 0],
     ]) +
     radial(`${uid}-glow-r`, width * 0.65, height * 0.52, 260 * k, [
-      [0, theme.arms[2][0], bn.glowSecondaryOpacity ?? 0.12],
+      [0, theme.arms[2][0], bn.glowSecondaryOpacity],
       [1, theme.arms[2][0], 0],
     ]) +
     layers.defs;
@@ -496,7 +495,7 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
   const hasMid = midW > 0;
   const divGap = (isDesktop ? 20 : 18) * k;
 
-  const showThemeCard = isDesktop && bn.showThemeLabel !== false;
+  const showThemeCard = isDesktop && bn.showThemeLabel;
   const themeLabel = `0${theme.index} · ${theme.name}`;
   const themeLabelFs = 12 * k;
   const themeCardW = showThemeCard
@@ -526,7 +525,7 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
 
   if (bn.showRings) {
     lockupSvg +=
-      `<g opacity="${f(bn.ringOpacity ?? 0.07)}" fill="none" stroke="#FFFFFF">` +
+      `<g opacity="${f(bn.ringOpacity)}" fill="none" stroke="#FFFFFF">` +
       `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(40 * k)}" stroke-width="${f(1.2 * k)}"/>` +
       `<circle cx="${f(markCx)}" cy="${f(markCy)}" r="${f(55 * k)}" stroke-width="${f(0.9 * k)}" stroke-dasharray="${f(4.5 * k)} ${f(5.5 * k)}"/>` +
       `</g>`;
@@ -546,7 +545,7 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
   if (hasMid) {
     const divX = cursorX + divGap;
     const rx0 = divX + divGap;
-    const pillCol = bn.pillTextColor || '#E2E8F0';
+    const pillCol = bn.pillTextColor;
     const alignedPillW = Math.max(pillW, tagW);
     const pillH = (isDesktop ? 28 : 29) * k;
     lockupSvg += `<line x1="${f(divX)}" y1="${f(29 * k)}" x2="${f(divX)}" y2="${f(99 * k)}" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="${f(1.2 * k)}"/>`;
@@ -607,10 +606,10 @@ export function buildBrandSvgs(theme, rendering) {
   const tile = buildAppIconLayers(theme, `${uid}-tile`, markCfg);
   const appIcon = wrapSvg(1024, 1024, '0 0 1024 1024', tile.group, tile.defs);
 
-  const [sw, sh] = rendering.banner.socialSize || [1280, 640];
-  const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
-  const [rdw, rdh] = (rendering.banner.redditDesktopSizes && rendering.banner.redditDesktopSizes[0]) || [1072, 128];
-  const [rmw, rmh] = (rendering.banner.redditMobileSizes && rendering.banner.redditMobileSizes[0]) || [1080, 128];
+  const [sw, sh] = rendering.banner.socialSize;
+  const [hw, hh] = rendering.banner.heroSize;
+  const [rdw, rdh] = rendering.banner.redditDesktopSizes[0];
+  const [rmw, rmh] = rendering.banner.redditMobileSizes[0];
 
   return {
     mark,
@@ -633,7 +632,7 @@ export function buildBrandSvgs(theme, rendering) {
 export function buildOverviewSvg(themes, rendering) {
   const ov = rendering.overview;
   const markCfg = rendering.mark;
-  const cols = ov.columns || 3;
+  const cols = ov.columns;
   const cellW = 480;
   const cellH = 384;
   const showHeader = ov.showHeader === true;
@@ -643,10 +642,10 @@ export function buildOverviewSvg(themes, rendering) {
   const fontAttr = escapeXml(rendering.typography.fontFamily);
 
   let defs = '';
-  let body = `<rect width="${width}" height="${height}" fill="${ov.canvasBg || '#090C14'}"/>`;
+  let body = `<rect width="${width}" height="${height}" fill="${ov.canvasBg}"/>`;
   if (showHeader) {
     body +=
-      `<rect x="0" y="0" width="${width}" height="${topY}" fill="${ov.headerBg || '#0D111C'}"/>` +
+      `<rect x="0" y="0" width="${width}" height="${topY}" fill="${ov.headerBg}"/>` +
       `<rect x="0" y="${topY - 1}" width="${width}" height="1" fill="#1E293B"/>` +
       `<text x="40" y="48" font-family="${fontAttr}" font-size="26" font-weight="700" fill="#F8FAFC">${escapeXml(ov.headerTitle)}</text>` +
       `<text x="40" y="80" font-family="${fontAttr}" font-size="15" font-weight="500" fill="#94A3B8">${escapeXml(ov.headerSubtitle)}</text>`;
@@ -778,19 +777,19 @@ function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCf
 export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, entry, mode }, rendering) {
   const bCfg = rendering.badges;
   const markCfg = rendering.mark;
-  const [W, H] = bCfg.size || [500, 148];
+  const [W, H] = bCfg.size;
   const k = Math.min(W / 500, H / 148);
-  const rx = (bCfg.radius ?? 22) * k;
+  const rx = bCfg.radius * k;
   const dark = mode === 'dark';
   const uid = `b-${theme.id}-${providerId}-${locale}-${mode}`;
-  const family = bCfg.fontFamily || rendering.typography.fontFamily;
+  const family = bCfg.fontFamily;
   const fontAttr = escapeXml(family);
 
   const bgStops = dark ? theme.tileBg : ['#FFFFFF', '#F3F6FB'];
   const ink = dark ? '#F8FAFC' : '#0F172A';
   const subInk = dark ? '#CBD5E1' : '#475569';
-  const borderOp = dark ? bCfg.borderOpacity ?? 0.72 : Math.min(1, (bCfg.borderOpacity ?? 0.72) + 0.12);
-  const glowOp = dark ? bCfg.glowOpacity ?? 0.22 : (bCfg.glowOpacity ?? 0.22) * 0.55;
+  const borderOp = dark ? bCfg.borderOpacity : Math.min(1, bCfg.borderOpacity + 0.12);
+  const glowOp = dark ? bCfg.glowOpacity : bCfg.glowOpacity * 0.55;
 
   const iconCx = 62 * k;
   const iconCy = H * 0.5;
@@ -839,8 +838,8 @@ export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, ent
 
   const textX = (bCfg.showAccentBar ? 132 : 114) * k;
   const maxTextW = (bCfg.showSucroseMark ? W - 102 * k : W - 26 * k) - textX;
-  const titleStr = entry.title || providerCfg.defaultTitle || '';
-  const capStr = entry.caption || '';
+  const titleStr = entry.title;
+  const capStr = entry.caption;
 
   let textSvg = '';
   if (entry.titleFirst) {
@@ -936,7 +935,7 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
     const tx = width * 0.425;
     const maxW = width * 0.50;
     const hFs = fitFontSize(bn.headline, height * 0.28, maxW, 24, { weight: 700, letterSpacing: -width * 0.003, family });
-    const sFs = fitFontSize(bn.subtitle || '', height * 0.095, maxW, 12, { weight: 600, family });
+    const sFs = fitFontSize(bn.subtitle, height * 0.095, maxW, 12, { weight: 600, family });
     textBody =
       `<text x="${f(tx)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
       (bn.subtitle
@@ -949,8 +948,8 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
     const cx = width * 0.5;
     const maxW = width * 0.82;
     const hFs = fitFontSize(bn.headline, width * 0.145, maxW, width * 0.08, { weight: 700, letterSpacing: -width * 0.004, family });
-    const sFs = fitFontSize(bn.subtitle || '', width * 0.052, maxW, width * 0.032, { weight: 600, family });
-    const tFs = fitFontSize(bn.tagline || '', width * 0.036, maxW, width * 0.022, { weight: 400, family });
+    const sFs = fitFontSize(bn.subtitle, width * 0.052, maxW, width * 0.032, { weight: 600, family });
+    const tFs = fitFontSize(bn.tagline, width * 0.036, maxW, width * 0.022, { weight: 400, family });
     const barW = width * 0.24;
     const barH = Math.max(3.5, width * 0.005);
     textBody =
@@ -968,8 +967,8 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
     const cx = width * 0.5;
     const maxW = width * 0.84;
     const hFs = fitFontSize(bn.headline, width * 0.118, maxW, width * 0.07, { weight: 700, letterSpacing: -width * 0.003, family });
-    const sFs = fitFontSize(bn.subtitle || '', width * 0.038, maxW, width * 0.024, { weight: 600, family });
-    const tFs = fitFontSize(bn.tagline || '', width * 0.026, maxW, width * 0.016, { weight: 400, family });
+    const sFs = fitFontSize(bn.subtitle, width * 0.038, maxW, width * 0.024, { weight: 600, family });
+    const tFs = fitFontSize(bn.tagline, width * 0.026, maxW, width * 0.016, { weight: 400, family });
     const barW = width * 0.22;
     textBody =
       `<text x="${f(cx)}" y="${f(height * 0.685)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
@@ -996,11 +995,12 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   const rb = rendering.repoBanner;
   const markCfg = rendering.mark;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
-  const [W, H] = rb.size || rendering.banner?.socialSize || [1280, 640];
+  const [W, H] = rb.size;
   const uid = 'repo-sp';
 
-  const defaultSlug = meta.defaultTheme || themes[0]?.slug;
-  const heroTheme = themes.find((t) => t.slug === defaultSlug) || themes[0];
+  // tokens.json validation guarantees meta.defaultTheme names an existing theme.
+  const defaultSlug = meta.defaultTheme;
+  const heroTheme = themes.find((t) => t.slug === defaultSlug);
   const c0 = heroTheme.arms[0][0];
   const c1 = heroTheme.arms[1][0];
   const c2 = heroTheme.arms[2][0];
@@ -1010,9 +1010,9 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
 
   let defs =
     lin(`${uid}-bg`, 0, 0, W, H, [
-      [0, rb.canvasStartColor || '#0D1426'],
-      [0.55, rb.canvasMidColor || '#090E1C'],
-      [1, rb.canvasEndColor || '#050811'],
+      [0, rb.canvasStartColor],
+      [0.55, rb.canvasMidColor],
+      [1, rb.canvasEndColor],
     ]) +
     radial(`${uid}-glow-l`, 210, 220, 460, [
       [0, c0, 0.2],
@@ -1028,8 +1028,8 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
       [1, c2],
     ]) +
     lin(`${uid}-card-bg`, 696, 84, 1196, 556, [
-      [0, rb.cardStartColor || '#141D34'],
-      [1, rb.cardEndColor || '#0B1120'],
+      [0, rb.cardStartColor],
+      [1, rb.cardEndColor],
     ]) +
     lin(`${uid}-card-rim`, 696, 84, 1196, 556, [
       [0, c0],
@@ -1039,8 +1039,8 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
     heroLayers.defs;
 
   let gridLines = '';
-  if (rb.showGrid !== false) {
-    gridLines = `<g opacity="${f(rb.gridOpacity ?? 0.055)}" stroke="#94A3B8" stroke-width="1">`;
+  if (rb.showGrid) {
+    gridLines = `<g opacity="${f(rb.gridOpacity)}" stroke="#94A3B8" stroke-width="1">`;
     for (let gx = 64; gx < W; gx += 64) {
       gridLines += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
     }
@@ -1057,24 +1057,24 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   const heroTx = heroMx - CX * heroScale;
   const heroTy = heroMy - CY * heroScale;
   const rings =
-    rb.showRings !== false
+    rb.showRings
       ? `<g opacity="0.16" fill="none" stroke="${c0}">` +
         `<circle cx="${heroMx}" cy="${heroMy}" r="74" stroke-width="1.25"/>` +
         `<circle cx="${heroMx}" cy="${heroMy}" r="94" stroke-width="1" stroke-dasharray="5 7"/>` +
         `</g>`
       : '';
 
-  const titleText = rb.title || meta.brandName || 'Sucrose';
-  const subtitleText = rb.subtitle || '';
+  const titleText = rb.title;
+  const subtitleText = rb.subtitle;
   const lockup =
     rings +
     `<g transform="translate(${f(heroTx)} ${f(heroTy)}) scale(${f(heroScale)})">${heroLayers.group}</g>` +
-    `<text x="234" y="238" font-family="${fontAttr}" font-size="78" font-weight="800" letter-spacing="-2.8" fill="${rb.headlineColor || '#F8FAFC'}">${escapeXml(titleText)}</text>` +
+    `<text x="234" y="238" font-family="${fontAttr}" font-size="78" font-weight="800" letter-spacing="-2.8" fill="${rb.headlineColor}">${escapeXml(titleText)}</text>` +
     (subtitleText
-      ? `<text x="236" y="278" font-family="${fontAttr}" font-size="27" font-weight="600" letter-spacing="-0.3" fill="${rb.subtitleColor || '#CBD5E1'}">${escapeXml(subtitleText)}</text>`
+      ? `<text x="236" y="278" font-family="${fontAttr}" font-size="27" font-weight="600" letter-spacing="-0.3" fill="${rb.subtitleColor}">${escapeXml(subtitleText)}</text>`
       : '');
 
-  const repoText = rb.repository || 'Taiizor/Sucrose-Brand';
+  const repoText = rb.repository;
   const family = rendering.typography.fontFamily;
   const pillW = Math.max(220, Math.round(measureTextPx(repoText, 15, { weight: 700, letterSpacing: 0.4, family }) + 64));
   const pill =
@@ -1082,19 +1082,19 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
     `<circle cx="102" cy="108" r="5" fill="${c0}"/>` +
     `<text x="118" y="113" font-family="${fontAttr}" font-size="15" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">${escapeXml(repoText)}</text>`;
 
-  const headlineLine = rb.headline || '';
-  const taglineLine = rb.tagline || '';
+  const headlineLine = rb.headline;
+  const taglineLine = rb.tagline;
   const introCopy =
     `<rect x="80" y="330" width="272" height="5" rx="2.5" fill="url(#${uid}-bar)"/>` +
     (headlineLine
-      ? `<text x="80" y="378" font-family="${fontAttr}" font-size="21" font-weight="600" fill="${rb.subtitleColor || '#CBD5E1'}">${escapeXml(headlineLine)}</text>`
+      ? `<text x="80" y="378" font-family="${fontAttr}" font-size="21" font-weight="600" fill="${rb.subtitleColor}">${escapeXml(headlineLine)}</text>`
       : '') +
     (taglineLine
-      ? `<text x="80" y="410" font-family="${fontAttr}" font-size="17" font-weight="400" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(taglineLine)}</text>`
+      ? `<text x="80" y="410" font-family="${fontAttr}" font-size="17" font-weight="400" fill="${rb.taglineColor}">${escapeXml(taglineLine)}</text>`
       : '');
 
-  const chipPalette = [c0, c1, c2, heroTheme.core || '#38BDF8'];
-  const chips = (rb.chips || []).map((label, idx) => ({
+  const chipPalette = [c0, c1, c2, heroTheme.core];
+  const chips = rb.chips.map((label, idx) => ({
     label,
     dot: chipPalette[idx % chipPalette.length],
   }));
@@ -1113,9 +1113,9 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   const cy0 = 84;
   const cw = 500;
   const ch = 472;
-  const defBadgeText = `${defCode} ${rb.defaultBadgeSuffix || 'DEFAULT'}`.trim();
+  const defBadgeText = `${defCode} ${rb.defaultBadgeSuffix}`.trim();
   const defBadgeSvg =
-    rb.showDefaultBadge !== false
+    rb.showDefaultBadge
       ? `<rect x="${cx0 + 382}" y="${cy0 + 15}" width="94" height="26" rx="13" fill="${c0}" fill-opacity="0.14" stroke="${c0}" stroke-opacity="0.45" stroke-width="1"/>` +
         `<text x="${cx0 + 429}" y="${cy0 + 32}" text-anchor="middle" font-family="${fontAttr}" font-size="11.5" font-weight="700" fill="${c0}">${escapeXml(defBadgeText)}</text>`
       : '';
@@ -1124,7 +1124,7 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
     `<circle cx="${cx0 + 28}" cy="${cy0 + 28}" r="5" fill="${c0}"/>` +
     `<circle cx="${cx0 + 46}" cy="${cy0 + 28}" r="5" fill="${c1}"/>` +
     `<circle cx="${cx0 + 64}" cy="${cy0 + 28}" r="5" fill="${c2}"/>` +
-    `<text x="${cx0 + 84}" y="${cy0 + 33}" font-family="${fontAttr}" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(rb.matrixHeader || 'themes[0..8] · Kinetic Notch Matrix')}</text>` +
+    `<text x="${cx0 + 84}" y="${cy0 + 33}" font-family="${fontAttr}" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="${rb.taglineColor}">${escapeXml(rb.matrixHeader)}</text>` +
     defBadgeSvg +
     `<line x1="${cx0 + 22}" y1="${cy0 + 54}" x2="${cx0 + cw - 22}" y2="${cy0 + 54}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>`;
 
@@ -1160,7 +1160,7 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   });
 
   if (rb.formatsLabel) {
-    cardSvg += `<text x="${cx0 + cw * 0.5}" y="${cy0 + 444}" text-anchor="middle" font-family="${fontAttr}" font-size="13" font-weight="600" letter-spacing="1.1" fill="${rb.taglineColor || '#94A3B8'}">${escapeXml(rb.formatsLabel)}</text>`;
+    cardSvg += `<text x="${cx0 + cw * 0.5}" y="${cy0 + 444}" text-anchor="middle" font-family="${fontAttr}" font-size="13" font-weight="600" letter-spacing="1.1" fill="${rb.taglineColor}">${escapeXml(rb.formatsLabel)}</text>`;
   }
 
   const body =

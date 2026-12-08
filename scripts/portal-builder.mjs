@@ -19,19 +19,19 @@ function escapeHtml(str) {
 export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, monoSvgs }) {
   const safeJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
   const pCfg = rendering.portal;
-  const defaultSlug = themes.some((t) => t.slug === meta.defaultTheme) ? meta.defaultTheme : themes[0].slug;
-  const iconBase = meta.iconBaseName || 'sucrose';
-  const [sw, sh] = rendering.banner.socialSize || [1280, 640];
-  const [hw, hh] = rendering.banner.heroSize || [1920, 1080];
-  const redditDesktopSizes = rendering.banner.redditDesktopSizes || [[1072, 128], [2144, 256]];
-  const redditMobileSizes = rendering.banner.redditMobileSizes || [[1080, 128], [2160, 256]];
-  const [rdw, rdh] = redditDesktopSizes[0] || [1072, 128];
-  const [rmw, rmh] = redditMobileSizes[0] || [1080, 128];
-  const badgesCfg = rendering.badges || {};
-  const badgeLocales = Object.entries(badgesCfg.locales || {}).map(([code, data]) => ({
+  const defaultSlug = meta.defaultTheme;
+  const iconBase = meta.iconBaseName;
+  const [sw, sh] = rendering.banner.socialSize;
+  const [hw, hh] = rendering.banner.heroSize;
+  const redditDesktopSizes = rendering.banner.redditDesktopSizes;
+  const redditMobileSizes = rendering.banner.redditMobileSizes;
+  const [rdw, rdh] = redditDesktopSizes[0];
+  const [rmw, rmh] = redditMobileSizes[0];
+  const badgesCfg = rendering.badges;
+  const badgeLocales = Object.entries(badgesCfg.locales).map(([code, data]) => ({
     code,
     label: data.label,
-    providers: Object.keys(badgesCfg.providers || {}).filter((pid) => Boolean(data[pid])),
+    providers: Object.keys(badgesCfg.providers).filter((pid) => Boolean(data[pid])),
   }));
   const defaultMode = pCfg.defaultColorMode === 'dark' ? 'dark' : pCfg.defaultColorMode === 'light' ? 'light' : 'light dark';
   const wmMetrics = getHorizontalWordmarkMetrics(rendering.typography);
@@ -39,9 +39,9 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   const wmDisplayW = wmMetrics.hasLongTitle ? 576 : 360;
   const wmDisplayH = Math.round(wmDisplayW * wmAspect);
 
-  const tmCfg = rendering.trayMenu || {};
-  const allowedTray = new Set(tmCfg.items || TRAY_MENU_ICON_SPECS.map((s) => s.id));
-  const trayMenuItems = tmCfg.enabled === false ? [] : TRAY_MENU_ICON_SPECS.filter((s) => allowedTray.has(s.id));
+  const tmCfg = rendering.trayMenu;
+  const allowedTray = new Set(tmCfg.items);
+  const trayMenuItems = !tmCfg.enabled ? [] : TRAY_MENU_ICON_SPECS.filter((s) => allowedTray.has(s.id));
   const trayMenuCardsHtml = trayMenuItems
     .map(
       (item) => `
@@ -84,9 +84,9 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   </section>`
     : '';
 
-  const scCfg = rendering.social || {};
-  const allowedSocial = new Set(scCfg.items || SOCIAL_ICON_SPECS.map((s) => s.id));
-  const socialItems = scCfg.enabled === false ? [] : SOCIAL_ICON_SPECS.filter((s) => allowedSocial.has(s.id));
+  const scCfg = rendering.social;
+  const allowedSocial = new Set(scCfg.items);
+  const socialItems = !scCfg.enabled ? [] : SOCIAL_ICON_SPECS.filter((s) => allowedSocial.has(s.id));
   const socialCardsHtml = socialItems
     .map(
       (item) => `
@@ -128,10 +128,10 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
   </section>`
     : '';
 
-  const dcCfg = rendering.discord || {};
+  const dcCfg = rendering.discord;
   const filterDiscord = (catalog, grpCfg) => {
-    if (dcCfg.enabled === false || grpCfg?.enabled === false) return [];
-    const allowed = new Set(grpCfg?.collections || catalog.map((s) => s.species));
+    if (!dcCfg.enabled || !grpCfg.enabled) return [];
+    const allowed = new Set(grpCfg.collections);
     return catalog.filter((s) => allowed.has(s.species));
   };
   const discordAnimals = filterDiscord(DISCORD_CRITTER_SPECS, dcCfg.animals);
@@ -190,13 +190,13 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     portalConfig: {
       defaultSlug,
       iconBase,
-      cssVarPrefix: pCfg.cssVarPrefix || 'sucrose',
+      cssVarPrefix: pCfg.cssVarPrefix,
       bannerSocialName: `banner-${sw}x${sh}.png`,
       bannerHeroName: `banner-${hw}x${hh}.png`,
       redditDesktopNames: redditDesktopSizes.map(([w, h]) => `banner-reddit-desktop-${w}x${h}.png`),
       redditMobileNames: redditMobileSizes.map(([w, h]) => `banner-reddit-mobile-${w}x${h}.png`),
       badgeLocales,
-      badgeModes: badgesCfg.modes || ['dark', 'light'],
+      badgeModes: badgesCfg.modes,
     },
     themes,
     svgs: svgsBySlug,
@@ -555,8 +555,8 @@ try {
     gap: 1rem;
   }
 
-  .stage-light { background: ${pCfg.lightStageBg || '#f4f6fa'}; color: #0f172a; }
-  .stage-dark { background: ${pCfg.darkStageBg || '#0d111a'}; color: #f8fafc; border-color: #232c42; }
+  .stage-light { background: ${pCfg.lightStageBg}; color: #0f172a; }
+  .stage-dark { background: ${pCfg.darkStageBg}; color: #f8fafc; border-color: #232c42; }
 
   .stage-title {
     font-size: 0.78rem;
@@ -1190,9 +1190,9 @@ try {
     <div class="section-head">
       <div>
         <h2 id="shared-title">Shared Monochrome, Repo Banner &amp; Tray Assets</h2>
-        <p>Color-neutral templates${rendering.repoBanner?.enabled !== false ? ', repository social card,' : ''} and paused indicators — <code>shared/</code></p>
+        <p>Color-neutral templates${rendering.repoBanner.enabled ? ', repository social card,' : ''} and paused indicators — <code>shared/</code></p>
       </div>${
-        rendering.repoBanner?.enabled !== false
+        rendering.repoBanner.enabled
           ? `
       <div class="controls">
         <a class="btn" href="shared/banners/github-social-preview.svg" download="sucrose-brand-social-preview.svg">Repo Banner SVG</a>
@@ -1201,10 +1201,10 @@ try {
           : ''
       }
     </div>${
-      rendering.repoBanner?.enabled !== false
+      rendering.repoBanner.enabled
         ? `
     <div class="banner-card" style="margin-block-end: 1.25rem;">
-      <img src="shared/banners/github-social-preview.png" alt="${escapeHtml(rendering.repoBanner?.repository || 'Taiizor/Sucrose-Brand')} GitHub Social Preview" width="${(rendering.repoBanner?.size || [sw, sh])[0]}" height="${(rendering.repoBanner?.size || [sw, sh])[1]}" loading="lazy">
+      <img src="shared/banners/github-social-preview.png" alt="${escapeHtml(rendering.repoBanner.repository)} GitHub Social Preview" width="${rendering.repoBanner.size[0]}" height="${rendering.repoBanner.size[1]}" loading="lazy">
     </div>`
         : ''
     }

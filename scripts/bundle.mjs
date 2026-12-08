@@ -154,7 +154,7 @@ function writeBundle(filename, targets) {
 
 function main() {
   const config = loadTokensConfig(ROOT);
-  const version = config.meta.version || '1.0.0';
+  const version = config.meta.version;
   const themeArg = process.argv.find((a) => a.startsWith('--theme='));
   const targetSlug = themeArg ? themeArg.slice('--theme='.length) : null;
   const themes = targetSlug ? config.themes.filter((t) => t.slug === targetSlug) : config.themes;
