@@ -193,9 +193,10 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     : '';
 
   const sectionNavLinks = [
-    ['explorer', 'Theme Explorer'],
+    ['explorer', 'Explorer'],
     ['all-themes', 'All Themes'],
-    ['shared', 'Shared Assets'],
+    ['usage', 'Usage'],
+    ['shared', 'Shared'],
     trayMenuItems.length ? ['tray-menu', 'Tray Menu'] : null,
     socialItems.length ? ['social', 'Social Icons'] : null,
     defaultDiscordCat ? ['discord', 'Discord'] : null,
@@ -203,6 +204,105 @@ export function buildBrandPortalHtml({ meta, rendering, themes, svgsBySlug, mono
     .filter(Boolean)
     .map(([id, label]) => `<a href="#${id}">${label}</a>`)
     .join('');
+
+  const defaultTheme = themes.find((t) => t.slug === defaultSlug);
+  const repoUrl = `https://github.com/${rendering.repoBanner.repository}`;
+  const markSrc = `brands/${defaultSlug}/svg/mark.svg`;
+  const armVars = defaultTheme.arms.map((arm, i) => `--a${i + 1}:${arm[0]}`).join(';');
+  const iconSvg = (paths) =>
+    `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  const downloadIcon = iconSvg('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>');
+  const githubIcon =
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const crossIcon = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+
+  const heroStats = [
+    [themes.length, 'Color themes'],
+    [meta.platforms.length, 'Platforms'],
+    [trayMenuItems.length + socialItems.length, 'Tray &amp; social icons'],
+    [totalDiscordCount, 'Discord assets'],
+  ]
+    .filter(([count]) => count > 0)
+    .map(([count, label]) => `<li><strong>${count}</strong>${label}</li>`)
+    .join('');
+
+  const usageCfg = pCfg.usage;
+  const clearSpacePct = Math.round(usageCfg.clearSpaceRatio * 100);
+  const minLockupH = Math.round(usageCfg.minLockupWidthPx * wmAspect);
+  const dontItems = [
+    ['stretch', 'Stretch or squash it'],
+    ['rotate', 'Rotate it'],
+    ['recolor', 'Recolor it outside the themes'],
+    ['effects', 'Add shadows, glows, or outlines'],
+    ['opacity', 'Fade it or lower its opacity'],
+    ['busy', 'Put it on a busy background'],
+  ];
+  const dontCardsHtml = dontItems
+    .map(
+      ([id, label]) => `
+      <li>
+        <div class="dont-stage dont-${id}${id === 'busy' ? ' busy-bg' : ''}">
+          <img data-theme-mark src="${markSrc}" alt="" width="72" height="72" loading="lazy">
+        </div>
+        <span>${label}</span>
+      </li>`
+    )
+    .join('');
+  const usageHtml = `
+  <section id="usage" aria-labelledby="usage-title" style="${armVars}">
+    <div class="section-head">
+      <div>
+        <h2 id="usage-title">Usage Guidelines</h2>
+        <p>Rules that keep the ${escapeHtml(meta.emblemName)} mark recognizable in every theme</p>
+      </div>
+    </div>
+    <div class="usage-grid">
+      <figure class="usage-card">
+        <div class="usage-stage">
+          <div class="cs-zone">
+            <img data-theme-mark src="${markSrc}" alt="Mark inside its clear-space boundary" width="150" height="150" loading="lazy">
+            <span class="cs-x cs-x--top" aria-hidden="true">x</span>
+            <span class="cs-x cs-x--left" aria-hidden="true">x</span>
+          </div>
+        </div>
+        <figcaption>
+          <strong>Clear space</strong>
+          <span>Keep at least x = ${clearSpacePct}% of the mark's width free on every side. <code>mark.svg</code> already includes this space, so don't crop it.</span>
+        </figcaption>
+      </figure>
+      <figure class="usage-card">
+        <div class="usage-stage usage-minsize stage-light">
+          <div class="min-item">
+            <img data-theme-mark src="${markSrc}" alt="Mark at ${usageCfg.minMarkPx} px" width="${usageCfg.minMarkPx}" height="${usageCfg.minMarkPx}" loading="lazy">
+            <span>${usageCfg.minMarkPx} px</span>
+          </div>
+          <div class="min-item">
+            <img data-theme-wordmark="light" src="brands/${defaultSlug}/svg/wordmark-horizontal-light.svg" alt="Horizontal lockup at ${usageCfg.minLockupWidthPx} px wide" width="${usageCfg.minLockupWidthPx}" height="${minLockupH}" loading="lazy">
+            <span>${usageCfg.minLockupWidthPx} px</span>
+          </div>
+        </div>
+        <figcaption>
+          <strong>Minimum size</strong>
+          <span>Don't show the mark below ${usageCfg.minMarkPx} px or the horizontal lockup narrower than ${usageCfg.minLockupWidthPx} px. At smaller sizes, use the mark alone.</span>
+        </figcaption>
+      </figure>
+      <figure class="usage-card">
+        <div class="usage-stage usage-bg">
+          <div class="stage-light"><img data-theme-mark src="${markSrc}" alt="Color mark on a light surface" width="64" height="64" loading="lazy"></div>
+          <div class="stage-dark"><img data-theme-mark src="${markSrc}" alt="Color mark on a dark surface" width="64" height="64" loading="lazy"></div>
+          <div class="busy-bg"><img src="shared/svg/mark-mono-light.svg" alt="Monochrome mark on a busy background" width="64" height="64" loading="lazy"></div>
+        </div>
+        <figcaption>
+          <strong>Backgrounds</strong>
+          <span>Use the color mark on plain light or dark surfaces. On photos and busy backgrounds, switch to the monochrome mark.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <h3 class="dont-title"><span class="dont-icon">${crossIcon}</span>Don't</h3>
+    <ul class="dont-grid">
+      ${dontCardsHtml}
+    </ul>
+  </section>`;
 
   const payload = {
     meta,
@@ -326,6 +426,21 @@ try {
     --success: light-dark(#15803d, #4ade80);
     --danger: light-dark(#b91c1c, #f87171);
 
+    /* One type scale and one corner-radius scale for the whole portal. */
+    --fs-2xs: 0.75rem;
+    --fs-xs: 0.8125rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2rem;
+    --fs-display: clamp(2.5rem, 6vw, 4rem);
+    --r-xs: 4px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-pill: 999px;
+
     color-scheme: light dark;
     scrollbar-color: light-dark(#94a3b8, #334155) light-dark(#e2e8f0, #0f172a);
     accent-color: var(--accent);
@@ -416,33 +531,162 @@ try {
     min-inline-size: 0;
   }
 
-  .topbar {
+  .site-bar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: "brand downloads toggle";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav actions";
     align-items: center;
-    gap: 1rem 0.65rem;
-    padding-block-end: 1.25rem;
+    gap: 0.75rem 1.5rem;
+    padding-block-end: 1rem;
     border-block-end: 1px solid var(--border);
   }
 
-  .brand-head {
+  .site-brand {
     grid-area: brand;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.6rem;
+    color: var(--text);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .brand-head h1 {
-    margin: 0;
-    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-    letter-spacing: -0.025em;
+  .site-brand-sub { color: var(--muted); font-weight: 600; }
+
+  .site-nav {
+    grid-area: nav;
+    display: flex;
+    gap: 0.15rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .brand-head p {
-    margin: 0.15rem 0 0;
+  .site-nav a {
+    flex: none;
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--r-sm);
     color: var(--muted);
-    font-size: 0.94rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover { color: var(--text); background: var(--surface-alt); }
+
+  .site-actions {
+    grid-area: actions;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 2rem 3rem;
+    padding-block: clamp(1rem, 4vw, 3rem) clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .hero-title {
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--fs-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-title .brand-title-main {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+
+  .hero-title .brand-title-sep { display: none; }
+
+  .hero-lead {
+    margin: 1.1rem 0 0;
+    max-inline-size: 36rem;
+    color: var(--muted);
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 2rem 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .hero-stats li {
+    display: grid;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  .hero-stats strong {
+    color: var(--text);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-art {
+    position: relative;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 400px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--glow) 30%, transparent), transparent 68%);
+  }
+
+  .hero-art::before,
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent);
+  }
+
+  .hero-art::before { inset: 13%; }
+  .hero-art::after { inset: 0; border-style: dashed; opacity: 0.55; }
+
+  .hero-art img {
+    position: relative;
+    inline-size: 64%;
+    block-size: auto;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   .controls {
@@ -460,12 +704,12 @@ try {
     min-inline-size: 24px;
     min-block-size: 36px;
     padding: 0.45rem 0.85rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -473,6 +717,35 @@ try {
   }
 
   .btn:hover, .copy-button:hover { border-color: var(--accent); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+
+  .btn-lg {
+    min-block-size: 44px;
+    padding-inline: 1.1rem;
+    font-size: var(--fs-md);
+  }
+
+  .btn-meta { font-size: var(--fs-xs); font-weight: 500; opacity: 0.8; }
+
+  .btn-icon {
+    inline-size: 36px;
+    padding: 0;
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--border); }
   .btn:focus-visible, .copy-button:focus-visible, .theme-tab:focus-visible, .overview-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -510,13 +783,13 @@ try {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.54rem 0.4rem;
+    padding: 0.54rem 0.3rem;
     border: 1px solid transparent;
-    border-radius: 10px 10px 0 0;
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
     background: transparent;
     color: var(--muted);
     font: inherit;
-    font-size: 0.77rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -543,15 +816,15 @@ try {
   }
 
   .tab-dots span {
-    inline-size: 8px;
-    block-size: 8px;
-    border-radius: 99px;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: var(--r-pill);
   }
 
   .panel-surface {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--r-lg);
     padding: clamp(1.1rem, 2.5vw, 1.75rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -566,9 +839,10 @@ try {
     gap: 1rem 1.5rem;
   }
 
-  .panel-head h2 {
+  .panel-head h3 {
     margin: 0;
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-size: var(--fs-2xl);
+    letter-spacing: -0.02em;
   }
 
   .panel-head p {
@@ -580,10 +854,10 @@ try {
     display: inline-block;
     margin-block-end: 0.45rem;
     padding: 0.2rem 0.6rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--surface-alt);
     border: 1px solid var(--border);
-    font-size: 0.78rem;
+    font-size: var(--fs-2xs);
     font-weight: 600;
     color: var(--accent);
   }
@@ -595,7 +869,7 @@ try {
   }
 
   .stage-card {
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     padding: 1.25rem;
     display: grid;
@@ -606,7 +880,7 @@ try {
   .stage-dark { background: ${pCfg.darkStageBg}; color: #f8fafc; border-color: #232c42; }
 
   .stage-title {
-    font-size: 0.78rem;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -636,7 +910,7 @@ try {
     display: grid;
     justify-items: center;
     gap: 0.35rem;
-    font-size: 0.72rem;
+    font-size: var(--fs-2xs);
     opacity: 0.75;
   }
 
@@ -664,7 +938,7 @@ try {
   }
 
   .banner-card {
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     overflow: clip;
     border: 1px solid var(--border);
     background: #0d111a;
@@ -688,7 +962,7 @@ try {
     align-items: center;
     gap: 0.75rem;
     padding: 0.45rem 0.85rem;
-    font-size: 0.78rem;
+    font-size: var(--fs-2xs);
     color: var(--muted);
     background: var(--surface-alt);
     border-block-end: 1px solid var(--border);
@@ -709,7 +983,7 @@ try {
     align-items: center;
     gap: 0.85rem;
     padding: 0.85rem;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     border: 1px solid var(--border);
     background: var(--surface-alt);
   }
@@ -717,15 +991,15 @@ try {
   .swatch-chip {
     inline-size: 46px;
     block-size: 46px;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     flex: none;
     border: 1px solid rgba(255, 255, 255, 0.16);
     forced-color-adjust: none;
   }
 
   .swatch-info { min-inline-size: 0; flex: 1; }
-  .swatch-info strong { display: block; font-size: 0.85rem; }
-  .swatch-info code { font-size: 0.8rem; color: var(--muted); }
+  .swatch-info strong { display: block; font-size: var(--fs-sm); }
+  .swatch-info code { font-size: var(--fs-xs); color: var(--muted); }
 
   .dl-grid {
     display: grid;
@@ -735,7 +1009,7 @@ try {
 
   .dl-box {
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     border: 1px solid var(--border);
     background: var(--surface-alt);
     display: grid;
@@ -743,9 +1017,9 @@ try {
     align-content: start;
   }
 
-  .dl-box h3 {
+  .dl-box h4 {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--fs-md);
   }
 
   .dl-links {
@@ -757,14 +1031,26 @@ try {
   .dl-chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.3rem 0.6rem;
-    border-radius: 8px;
-    background: var(--surface);
+    gap: 0.3rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--r-sm);
+    background: transparent;
     border: 1px solid var(--border);
-    color: var(--text);
+    color: var(--muted);
     text-decoration: none;
-    font-size: 0.8rem;
+    font-size: var(--fs-2xs);
     font-weight: 600;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  /* Download glyph drawn with a mask so it always follows the chip's text color. */
+  .dl-chip::before {
+    content: "";
+    flex: none;
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.5h10'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   .dl-chip:hover { border-color: var(--accent); color: var(--accent); }
@@ -783,7 +1069,7 @@ try {
     gap: 0.75rem 1rem;
   }
 
-  .badges-head h3 { margin: 0; font-size: 1rem; }
+  .badges-head h4 { margin: 0; font-size: var(--fs-md); }
 
   .locale-pills {
     display: flex;
@@ -793,12 +1079,12 @@ try {
 
   .locale-pill {
     padding: 0.36rem 0.72rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     border: 1px solid var(--border);
     background: var(--surface-alt);
     color: var(--muted);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     cursor: pointer;
   }
@@ -816,12 +1102,16 @@ try {
   }
 
   .badge-stage {
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     padding: 1rem;
     display: grid;
-    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    align-content: start;
+    gap: 1.1rem 1rem;
   }
+
+  .badge-stage .stage-title { grid-column: 1 / -1; }
 
   .badge-item {
     display: grid;
@@ -830,21 +1120,16 @@ try {
   }
 
   .badge-item img {
-    inline-size: min(260px, 100%);
+    inline-size: 100%;
+    max-inline-size: 260px;
     block-size: auto;
   }
 
-  .badge-stage-dark .dl-chip {
-    background: #171e30;
-    border-color: #2b3754;
-    color: #e2e8f0;
-  }
-
-  .badge-stage-light .dl-chip {
-    background: #ffffff;
-    border-color: #cbd5e1;
-    color: #0f172a;
-  }
+  /* Stage backgrounds stay fixed in both color schemes, so their chips use fixed colors too. */
+  .badge-stage-dark .dl-chip { border-color: #2b3754; color: #cbd5e1; }
+  .badge-stage-dark .dl-chip:hover { border-color: #60a5fa; color: #60a5fa; }
+  .badge-stage-light .dl-chip { border-color: #cbd5e1; color: #334155; }
+  .badge-stage-light .dl-chip:hover { border-color: #2563eb; color: #2563eb; }
 
   .token-block {
     display: grid;
@@ -867,7 +1152,7 @@ try {
   }
 
   .tip {
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--success);
     opacity: 0;
@@ -880,10 +1165,10 @@ try {
   pre.code-box {
     margin: 0;
     padding: 0.9rem 1rem;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     border: 1px solid var(--border);
     background: var(--surface-alt);
-    font-size: 0.82rem;
+    font-size: var(--fs-xs);
     overflow-x: auto;
     color: var(--text);
   }
@@ -897,8 +1182,8 @@ try {
     margin-block-end: 0.9rem;
   }
 
-  .section-head h2 { margin: 0; font-size: 1.25rem; }
-  .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .section-head h2 { margin: 0; font-size: var(--fs-xl); letter-spacing: -0.02em; }
+  .section-head p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
 
   .overview-grid {
     display: grid;
@@ -909,7 +1194,7 @@ try {
   .overview-card {
     text-align: start;
     padding: 1rem;
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
@@ -928,12 +1213,12 @@ try {
     align-items: center;
     justify-content: space-evenly;
     padding: 0.9rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     background: var(--surface-alt);
   }
 
-  .overview-meta strong { display: block; font-size: 0.95rem; }
-  .overview-meta span { display: block; font-size: 0.8rem; color: var(--muted); margin-block: 0.15rem 0.5rem; }
+  .overview-meta strong { display: block; font-size: var(--fs-md); }
+  .overview-meta span { display: block; font-size: var(--fs-xs); color: var(--muted); margin-block: 0.15rem 0.5rem; }
 
   .swatch-bar {
     display: grid;
@@ -941,7 +1226,7 @@ try {
     gap: 4px;
     block-size: 8px;
   }
-  .swatch-bar i { display: block; border-radius: 4px; }
+  .swatch-bar i { display: block; border-radius: var(--r-xs); }
 
   .shared-grid {
     display: grid;
@@ -951,7 +1236,7 @@ try {
 
   .shared-card {
     padding: 1.1rem;
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     background: var(--surface);
     display: grid;
@@ -964,7 +1249,7 @@ try {
     inline-size: 100%;
     min-block-size: 136px;
     padding: 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     display: grid;
     place-items: center;
   }
@@ -977,7 +1262,7 @@ try {
 
   .tray-menu-card {
     padding: 0.9rem;
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     background: var(--surface);
     display: grid;
@@ -994,7 +1279,7 @@ try {
   }
 
   .tray-half {
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     padding: 0.7rem 0.5rem;
     display: flex;
     align-items: center;
@@ -1017,13 +1302,13 @@ try {
     gap: 0.18rem;
   }
 
-  .tray-card-meta strong { font-size: 0.9rem; }
-  .tray-card-meta span { font-size: 0.75rem; color: var(--muted); }
-  .tray-card-meta code { font-size: 0.72rem; }
+  .tray-card-meta strong { font-size: var(--fs-sm); }
+  .tray-card-meta span { font-size: var(--fs-2xs); color: var(--muted); }
+  .tray-card-meta code { font-size: var(--fs-2xs); }
 
   .theme-tab[data-discord-cat] {
     padding-inline: 0.95rem;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
 
   /* 2 / 3 / 4 / 6 columns all divide the 36 cards of a Discord category evenly. */
@@ -1038,7 +1323,7 @@ try {
 
   .critter-card {
     padding: 0.85rem;
-    border-radius: 14px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     background: var(--surface);
     display: grid;
@@ -1050,7 +1335,7 @@ try {
   .critter-preview {
     inline-size: 100%;
     aspect-ratio: 1;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     background: #2b2d31;
     display: grid;
     place-items: center;
@@ -1058,8 +1343,8 @@ try {
   }
 
   .critter-preview img { inline-size: min(78%, 136px); block-size: auto; }
-  .critter-card strong { font-size: 0.85rem; }
-  .critter-card code { font-size: 0.72rem; color: var(--muted); }
+  .critter-card strong { font-size: var(--fs-sm); }
+  .critter-card code { font-size: var(--fs-2xs); color: var(--muted); }
 
   .portal-footer {
     margin-block-start: 0.5rem;
@@ -1070,7 +1355,7 @@ try {
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem 1.25rem;
-    font-size: 0.82rem;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
 
@@ -1081,9 +1366,8 @@ try {
   }
 
   .portal-footer a:hover { text-decoration: underline; }
+  .footer-links { display: inline-flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 
-  .topbar-downloads { grid-area: downloads; }
-  .topbar .scheme-toggle { grid-area: toggle; }
   .scheme-toggle :is(.label-light, .label-dark) { align-items: center; gap: 0.45rem; }
 
   .skip-link {
@@ -1092,7 +1376,7 @@ try {
     inset-block-start: -4rem;
     z-index: 100;
     padding: 0.55rem 0.9rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     background: var(--accent);
     color: var(--accent-fg);
     font-weight: 700;
@@ -1108,26 +1392,7 @@ try {
   }
   main:focus { outline: none; }
 
-  .section-nav {
-    display: flex;
-    gap: 0.4rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-block: -0.75rem -0.5rem;
-  }
-  .section-nav a {
-    flex: none;
-    padding: 0.32rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .section-nav a:hover { color: var(--text); border-color: var(--accent); }
-  .section-nav a:focus-visible, .dl-chip:focus-visible, .locale-pill:focus-visible {
+  .site-nav a:focus-visible, .site-brand:focus-visible, .dl-chip:focus-visible, .locale-pill:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -1151,34 +1416,173 @@ try {
   .tab-dots span, .swatch-bar i { box-shadow: inset 0 0 0 1px var(--dot-ring); }
 
   .dl-links--quiet { justify-content: center; }
-  .dl-links--quiet .dl-chip {
-    padding: 0.2rem 0.5rem;
-    font-size: 0.74rem;
-    background: transparent;
-    color: var(--muted);
-  }
   :is(.tray-menu-card, .critter-card):is(:hover, :focus-within) .dl-links--quiet .dl-chip { color: var(--text); }
   .dl-links--quiet .dl-chip:hover { color: var(--accent); }
 
+  /* Usage guidelines */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+  }
+
+  .usage-card {
+    margin: 0;
+    padding: 1rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.9rem;
+  }
+
+  .usage-card figcaption {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .usage-card figcaption strong { color: var(--text); font-size: var(--fs-md); }
+
+  /* Zero-specificity default, so .stage-light and .busy-bg backgrounds always win. */
+  :where(.usage-stage, .dont-stage) { background: var(--surface-alt); }
+
+  .usage-stage {
+    min-block-size: 210px;
+    padding: 1.25rem;
+    border-radius: var(--r-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .cs-zone {
+    position: relative;
+    outline: 1.5px dashed var(--accent);
+    border-radius: var(--r-xs);
+  }
+
+  .cs-zone img { inline-size: 150px; block-size: 150px; }
+
+  .cs-x {
+    position: absolute;
+    color: var(--accent);
+    font: 600 var(--fs-2xs) / 1 var(--font-mono);
+  }
+
+  .cs-x--top { inset-block-start: 7px; inset-inline-start: 50%; translate: -50% 0; }
+  .cs-x--left { inset-inline-start: 8px; inset-block-start: 50%; translate: 0 -50%; }
+
+  .usage-minsize { align-items: flex-end; align-content: center; }
+
+  .min-item {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    font: 600 var(--fs-2xs) / 1 var(--font-mono);
+    color: #475569;
+  }
+
+  .usage-bg {
+    padding: 0;
+    gap: 0;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .usage-bg > div { display: grid; place-items: center; }
+  .usage-bg img { inline-size: 64px; block-size: 64px; }
+
+  /* A colorful, photo-like backdrop built from the selected theme's arm colors. */
+  .busy-bg {
+    background:
+      radial-gradient(circle at 20% 25%, var(--a1), transparent 55%),
+      radial-gradient(circle at 85% 35%, var(--a2), transparent 50%),
+      radial-gradient(circle at 45% 95%, var(--a3), transparent 60%),
+      #1e1b2e;
+  }
+
+  .dont-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.75rem 0 0.85rem;
+    font-size: var(--fs-md);
+  }
+
+  .dont-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: var(--r-pill);
+    background: var(--danger);
+    color: var(--bg);
+  }
+
+  .dont-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    gap: 1rem;
+  }
+
+  .dont-grid li {
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  .dont-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    overflow: clip;
+  }
+
+  .dont-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--danger);
+  }
+
+  .dont-stage img { inline-size: 42%; block-size: auto; }
+  .dont-stretch img { transform: scaleX(1.5); }
+  .dont-rotate img { transform: rotate(-30deg); }
+  .dont-recolor img { filter: hue-rotate(160deg) saturate(1.3); }
+  .dont-effects img { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(6px 8px 6px rgb(0 0 0 / 0.6)); }
+  .dont-opacity img { opacity: 0.35; }
+
   @media (max-width: 900px) {
-    .topbar {
+    .site-bar {
       grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "brand toggle" "downloads downloads";
+      grid-template-areas: "brand actions" "nav nav";
     }
+
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { order: -1; max-inline-size: 220px; }
   }
 
   @media (max-width: 640px) {
-    .brand-head { gap: 0.75rem; }
-    .brand-head > img { inline-size: 44px; block-size: 44px; }
-    .brand-title { display: grid; }
-    .brand-title-main { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
-    .brand-title-sep { display: none; }
-    .brand-title-sub { font-size: 1.65rem; }
-    .brand-head p { font-size: 0.85rem; }
-    .topbar-downloads { flex-wrap: nowrap; }
-    .topbar-downloads .btn { flex: 1 1 0; padding-inline: 0.5rem; font-size: 0.8rem; white-space: nowrap; }
-    .scheme-toggle { padding-inline: 0.6rem; }
-    .scheme-toggle .toggle-text { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .hero-art { max-inline-size: 128px; }
+    .hero-lead { font-size: var(--fs-md); }
+    .hero-actions .btn { flex: 1 1 auto; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .usage-stage { min-block-size: 150px; }
     .overview-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.85rem; padding: 0.7rem; }
     .overview-stage { padding: 0.5rem; }
     .overview-stage img:first-child { inline-size: 56px; block-size: 56px; }
@@ -1186,6 +1590,7 @@ try {
     .shared-grid, .tray-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tray-menu-card { padding: 0.7rem; }
     .tray-half img + img { display: none; }
+    .dont-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1195,35 +1600,52 @@ try {
   @media (forced-colors: active) {
     .theme-tab[aria-selected="true"]::after { border-block-end-color: Highlight; }
     .locale-pill[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 1px; }
+    .dl-chip::before { forced-color-adjust: none; background: LinkText; }
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
-  <header class="topbar">
-    <div class="brand-head">
-      <img id="hdr-emblem" src="brands/${defaultSlug}/svg/mark.svg" alt="${escapeHtml(meta.brandName)} mark" width="52" height="52">
-      <div>
-        <h1 class="brand-title">${titleHtml}</h1>
-        <p>${escapeHtml(pCfg.subtitle)}</p>
-      </div>
+  <header class="site-bar">
+    <a class="site-brand" href="#top">
+      <img id="hdr-emblem" src="${markSrc}" alt="" width="28" height="28">
+      <span>${escapeHtml(meta.brandName)} <span class="site-brand-sub">Brand Kit</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Page sections" data-scroll-fade>${sectionNavLinks}</nav>
+    <div class="site-actions">
+      <a class="btn btn-icon btn-ghost" href="${repoUrl}" aria-label="GitHub repository" title="GitHub repository">${githubIcon}</a>
+      <button type="button" class="btn btn-icon btn-ghost scheme-toggle" id="scheme-toggle">
+        <span class="label-light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="sr-only">Light Mode</span></span>
+        <span class="label-dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="sr-only">Dark Mode</span></span>
+      </button>
     </div>
-    <div class="controls topbar-downloads">
-      <a class="btn" href="overview-9-themes.svg" download="sucrose-overview-9-themes.svg">Overview SVG</a>
-      <a class="btn" href="overview-9-themes.png" download="sucrose-overview-9-themes.png">Overview PNG</a>
-      <a class="btn" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
-    </div>
-    <button type="button" class="btn scheme-toggle" id="scheme-toggle">
-      <span class="label-light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="toggle-text">Light Mode</span></span>
-      <span class="label-dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="toggle-text">Dark Mode</span></span>
-    </button>
   </header>
 
-  <nav class="section-nav" aria-label="Page sections" data-scroll-fade>${sectionNavLinks}</nav>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title">${titleHtml}</h1>
+      <p class="hero-lead">${escapeHtml(pCfg.subtitle)}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="${repoUrl}/releases/latest">${downloadIcon}Download Kit <span class="btn-meta">v${escapeHtml(meta.version)} · ZIP</span></a>
+        <a class="btn btn-lg" href="#explorer">Explore Themes</a>
+        <a class="btn btn-lg btn-ghost" href="tokens.json" download="sucrose-brand-tokens.json">tokens.json</a>
+      </div>
+      <ul class="hero-stats" aria-label="Kit contents">${heroStats}</ul>
+    </div>
+    <div class="hero-art" id="hero-art" style="--glow:${defaultTheme.core}" aria-hidden="true">
+      <img data-theme-mark src="${markSrc}" alt="" width="256" height="256" fetchpriority="high">
+    </div>
+  </section>
 
   <main id="main" tabindex="-1">
-  <section id="explorer" aria-label="Brand Theme Explorer">
+  <section id="explorer" aria-labelledby="explorer-title">
+    <div class="section-head">
+      <div>
+        <h2 id="explorer-title">Theme Explorer</h2>
+        <p>Pick a theme to preview its marks, lockups, banners, store badges, and platform files</p>
+      </div>
+    </div>
     <div class="tablist-wrap tablist-wrap--sticky">
       <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="9 Brand Color Themes" data-scroll-fade>
         ${tabButtons}
@@ -1234,7 +1656,7 @@ try {
       <div class="panel-head">
         <div>
           <span class="badge-role" id="p-role"></span>
-          <h2 id="p-title"></h2>
+          <h3 id="p-title"></h3>
           <p id="p-desc"></p>
         </div>
         <div class="controls">
@@ -1321,7 +1743,7 @@ try {
 
       <div class="badges-section">
         <div class="badges-head">
-          <h3>Localized Store Badges (Dark &amp; Light)</h3>
+          <h4>Localized Store Badges (Dark &amp; Light)</h4>
           <div class="locale-pills" id="badge-locales" role="group" aria-label="Badge locales"></div>
         </div>
         <div class="badge-stages" id="p-badges"></div>
@@ -1339,13 +1761,20 @@ try {
 
   <section id="all-themes" aria-labelledby="all-themes-title">
     <div class="section-head">
-      <h2 id="all-themes-title">All 9 Brand Color Themes</h2>
-      <p>Select any card to inspect its icons, lockups, banners, and platform containers</p>
+      <div>
+        <h2 id="all-themes-title">All ${themes.length} Color Themes</h2>
+        <p>Select any card to inspect its icons, lockups, banners, and platform containers</p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="overview-9-themes.svg" download="sucrose-overview-9-themes.svg">Overview SVG</a>
+        <a class="btn" href="overview-9-themes.png" download="sucrose-overview-9-themes.png">Overview PNG</a>
+      </div>
     </div>
     <div class="overview-grid">
       ${quickGridCards}
     </div>
   </section>
+${usageHtml}
 
   <section id="shared" aria-labelledby="shared-title">
     <div class="section-head">
@@ -1422,7 +1851,11 @@ try {
 
   <footer class="portal-footer">
     <span>© 2023–2026 Taiizor · <strong>Sucrose Wallpaper Engine</strong> Brand Assets — All Rights Reserved. No redistribution, derivative branding, or AI training permitted.</span>
-    <a href="LICENSE">Brand License (All Rights Reserved)</a>
+    <span class="footer-links">
+      <a href="LICENSE">Brand License (All Rights Reserved)</a>
+      <a href="${repoUrl}">GitHub</a>
+      <span>v${escapeHtml(meta.version)}</span>
+    </span>
   </footer>
 </div>
 
@@ -1577,19 +2010,17 @@ function renderBadges(slug, localeCode) {
 
       const row = document.createElement('div');
       row.className = 'dl-links';
-      const aSvg = document.createElement('a');
-      aSvg.className = 'dl-chip';
-      aSvg.href = svgPath;
-      aSvg.download = '';
-      aSvg.textContent = stem + '.svg';
-
-      const aPng = document.createElement('a');
-      aPng.className = 'dl-chip';
-      aPng.href = pngPath;
-      aPng.download = '';
-      aPng.textContent = stem + '.png';
-
-      row.append(aSvg, aPng);
+      // Short format labels keep the stage calm; the full file name stays in the tooltip and accessible name.
+      for (const [label, path, ext] of [['SVG', svgPath, '.svg'], ['PNG', pngPath, '.png']]) {
+        const a = document.createElement('a');
+        a.className = 'dl-chip';
+        a.href = path;
+        a.download = '';
+        a.textContent = label;
+        a.title = stem + ext;
+        a.setAttribute('aria-label', 'Download ' + stem + ext);
+        row.append(a);
+      }
       item.append(img, row);
       stage.append(item);
     }
@@ -1609,6 +2040,13 @@ function renderTheme(slug) {
   document.getElementById('fav-16').href = base + '/png/mark/mark-16.png';
   document.getElementById('fav-apple').href = base + '/png/app-icon/app-icon-256.png';
   document.getElementById('hdr-emblem').src = base + '/svg/mark.svg';
+  for (const img of document.querySelectorAll('[data-theme-mark]')) img.src = base + '/svg/mark.svg';
+  for (const img of document.querySelectorAll('[data-theme-wordmark]')) {
+    img.src = base + '/svg/wordmark-horizontal-' + img.dataset.themeWordmark + '.svg';
+  }
+  document.getElementById('hero-art').style.setProperty('--glow', theme.core);
+  const usageEl = document.getElementById('usage');
+  theme.arms.forEach((arm, i) => usageEl.style.setProperty('--a' + (i + 1), arm[0]));
   // The default marker comes from meta.defaultTheme, so theme roles never have to name it.
   const isDefault = theme.slug === DATA.portalConfig.defaultSlug;
   document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role + (isDefault ? ' · Default' : '');
@@ -1707,8 +2145,8 @@ function renderTheme(slug) {
   dlEl.replaceChildren(...downloads.map(group => {
     const box = document.createElement('div');
     box.className = 'dl-box';
-    const h3 = document.createElement('h3');
-    h3.textContent = group.title;
+    const h4 = document.createElement('h4');
+    h4.textContent = group.title;
     const row = document.createElement('div');
     row.className = 'dl-links';
     for (const l of group.links) {
@@ -1719,7 +2157,7 @@ function renderTheme(slug) {
       a.textContent = l.label;
       row.append(a);
     }
-    box.append(h3, row);
+    box.append(h4, row);
     return box;
   }));
 

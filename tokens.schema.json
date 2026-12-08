@@ -230,7 +230,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "title", "subtitle", "siteUrl", "defaultColorMode", "cssVarPrefix", "lightStageBg", "darkStageBg"
+            "title", "subtitle", "siteUrl", "defaultColorMode", "cssVarPrefix", "lightStageBg", "darkStageBg", "usage"
           ],
           "properties": {
             "title": { "type": "string", "minLength": 1 },
@@ -243,7 +243,23 @@
             },
             "cssVarPrefix": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
             "lightStageBg": { "$ref": "#/definitions/hexColor" },
-            "darkStageBg": { "$ref": "#/definitions/hexColor" }
+            "darkStageBg": { "$ref": "#/definitions/hexColor" },
+            "usage": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["clearSpaceRatio", "minMarkPx", "minLockupWidthPx"],
+              "description": "Logo usage rules shown in the portal's Usage Guidelines section.",
+              "properties": {
+                "clearSpaceRatio": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1,
+                  "description": "Minimum free space on every side of the mark, as a fraction of the mark's width."
+                },
+                "minMarkPx": { "type": "integer", "minimum": 8, "description": "Smallest on-screen size of the mark, in CSS pixels." },
+                "minLockupWidthPx": { "type": "integer", "minimum": 16, "description": "Smallest on-screen width of the horizontal lockup, in CSS pixels." }
+              }
+            }
           }
         },
         "outputs": {
