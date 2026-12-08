@@ -26,6 +26,7 @@
     "generate:portal": "bun run scripts/generate.mjs --portal-only"
   },
   "devDependencies": {
-    "@resvg/resvg-js": "^2.6.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "ajv": "^8.20.0"
   }
 }

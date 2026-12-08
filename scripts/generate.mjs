@@ -33,26 +33,13 @@ import {
   buildSocialIconSvg,
   buildSocialContactSheetSvg,
 } from './social-factory.mjs';
-import { encodeIco, encodeDibIco, encodeIcns, ICNS_SLOTS } from './containers.mjs';
+import { encodeIco, encodeDibIco, encodeIcns, ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
 import { outlineSvgText, renderPng, renderRgba, renderSheet } from './render-helper.mjs';
 import { buildBrandPortalHtml } from './portal-builder.mjs';
 
 const ROOT = join(import.meta.dir, '..');
 const SHARED_DIR = join(ROOT, 'shared');
 const BRANDS_DIR = join(ROOT, 'brands');
-
-const MACOS_ICONSET = [
-  { file: 'icon_16x16.png', size: 16 },
-  { file: 'icon_16x16@2x.png', size: 32 },
-  { file: 'icon_32x32.png', size: 32 },
-  { file: 'icon_32x32@2x.png', size: 64 },
-  { file: 'icon_128x128.png', size: 128 },
-  { file: 'icon_128x128@2x.png', size: 256 },
-  { file: 'icon_256x256.png', size: 256 },
-  { file: 'icon_256x256@2x.png', size: 512 },
-  { file: 'icon_512x512.png', size: 512 },
-  { file: 'icon_512x512@2x.png', size: 1024 },
-];
 
 function ensureDirs(paths) {
   for (const p of paths) mkdirSync(p, { recursive: true });

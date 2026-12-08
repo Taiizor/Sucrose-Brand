@@ -37,7 +37,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── index.html                  # Interactive offline Brand Kit & Explorer
 ├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
 ├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
-├── package.json                # Generator scripts & @resvg/resvg-js manifest
+├── package.json                # Scripts & dev deps (@resvg/resvg-js, ajv)
 ├── robots.txt                  # Opts out of AI/ML scraping & crawlers
 ├── tokens.json                 # Single source of truth (palettes & config)
 ├── tokens.schema.json          # JSON Schema (Draft-07) for tokens.json
@@ -52,7 +52,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   ├── render-helper.mjs       # Rasterizer, text measuring & outlining
 │   ├── fonts.mjs               # Bundled font set & glyph coverage check
 │   ├── portal-builder.mjs      # Offline-capable index.html generator
-│   ├── verify.mjs              # Schema, SVG bbox, link & LF verifier
+│   ├── verify.mjs              # Schema, SVG/PNG/ICO/ICNS, link & LF checks
 │   ├── check-drift.mjs         # Fails when any committed output is stale
 │   └── bundle.mjs              # Zero-dep ZIP packager for dist/ archives
 ├── shared/                     # Theme-independent shared assets
@@ -274,7 +274,7 @@ From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 ```sh
 bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
-bun run verify               # validates schema, SVGs, links & LF endings
+bun run verify               # checks schema, every asset, links & LF
 bun run check:drift          # regenerates, fails on any stale output
 bun run bundle               # writes theme/shared/full ZIPs into dist/
 ```
