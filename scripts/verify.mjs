@@ -324,7 +324,10 @@ function verifyTheme(Resvg, theme, config) {
   const expectedHorizontal = typo.horizontalSubtitle ? `${typo.wordmarkText} ${typo.horizontalSubtitle}` : typo.wordmarkText;
 
   assertFileExists(join(base, 'theme.json'));
-  verifyPng(join(base, 'preview-sheet.png'), null, null);
+  // The sheet PNG is rendered from the sheet SVG at its own size.
+  const sheetSvg = join(base, 'preview-sheet.svg');
+  verifySvg(sheetSvg, Resvg);
+  verifyPngFromSvg(join(base, 'preview-sheet.png'), sheetSvg, svgViewBox(sheetSvg)?.width ?? null);
 
   for (const simpleSvg of ['mark.svg', 'app-icon.svg', 'favicon.svg']) {
     verifySvg(join(base, 'svg', simpleSvg), Resvg);

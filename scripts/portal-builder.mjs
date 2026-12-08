@@ -2129,6 +2129,7 @@ function renderTheme(slug) {
         { label: 'banner-hero.svg', href: base + '/svg/banner-hero.svg' },
         { label: 'banner-reddit-desktop.svg', href: base + '/svg/banner-reddit-desktop.svg' },
         { label: 'banner-reddit-mobile.svg', href: base + '/svg/banner-reddit-mobile.svg' },
+        { label: 'preview-sheet.svg', href: base + '/preview-sheet.svg' },
       ],
     },
     {

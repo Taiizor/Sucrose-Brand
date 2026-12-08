@@ -3,9 +3,7 @@
  * utilities powered by `@resvg/resvg-js` and the bundled fonts in `fonts/`.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname } from 'node:path';
 import { RESVG_FONT_OPTIONS, SANS_FAMILY, assertGlyphCoverage, decodeXml } from './fonts.mjs';
 
 let CachedResvg = null;
@@ -122,14 +120,37 @@ function escapeXml(str) {
     .replace(/"/g, '&quot;');
 }
 
+/** Prefixes every id in an SVG and the references to it, so several SVGs can share one document. */
+export function prefixSvgIds(svg, prefix) {
+  const ids = new Set([...svg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  if (ids.size === 0) return svg;
+  return svg
+    .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
+    .replace(/url\(#([^)]+)\)/g, (m, id) => (ids.has(id) ? `url(#${prefix}${id})` : m))
+    .replace(/\bhref="#([^"]+)"/g, (m, id) => (ids.has(id) ? `href="#${prefix}${id}"` : m));
+}
+
 /**
- * Renders a layered presentation sheet SVG combining vector shapes, text, and pre-rasterized PNG sprites,
- * then writes the final sheet PNG to disk.
+ * Places a complete SVG document in a sheet as a nested `<svg>` viewport at (x, y, w, h).
+ * Its text is outlined against its own root and its ids are prefixed, so nothing collides.
  */
-export async function renderSheet({ out, width, height, bg = '#0B0F19', items }) {
+function nestSvg(svg, { x, y, w, h }, prefix) {
+  const body = prefixSvgIds(outlineSvgText(svg), prefix).replace(/^\s*<\?xml[^>]*>\s*/, '');
+  return body.replace(/<svg\b([^>]*)>/, (_, attrs) => {
+    const kept = attrs.replace(/\s(?:x|y|width|height)="[^"]*"/g, '');
+    return `<svg x="${x}" y="${y}" width="${w}" height="${h}"${kept}>`;
+  });
+}
+
+/**
+ * Builds a fully vector presentation sheet from rectangles, text, and nested SVG
+ * documents (`kind: 'svg'`), so its PNG can be rendered straight from the SVG.
+ */
+export function buildSheetSvg({ width, height, bg = '#0B0F19', items }) {
+  let defs = '';
   let body = `<rect width="${width}" height="${height}" fill="${bg}"/>`;
 
-  for (const it of items) {
+  items.forEach((it, idx) => {
     if (it.kind === 'rect') {
       const stroke = it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw || 1}"` : '';
       const op = it.opacity !== undefined ? ` fill-opacity="${it.opacity}"` : '';
@@ -138,26 +159,20 @@ export async function renderSheet({ out, width, height, bg = '#0B0F19', items })
       const anchor = it.anchor ? ` text-anchor="${it.anchor}"` : '';
       const ls = it.ls ? ` letter-spacing="${it.ls}"` : '';
       body += `<text x="${it.x}" y="${it.y}" font-family="'Inter', 'Segoe UI', sans-serif" font-size="${it.fs || 16}" font-weight="${it.fw || 600}" fill="${it.fill || '#F8FAFC'}"${anchor}${ls}>${escapeXml(it.text)}</text>`;
-    } else if (it.kind === 'img') {
+    } else if (it.kind === 'svg') {
       const w = it.w ?? it.size;
       const h = it.h ?? it.size;
-      const b64 = Buffer.from(it.pngBuffer).toString('base64');
-      const clipAttr = it.rx
-        ? (() => {
-            const cid = `sc-${Math.round(it.x)}-${Math.round(it.y)}-${w}`;
-            body = body.replace(
-              `<rect width="${width}" height="${height}" fill="${bg}"/>`,
-              `<rect width="${width}" height="${height}" fill="${bg}"/><clipPath id="${cid}"><rect x="${it.x}" y="${it.y}" width="${w}" height="${h}" rx="${it.rx}"/></clipPath>`
-            );
-            return ` clip-path="url(#${cid})"`;
-          })()
-        : '';
-      body += `<image x="${it.x}" y="${it.y}" width="${w}" height="${h}"${clipAttr} href="data:image/png;base64,${b64}"/>`;
+      let nested = nestSvg(it.svg, { x: it.x, y: it.y, w, h }, `s${idx}-`);
+      if (it.rx) {
+        const cid = `clip-${idx}`;
+        defs += `<clipPath id="${cid}"><rect x="${it.x}" y="${it.y}" width="${w}" height="${h}" rx="${it.rx}"/></clipPath>`;
+        nested = `<g clip-path="url(#${cid})">${nested}</g>`;
+      }
+      body += nested;
+    } else {
+      throw new Error(`buildSheetSvg: unknown item kind "${it.kind}"`);
     }
-  }
+  });
 
-  const sheetSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
-  const finalPng = await renderPng(sheetSvg, width);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, finalPng);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
 }

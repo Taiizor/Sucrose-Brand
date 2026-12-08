@@ -34,7 +34,7 @@ import {
   buildSocialContactSheetSvg,
 } from './social-factory.mjs';
 import { encodeIco, encodeDibIco, encodeIcns, ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
-import { outlineSvgText, renderPng, renderRgba, renderSheet } from './render-helper.mjs';
+import { buildSheetSvg, outlineSvgText, renderPng, renderRgba } from './render-helper.mjs';
 import { buildBrandPortalHtml } from './portal-builder.mjs';
 
 const ROOT = join(import.meta.dir, '..');
@@ -107,9 +107,6 @@ async function generateShared(rendering) {
     monoDark,
     monoLight,
     monoPaused,
-    monoDarkPreview: await renderPng(monoDark, 140),
-    monoLightPreview: await renderPng(monoLight, 140),
-    monoPausedPreview: await renderPng(monoPaused, 140),
   };
 }
 
@@ -440,7 +437,7 @@ async function generateBrand(theme, config, shared) {
   await generateMicrosoftStoreForTheme(theme, config, getMarkPng, svgs);
 
   // Build single-brand presentation sheet (`preview-sheet.png`, 1440 x 960)
-  await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
+  await buildPreviewSheetForTheme(theme, config, svgs, shared);
 
   return {
     svgs,
@@ -451,8 +448,15 @@ async function generateBrand(theme, config, shared) {
   };
 }
 
-async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared) {
+/**
+ * Builds the single-brand presentation sheet as a fully vector `preview-sheet.svg` (1440 x 960)
+ * and renders `preview-sheet.png` from that same SVG. Marks at or below `opticalSmallMaxPx` use
+ * the optical small variant, as the mark PNGs do.
+ */
+async function buildPreviewSheetForTheme(theme, config, svgs, shared) {
   const dir = join(BRANDS_DIR, theme.slug);
+  const smallMax = config.rendering.mark.opticalSmallMaxPx;
+  const markAt = (size) => (size <= smallMax ? svgs.favicon : svgs.mark);
   const iconBase = config.meta.iconBaseName;
   const [sw, sh] = config.rendering.banner.socialSize;
   const ps = config.rendering.previewSheet;
@@ -463,12 +467,7 @@ async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTil
   const wmThumbH = Math.round(wmThumbW * wmAspect);
   const wmThumbY = Math.round(427 + (157 - wmThumbH) / 2);
 
-  const wmLightThumb = await renderPng(svgs.wordmarkHorizontalLight, wmThumbW);
-  const wmDarkThumb = await renderPng(svgs.wordmarkHorizontalDark, wmThumbW);
-  const bannerThumb = await renderPng(svgs.bannerSocial, 512);
   const bannerThumbH = Math.round((512 * sh) / sw);
-  const mark220 = await getMarkPng(256);
-  const tile200 = await getTilePng(256);
 
   const fullSub = `${theme.role} — ${theme.description}`;
   const subLines = [];
@@ -481,8 +480,7 @@ async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTil
     subLines.push(fullSub.slice(splitAt).trim());
   }
 
-  await renderSheet({
-    out: join(dir, 'preview-sheet.png'),
+  const sheetSvg = outlineSvgText(buildSheetSvg({
     width: 1440,
     height: 960,
     bg: ps.canvasBg,
@@ -529,41 +527,41 @@ async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTil
       // Left Card: Light surface
       { kind: 'rect', x: 40, y: 152, w: 660, h: 432, rx: 18, fill: ps.lightCardBg, stroke: '#D8DFEC' },
       { kind: 'text', x: 68, y: 186, fs: 12, fw: 700, fill: '#64748B', ls: '1', text: ps.lightSectionTitle },
-      { kind: 'img', x: 76, y: 206, size: 212, pngBuffer: mark220 },
-      { kind: 'img', x: 344, y: 268, size: 64, pngBuffer: await getMarkPng(64) },
-      { kind: 'img', x: 432, y: 284, size: 48, pngBuffer: await getMarkPng(48) },
-      { kind: 'img', x: 504, y: 300, size: 32, pngBuffer: await getMarkPng(32) },
-      { kind: 'img', x: 560, y: 308, size: 24, pngBuffer: await getMarkPng(24) },
-      { kind: 'img', x: 608, y: 316, size: 16, pngBuffer: await getMarkPng(16) },
+      { kind: 'svg', x: 76, y: 206, size: 212, svg: markAt(212) },
+      { kind: 'svg', x: 344, y: 268, size: 64, svg: markAt(64) },
+      { kind: 'svg', x: 432, y: 284, size: 48, svg: markAt(48) },
+      { kind: 'svg', x: 504, y: 300, size: 32, svg: markAt(32) },
+      { kind: 'svg', x: 560, y: 308, size: 24, svg: markAt(24) },
+      { kind: 'svg', x: 608, y: 316, size: 16, svg: markAt(16) },
       { kind: 'text', x: 344, y: 356, fs: 12, fw: 600, fill: '#64748B', text: '64px     48px     32px   24px  16px' },
       { kind: 'rect', x: 68, y: 426, w: 604, h: 1, fill: '#CBD5E1' },
-      { kind: 'img', x: 68, y: wmThumbY, w: wmThumbW, h: wmThumbH, pngBuffer: wmLightThumb },
+      { kind: 'svg', x: 68, y: wmThumbY, w: wmThumbW, h: wmThumbH, svg: svgs.wordmarkHorizontalLight },
 
       // Right Card: Dark surface
       { kind: 'rect', x: 740, y: 152, w: 660, h: 432, rx: 18, fill: ps.darkCardBg, stroke: '#222B42' },
       { kind: 'text', x: 768, y: 186, fs: 12, fw: 700, fill: '#94A3B8', ls: '1', text: ps.darkSectionTitle },
-      { kind: 'img', x: 774, y: 210, size: 196, pngBuffer: tile200 },
-      { kind: 'img', x: 1006, y: 212, size: 192, pngBuffer: mark220 },
-      { kind: 'img', x: 1244, y: 256, size: 48, pngBuffer: await getMarkPng(48) },
-      { kind: 'img', x: 1312, y: 272, size: 32, pngBuffer: await getMarkPng(32) },
-      { kind: 'img', x: 1244, y: 326, size: 64, pngBuffer: await getTilePng(64) },
+      { kind: 'svg', x: 774, y: 210, size: 196, svg: svgs.appIcon },
+      { kind: 'svg', x: 1006, y: 212, size: 192, svg: markAt(192) },
+      { kind: 'svg', x: 1244, y: 256, size: 48, svg: markAt(48) },
+      { kind: 'svg', x: 1312, y: 272, size: 32, svg: markAt(32) },
+      { kind: 'svg', x: 1244, y: 326, size: 64, svg: svgs.appIcon },
       { kind: 'rect', x: 768, y: 426, w: 604, h: 1, fill: '#1E293B' },
-      { kind: 'img', x: 768, y: wmThumbY, w: wmThumbW, h: wmThumbH, pngBuffer: wmDarkThumb },
+      { kind: 'svg', x: 768, y: wmThumbY, w: wmThumbW, h: wmThumbH, svg: svgs.wordmarkHorizontalDark },
 
       // Bottom Left: Social Banner
       { kind: 'rect', x: 40, y: 608, w: 560, h: 312, rx: 18, fill: ps.darkCardBg, stroke: '#222B42' },
       { kind: 'text', x: 64, y: 638, fs: 12, fw: 700, fill: '#94A3B8', ls: '1', text: `${ps.bannerSectionTitle} (${sw}×${sh})` },
-      { kind: 'img', x: 64, y: 652, w: 512, h: Math.min(256, bannerThumbH), rx: 10, pngBuffer: bannerThumb },
+      { kind: 'svg', x: 64, y: 652, w: 512, h: Math.min(256, bannerThumbH), rx: 10, svg: svgs.bannerSocial },
 
       // Bottom Middle: Shared Monochrome Stencils
       { kind: 'rect', x: 628, y: 608, w: 366, h: 312, rx: 18, fill: ps.darkCardBg, stroke: '#222B42' },
       { kind: 'text', x: 654, y: 638, fs: 12, fw: 700, fill: '#94A3B8', ls: '1', text: ps.monoSectionTitle },
       { kind: 'rect', x: 654, y: 658, w: 150, h: 150, rx: 12, fill: ps.lightCardBg },
-      { kind: 'img', x: 675, y: 679, size: 108, pngBuffer: shared.monoDarkPreview },
+      { kind: 'svg', x: 675, y: 679, size: 108, svg: shared.monoDark },
       { kind: 'rect', x: 818, y: 658, w: 150, h: 150, rx: 12, fill: '#0B0E17', stroke: '#253048' },
-      { kind: 'img', x: 839, y: 679, size: 108, pngBuffer: shared.monoLightPreview },
+      { kind: 'svg', x: 839, y: 679, size: 108, svg: shared.monoLight },
       { kind: 'rect', x: 654, y: 824, w: 314, h: 72, rx: 10, fill: '#181F31' },
-      { kind: 'img', x: 672, y: 840, size: 40, pngBuffer: shared.monoPausedPreview },
+      { kind: 'svg', x: 672, y: 840, size: 40, svg: shared.monoPaused },
       { kind: 'text', x: 726, y: 856, fs: 13, fw: 600, fill: '#E2E8F0', text: 'Shared Paused & Menu Template' },
       { kind: 'text', x: 726, y: 876, fs: 12, fw: 500, fill: '#94A3B8', text: 'TrayIconGray.ico · TrayIconTemplate' },
 
@@ -579,40 +577,15 @@ async function buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTil
       { kind: 'text', x: 1048, y: 852, fs: 14, fw: 700, fill: '#F8FAFC', text: 'Tokens & Lockups' },
       { kind: 'text', x: 1048, y: 872, fs: 12, fw: 500, fill: '#94A3B8', text: 'Horizontal/Stacked SVGs, Banners, theme.json' },
     ],
-  });
+  }));
+
+  writeUtf8(join(dir, 'preview-sheet.svg'), sheetSvg);
+  writeFileSync(join(dir, 'preview-sheet.png'), await renderPng(sheetSvg, 1440));
 }
 
-function createThemePngGetters(theme, config, svgs) {
-  const dir = join(BRANDS_DIR, theme.slug);
-  const pngMarkDir = join(dir, 'png', 'mark');
-  const pngTileDir = join(dir, 'png', 'app-icon');
-  const smallMax = config.rendering.mark.opticalSmallMaxPx;
-
-  const getMarkPng = async (sz) => {
-    const file = join(pngMarkDir, `mark-${sz}.png`);
-    try {
-      return readFileSync(file);
-    } catch {
-      return renderPng(sz <= smallMax ? svgs.favicon : svgs.mark, sz);
-    }
-  };
-  const getTilePng = async (sz) => {
-    const file = join(pngTileDir, `app-icon-${sz}.png`);
-    try {
-      return readFileSync(file);
-    } catch {
-      return renderPng(svgs.appIcon, sz);
-    }
-  };
-  return { getMarkPng, getTilePng };
-}
-
-async function renderSharedSheetSprites(monoSvgs) {
-  return {
-    monoDarkPreview: await renderPng(monoSvgs.dark, 140),
-    monoLightPreview: await renderPng(monoSvgs.light, 140),
-    monoPausedPreview: await renderPng(monoSvgs.paused, 140),
-  };
+/** Shared monochrome SVGs the preview sheet embeds, for runs that skip `generateShared`. */
+function sharedSheetSvgs(monoSvgs) {
+  return { monoDark: monoSvgs.dark, monoLight: monoSvgs.light, monoPaused: monoSvgs.paused };
 }
 
 async function generateWordmarksForTheme(theme, config, shared) {
@@ -646,8 +619,7 @@ async function generateWordmarksForTheme(theme, config, shared) {
     await renderPng(svgs.wordmarkStackedDark, outCfg.wordmarkStackedPngWidth)
   );
 
-  const { getMarkPng, getTilePng } = createThemePngGetters(theme, config, svgs);
-  await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
+  await buildPreviewSheetForTheme(theme, config, svgs, shared);
   return 4;
 }
 
@@ -776,10 +748,7 @@ async function generateBannersForTheme(theme, config, shared = null) {
   for (const [rw, rh] of rmSizes) {
     writeFileSync(join(pngBannerDir, `banner-reddit-mobile-${rw}x${rh}.png`), await renderPng(svgs.bannerRedditMobile, rw));
   }
-  if (shared) {
-    const { getMarkPng, getTilePng } = createThemePngGetters(theme, config, svgs);
-    await buildPreviewSheetForTheme(theme, config, svgs, getMarkPng, getTilePng, shared);
-  }
+  if (shared) await buildPreviewSheetForTheme(theme, config, svgs, shared);
   return 2 + rdSizes.length + rmSizes.length;
 }
 
@@ -913,7 +882,7 @@ async function main() {
     }
     console.log('Generating wordmark lockups & preview sheets from tokens.json ...');
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
-    const shared = await renderSharedSheetSprites(monoSvgs);
+    const shared = sharedSheetSvgs(monoSvgs);
     let count = 0;
     for (const theme of targets) {
       count += await generateWordmarksForTheme(theme, config, shared);
@@ -932,7 +901,7 @@ async function main() {
     }
     console.log('Generating social, hero, and Reddit banners + preview sheets from tokens.json ...');
     const { svgsBySlug, monoSvgs } = readExistingSvgs();
-    const shared = await renderSharedSheetSprites(monoSvgs);
+    const shared = sharedSheetSvgs(monoSvgs);
     let count = 0;
     for (const theme of targets) {
       count += await generateBannersForTheme(theme, config, shared);
