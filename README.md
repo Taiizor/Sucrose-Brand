@@ -43,7 +43,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── tokens.schema.json          # JSON Schema (Draft-07) for tokens.json
 ├── scripts/                    # Bun + @resvg/resvg-js generator pipeline
 │   ├── generate.mjs            # Main CLI & orchestration entry point
-│   ├── palettes.mjs            # Token loader, defaults & schema check
+│   ├── palettes.mjs            # tokens.json loader & schema validation
 │   ├── svg-factory.mjs         # Marks, lockups, banners, Store & badges
 │   ├── tray-menu-factory.mjs   # 13 Soft Glass Launcher tray menu vectors
 │   ├── social-factory.mjs      # 7 Portal social media coin vectors

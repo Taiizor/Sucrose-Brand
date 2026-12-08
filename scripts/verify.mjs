@@ -8,11 +8,10 @@
 
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import Ajv from 'ajv';
 import { ICNS_SLOTS, MACOS_ICONSET } from './containers.mjs';
 import { DISCORD_CRITTER_SPECS, DISCORD_MONSTER_SPECS, DISCORD_ROBOT_SPECS } from './discord-factory.mjs';
 import { RESVG_FONT_OPTIONS } from './fonts.mjs';
-import { loadTokensConfig } from './palettes.mjs';
+import { loadTokensConfig, tokenErrors } from './palettes.mjs';
 import { getResvg } from './render-helper.mjs';
 import { SOCIAL_ICON_SPECS } from './social-factory.mjs';
 import { TRAY_MENU_ICON_SPECS } from './tray-menu-factory.mjs';
@@ -36,16 +35,6 @@ function walkFiles(dir, out = []) {
     else out.push(full);
   }
   return out;
-}
-
-/** Validates tokens.json against the full Draft-07 schema (types, patterns, enums, required keys). */
-function validateTokens(tokens, schema) {
-  const validate = new Ajv({ allErrors: true, strict: true }).compile(schema);
-  if (validate(tokens)) return;
-  for (const err of validate.errors) {
-    const extra = err.params?.additionalProperty ? ` ("${err.params.additionalProperty}")` : '';
-    errors.push(`tokens.json${err.instancePath || ''} ${err.message}${extra}`);
-  }
 }
 
 /** Checks that a file exists on disk and is non-empty. */
@@ -429,7 +418,7 @@ async function main() {
   const Resvg = await getResvg();
   const rawTokens = JSON.parse(readFileSync(join(ROOT, 'tokens.json'), 'utf8'));
   const schema = JSON.parse(readFileSync(join(ROOT, 'tokens.schema.json'), 'utf8'));
-  validateTokens(rawTokens, schema);
+  errors.push(...tokenErrors(rawTokens, schema));
   // Asset checks below derive their expectations from tokens.json, so stop on schema errors first.
   exitOnErrors();
   const config = loadTokensConfig(ROOT);

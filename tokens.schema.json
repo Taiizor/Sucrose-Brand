@@ -4,7 +4,7 @@
   "title": "Sucrose Wallpaper Engine Brand Tokens",
   "description": "Schema for tokens.json configuring brand metadata, SVG/PNG rendering parameters, output matrices, portal behavior, and theme color palettes.",
   "type": "object",
-  "required": ["meta", "themes"],
+  "required": ["meta", "rendering", "themes"],
   "additionalProperties": false,
   "definitions": {
     "hexColor": {
@@ -49,7 +49,10 @@
     },
     "meta": {
       "type": "object",
-      "required": ["brandName", "productName", "subtitle", "emblemName", "tagline", "platforms", "version"],
+      "required": [
+        "brandName", "productName", "subtitle", "emblemName", "tagline",
+        "defaultTheme", "iconBaseName", "platforms", "version"
+      ],
       "additionalProperties": false,
       "properties": {
         "brandName": { "type": "string", "minLength": 1 },
@@ -79,10 +82,19 @@
       "type": "object",
       "description": "Controls all copy, typography, geometry, sheet surfaces, export sizes, and portal defaults.",
       "additionalProperties": false,
+      "required": [
+        "typography", "banner", "mark", "overview", "previewSheet", "portal", "outputs", "badges",
+        "microsoftStore", "discord", "trayMenu", "social", "repoBanner"
+      ],
       "properties": {
         "typography": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "fontFamily", "wordmarkText", "horizontalSubtitle", "stackedSubtitle",
+            "wordmarkLetterSpacing", "wordmarkColorLight", "wordmarkColorDark",
+            "subtitleColorLight", "subtitleColorDark"
+          ],
           "properties": {
             "fontFamily": { "type": "string", "minLength": 1 },
             "wordmarkText": { "type": "string", "minLength": 1 },
@@ -98,6 +110,13 @@
         "banner": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "headline", "subtitle", "tagline", "headlineColor", "subtitleColor", "taglineColor",
+            "pillTextColor", "platforms", "platformSeparator", "socialSize", "heroSize",
+            "redditDesktopSizes", "redditMobileSizes", "glowPrimaryOpacity", "glowSecondaryOpacity",
+            "ringOpacity", "showRings", "showSubtitle", "showAccentBar", "showPlatformPill",
+            "showThemeLabel", "themeLabelSuffix"
+          ],
           "properties": {
             "headline": { "type": "string", "minLength": 1 },
             "subtitle": { "type": "string" },
@@ -135,6 +154,13 @@
         "mark": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "dOut", "rotationDeg", "scale", "smallScaleMultiplier", "opticalSmallMaxPx",
+            "tileMarkScale", "tilePadding", "tileRadius", "tileGlowOpacity", "tileTrimOpacityTop",
+            "castShadowOffset", "overlapShadowColor", "overlapShadowOpacity", "glassHighlightColor",
+            "glassHighlightOpacity", "glassHighlightWidth", "monoDarkColor", "monoLightColor",
+            "monoPausedColor", "monoPausedOpacity", "monoGapWidth"
+          ],
           "properties": {
             "dOut": { "type": "number", "exclusiveMinimum": 0 },
             "rotationDeg": { "type": "number", "minimum": -360, "maximum": 360 },
@@ -162,6 +188,10 @@
         "overview": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "showHeader", "columns", "headerTitle", "headerSubtitle", "canvasBg", "headerBg",
+            "lightCellBg", "darkCellBg"
+          ],
           "properties": {
             "showHeader": { "type": "boolean" },
             "columns": { "type": "integer", "minimum": 1, "maximum": 9 },
@@ -176,6 +206,11 @@
         "previewSheet": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "canvasBg", "headerBg", "lightCardBg", "darkCardBg", "swatchCardBg",
+            "lightSectionTitle", "darkSectionTitle", "bannerSectionTitle", "monoSectionTitle",
+            "platformSectionTitle"
+          ],
           "properties": {
             "canvasBg": { "$ref": "#/definitions/hexColor" },
             "headerBg": { "$ref": "#/definitions/hexColor" },
@@ -192,6 +227,9 @@
         "portal": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "title", "subtitle", "defaultColorMode", "cssVarPrefix", "lightStageBg", "darkStageBg"
+          ],
           "properties": {
             "title": { "type": "string", "minLength": 1 },
             "subtitle": { "type": "string" },
@@ -204,6 +242,10 @@
         "outputs": {
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "markPngSizes", "appIconPngSizes", "windowsIcoSizes", "windowsTrayIcoSizes",
+            "linuxHicolorSizes", "wordmarkHorizontalPngWidth", "wordmarkStackedPngWidth"
+          ],
           "properties": {
             "markPngSizes": { "$ref": "#/definitions/sizeList" },
             "appIconPngSizes": { "$ref": "#/definitions/sizeList" },
@@ -218,6 +260,10 @@
           "type": "object",
           "description": "Localized dark/light store & download badges generated under each brands/<slug>/badges/.",
           "additionalProperties": false,
+          "required": [
+            "size", "pngWidth", "radius", "fontFamily", "borderOpacity", "glowOpacity",
+            "showAccentBar", "showSucroseMark", "modes", "providers", "locales"
+          ],
           "properties": {
             "size": { "$ref": "#/definitions/pixelDimensions" },
             "pngWidth": { "type": "integer", "minimum": 120, "maximum": 4096 },
@@ -268,6 +314,10 @@
           "type": "object",
           "description": "Microsoft Partner Center desktop Store listing images (squares and non-stretched rectangular scenes).",
           "additionalProperties": false,
+          "required": [
+            "enabled", "themes", "filePrefix", "faviconMaxPx", "includePlatformPill", "variants",
+            "squareSizes", "tileSizes", "scenes"
+          ],
           "properties": {
             "enabled": { "type": "boolean" },
             "themes": {
@@ -307,6 +357,7 @@
           "type": "object",
           "description": "Shared theme-independent Discord Rich Presence assets under shared/discord/{animals,robots,monsters}/.",
           "additionalProperties": false,
+          "required": ["enabled", "size", "includeContactSheet", "animals", "robots", "monsters"],
           "properties": {
             "enabled": { "type": "boolean" },
             "size": { "type": "integer", "minimum": 128, "maximum": 1024 },
@@ -314,6 +365,7 @@
             "animals": {
               "type": "object",
               "additionalProperties": false,
+              "required": ["enabled", "collections"],
               "properties": {
                 "enabled": { "type": "boolean" },
                 "collections": {
@@ -329,6 +381,7 @@
             "robots": {
               "type": "object",
               "additionalProperties": false,
+              "required": ["enabled", "collections"],
               "properties": {
                 "enabled": { "type": "boolean" },
                 "collections": {
@@ -344,6 +397,7 @@
             "monsters": {
               "type": "object",
               "additionalProperties": false,
+              "required": ["enabled", "collections"],
               "properties": {
                 "enabled": { "type": "boolean" },
                 "collections": {
@@ -362,6 +416,7 @@
           "type": "object",
           "description": "Shared theme-agnostic tray ContextMenuStrip replacement icons for Sucrose.Shared.Launcher/Assets under shared/tray/menu/.",
           "additionalProperties": false,
+          "required": ["enabled", "pngSize", "icoSizes", "includeContactSheet", "items"],
           "properties": {
             "enabled": { "type": "boolean" },
             "pngSize": { "type": "integer", "minimum": 16, "maximum": 512 },
@@ -395,6 +450,7 @@
           "type": "object",
           "description": "Shared Soft Glass Studio circular social platform icons for Sucrose.Portal/Assets/Social under shared/social-media/.",
           "additionalProperties": false,
+          "required": ["enabled", "pngSize", "includeContactSheet", "items"],
           "properties": {
             "enabled": { "type": "boolean" },
             "pngSize": { "type": "integer", "minimum": 16, "maximum": 512 },
@@ -421,6 +477,13 @@
           "type": "object",
           "description": "Unified repository GitHub Social Preview banner (shared/banners/github-social-preview) using meta.defaultTheme.",
           "additionalProperties": false,
+          "required": [
+            "enabled", "size", "repository", "title", "subtitle", "headline", "tagline",
+            "matrixHeader", "defaultBadgeSuffix", "formatsLabel", "chips", "showGrid",
+            "gridOpacity", "showRings", "showDefaultBadge", "canvasStartColor", "canvasMidColor",
+            "canvasEndColor", "cardStartColor", "cardEndColor", "headlineColor", "subtitleColor",
+            "taglineColor"
+          ],
           "properties": {
             "enabled": { "type": "boolean" },
             "size": { "$ref": "#/definitions/pixelDimensions" },

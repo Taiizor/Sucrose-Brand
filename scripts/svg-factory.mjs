@@ -3,7 +3,6 @@
  * Every text label, font, color override, and geometry parameter is driven by `tokens.json` (`rendering`).
  */
 
-import { DEFAULT_RENDERING } from './palettes.mjs';
 import { measureTextPx } from './render-helper.mjs';
 
 const CX = 512;
@@ -66,7 +65,7 @@ export function buildKineticNotchArmPath(dOut = 198) {
  * Renders the 3-arm cyclically woven glass prism group with symmetric corner overlap shading
  * and continuous translucent white bevel highlights.
  */
-export function buildMarkLayers(theme, uid, scale = DEFAULT_RENDERING.mark.scale, markCfg = DEFAULT_RENDERING.mark) {
+export function buildMarkLayers(theme, uid, scale, markCfg) {
   const barLocal = buildKineticNotchArmPath(markCfg.dOut);
   const rotOff = markCfg.rotationDeg || 0;
   const rots = [0, 120, 240];
@@ -117,7 +116,7 @@ export function buildMarkLayers(theme, uid, scale = DEFAULT_RENDERING.mark.scale
 }
 
 /** Builds a monochrome stencil SVG with configurable separation gaps across the woven folds. */
-export function buildMonoSvg(uid, fill = 'currentColor', opacity = 1, markCfg = DEFAULT_RENDERING.mark) {
+export function buildMonoSvg(uid, fill, opacity, markCfg) {
   const barLocal = buildKineticNotchArmPath(markCfg.dOut);
   const rotOff = markCfg.rotationDeg || 0;
   const defs =
@@ -143,7 +142,7 @@ export function buildMonoSvg(uid, fill = 'currentColor', opacity = 1, markCfg = 
 }
 
 /** Builds reusable vector layers (defs + group) for the squircle app icon container. */
-export function buildAppIconLayers(theme, uid, markCfg = DEFAULT_RENDERING.mark) {
+export function buildAppIconLayers(theme, uid, markCfg) {
   const tileLayers = buildMarkLayers(theme, `${uid}-mark`, markCfg.scale, markCfg);
   const pad = markCfg.tilePadding ?? 32;
   const boxSize = 1024 - pad * 2;
@@ -180,7 +179,7 @@ export function buildAppIconLayers(theme, uid, markCfg = DEFAULT_RENDERING.mark)
 }
 
 /** Computes layout metrics for horizontal typographic lockup using typography tokens. */
-export function getHorizontalWordmarkMetrics(typo = DEFAULT_RENDERING.typography) {
+export function getHorizontalWordmarkMetrics(typo) {
   const fullText = typo.horizontalSubtitle
     ? `${typo.wordmarkText} ${typo.horizontalSubtitle}`
     : typo.wordmarkText;
@@ -226,7 +225,7 @@ export function getHorizontalWordmarkMetrics(typo = DEFAULT_RENDERING.typography
 }
 
 /** Builds horizontal or stacked typographic lockup SVG using typography tokens. */
-function buildWordmark(theme, uid, { layout, mode }, rendering = DEFAULT_RENDERING) {
+function buildWordmark(theme, uid, { layout, mode }, rendering) {
   const typo = rendering.typography;
   const markCfg = rendering.mark;
   const dark = mode === 'dark';
@@ -312,7 +311,7 @@ function placeCenteredMark(theme, uid, mx, my, markSize, markCfg) {
 }
 
 /** Builds widescreen social / hero brand banners (`1280x640`, `1920x1080`, `2400x1200`, `3840x2160`) driven by `rendering.banner`. */
-function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering = DEFAULT_RENDERING) {
+function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering) {
   const bn = rendering.banner;
   const markCfg = rendering.mark;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
@@ -434,9 +433,9 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
  * Builds ultra-wide Reddit community banners (`1072x128` Desktop, `1080x128` Mobile)
  * with strictly centered safe-zone lockups so wide/mobile crops never clip the mark or wordmark.
  */
-function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, rendering = DEFAULT_RENDERING) {
-  const bn = rendering.banner || DEFAULT_RENDERING.banner;
-  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, rendering) {
+  const bn = rendering.banner;
+  const markCfg = rendering.mark;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
   const layers = buildMarkLayers(theme, `${uid}-m`, markCfg.scale, markCfg);
   const isDesktop = variant === 'desktop';
@@ -595,7 +594,7 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
 /**
  * Generates the complete vector asset map for one theme using `rendering` tokens.
  */
-export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
+export function buildBrandSvgs(theme, rendering) {
   const uid = `sucrose-${theme.id}`;
   const markCfg = rendering.mark;
 
@@ -631,7 +630,7 @@ export function buildBrandSvgs(theme, rendering = DEFAULT_RENDERING) {
 /**
  * Generates a pure-vector overview contact sheet for all configured themes.
  */
-export function buildOverviewSvg(themes, rendering = DEFAULT_RENDERING) {
+export function buildOverviewSvg(themes, rendering) {
   const ov = rendering.overview;
   const markCfg = rendering.mark;
   const cols = ov.columns || 3;
@@ -776,9 +775,9 @@ function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCf
  * Generates a localized Sucrose-branded store/download badge SVG (`dark` or `light`)
  * using theme gradients, border glow, optional Kinetic Notch emblem, and BCP-47 text config.
  */
-export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, entry, mode }, rendering = DEFAULT_RENDERING) {
-  const bCfg = rendering.badges || DEFAULT_RENDERING.badges;
-  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, entry, mode }, rendering) {
+  const bCfg = rendering.badges;
+  const markCfg = rendering.mark;
   const [W, H] = bCfg.size || [500, 148];
   const k = Math.min(W / 500, H / 148);
   const rx = (bCfg.radius ?? 22) * k;
@@ -876,9 +875,9 @@ export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, ent
  * Generates a full-bleed square dark-canvas Box Art / Store Tile SVG for Microsoft Partner Center.
  * Uses square outer bounds (`rx=0`) so Storefront rounding applies cleanly without double-cropped corners.
  */
-export function buildMicrosoftStoreTileSvg(theme, size = 1080, rendering = DEFAULT_RENDERING) {
-  const bn = rendering.banner || DEFAULT_RENDERING.banner;
-  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+export function buildMicrosoftStoreTileSvg(theme, size = 1080, rendering) {
+  const bn = rendering.banner;
+  const markCfg = rendering.mark;
   const uid = `ms-${theme.id}-tile`;
   const mx = size * 0.5;
   const my = size * 0.5;
@@ -892,10 +891,10 @@ export function buildMicrosoftStoreTileSvg(theme, size = 1080, rendering = DEFAU
  * Generates aspect-tuned (non-stretched) Microsoft Store Partner Center artwork SVGs
  * in either `clean` (text-free storefront safe zone) or `branded` (typographic lockup) mode.
  */
-export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, variant }, rendering = DEFAULT_RENDERING) {
-  const bn = rendering.banner || DEFAULT_RENDERING.banner;
-  const msCfg = rendering.microsoftStore || DEFAULT_RENDERING.microsoftStore;
-  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, variant }, rendering) {
+  const bn = rendering.banner;
+  const msCfg = rendering.microsoftStore;
+  const markCfg = rendering.mark;
   const family = rendering.typography.fontFamily;
   const fontAttr = escapeXml(family);
   const uid = `ms-${theme.id}-${width}x${height}-${variant}`;
@@ -994,8 +993,8 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
  * driven by `rendering.repoBanner` and `meta.defaultTheme`.
  */
 export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
-  const rb = rendering.repoBanner || DEFAULT_RENDERING.repoBanner;
-  const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
+  const rb = rendering.repoBanner;
+  const markCfg = rendering.mark;
   const fontAttr = escapeXml(rendering.typography.fontFamily);
   const [W, H] = rb.size || rendering.banner?.socialSize || [1280, 640];
   const uid = 'repo-sp';
