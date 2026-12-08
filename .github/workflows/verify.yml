@@ -29,3 +29,6 @@ jobs:
 
       - name: Run verification suite
         run: bun run verify
+
+      - name: Check generated outputs are up to date
+        run: bun run check:drift

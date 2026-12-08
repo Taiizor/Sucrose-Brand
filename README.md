@@ -24,7 +24,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   └── workflows/
 │       ├── pages.yml           # Verify & deploy static Pages for develop
 │       ├── release.yml         # Tag/manual ZIP release bundle workflow
-│       └── verify.yml          # PR verification gate (tokens, SVGs, links)
+│       └── verify.yml          # PR gate (tokens, SVGs, links, stale outputs)
 ├── .editorconfig               # Consistent UTF-8, LF & 2-space formatting
 ├── .gitattributes              # LF normalization + strict binary rules
 ├── .gitignore                  # Deps, archives, OS, _site, dist, editors
@@ -51,6 +51,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   ├── render-helper.mjs       # @resvg/resvg-js rasterizer & compositor
 │   ├── portal-builder.mjs      # Offline-capable index.html generator
 │   ├── verify.mjs              # Schema, SVG bbox, link & LF verifier
+│   ├── check-drift.mjs         # Fails when committed SVG/JSON/HTML are stale
 │   └── bundle.mjs              # Zero-dep ZIP packager for dist/ archives
 ├── shared/                     # Theme-independent shared assets
 │   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
@@ -272,8 +273,11 @@ From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
 bun run verify               # validates schema, SVGs, links & LF endings
+bun run check:drift          # regenerates, fails on stale SVG/JSON/HTML
 bun run bundle               # writes theme/shared/full ZIPs into dist/
 ```
+
+Raster outputs (PNG, ICO, ICNS) are rendered with system fonts (`Segoe UI`), so regenerate and commit them from Windows. CI runs `check:drift` on Linux and compares only the font-independent outputs: every SVG, every JSON file, and `index.html`.
 
 Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
