@@ -1609,7 +1609,9 @@ function renderTheme(slug) {
   document.getElementById('fav-16').href = base + '/png/mark/mark-16.png';
   document.getElementById('fav-apple').href = base + '/png/app-icon/app-icon-256.png';
   document.getElementById('hdr-emblem').src = base + '/svg/mark.svg';
-  document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role;
+  // The default marker comes from meta.defaultTheme, so theme roles never have to name it.
+  const isDefault = theme.slug === DATA.portalConfig.defaultSlug;
+  document.getElementById('p-role').textContent = '0' + theme.index + ' · ' + theme.role + (isDefault ? ' · Default' : '');
   document.getElementById('p-title').textContent = theme.name;
   document.getElementById('p-desc').textContent = theme.description;
   panel.setAttribute('aria-labelledby', 'tab-' + theme.slug);

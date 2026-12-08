@@ -85,7 +85,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
     ├── 02-ocean-mint/          # Cool Hydro Variant
     ├── 03-prism-vivid/         # High-Energy Primary Triad
     ├── 04-sunrise-warm/        # Warm Sunset & Plum
-    ├── 05-aurora-nordic/       # Primary Brand Default (Glacial · Indigo)
+    ├── 05-aurora-nordic/       # Glacial Nordic Variant (Teal · Indigo)
     ├── 06-sucrose-classic/     # Heritage Vivid Sky · Leaf · Gold
     ├── 07-slate-ice/           # Minimal Enterprise Blue & Slate
     ├── 08-pastel-silk/         # Soft Periwinkle · Sage · Peach
@@ -148,52 +148,52 @@ brands/01-satin-spectrum/
 | 02 | **Ocean & Mint**<br>[`02-ocean-mint`](./brands/02-ocean-mint/) | Cool Hydro | `#60A5FA` →<br>`#2563EB` | `#38BDF8` →<br>`#0284C7` | `#34D399` →<br>`#0D9488` |
 | 03 | **Prism Vivid**<br>[`03-prism-vivid`](./brands/03-prism-vivid/) | Primary Triad | `#38BDF8` →<br>`#1D4ED8` | `#FCD34D` →<br>`#F59E0B` | `#FB7185` →<br>`#E11D48` |
 | 04 | **Sunrise Warm**<br>[`04-sunrise-warm`](./brands/04-sunrise-warm/) | Warm Atmospheric | `#FBBF24` →<br>`#EA580C` | `#FB7185` →<br>`#DB2777` | `#A78BFA` →<br>`#6D28D9` |
-| 05 | **Aurora Nordic**<br>[`05-aurora-nordic`](./brands/05-aurora-nordic/) | Brand Default | `#5EEAD4` →<br>`#0F766E` | `#60A5FA` →<br>`#2563EB` | `#A5B4FC` →<br>`#4F46E5` |
+| 05 | **Aurora Nordic**<br>[`05-aurora-nordic`](./brands/05-aurora-nordic/) | Glacial Nordic | `#5EEAD4` →<br>`#0F766E` | `#60A5FA` →<br>`#2563EB` | `#A5B4FC` →<br>`#4F46E5` |
 | 06 | **Sucrose Classic**<br>[`06-sucrose-classic`](./brands/06-sucrose-classic/) | Heritage Tribute | `#38BDF8` →<br>`#2563EB` | `#4ADE80` →<br>`#16A34A` | `#FDE047` →<br>`#EAB308` |
 | 07 | **Slate Ice**<br>[`07-slate-ice`](./brands/07-slate-ice/) | Mono-Accent | `#38BDF8` →<br>`#0284C7` | `#E2E8F0` →<br>`#94A3B8` | `#64748B` →<br>`#334155` |
 | 08 | **Pastel Silk**<br>[`08-pastel-silk`](./brands/08-pastel-silk/) | Soft Aesthetic | `#93C5FD` →<br>`#6366F1` | `#86EFAC` →<br>`#34D399` | `#FDBA74` →<br>`#F472B6` |
 | 09 | **Royal Gold**<br>[`09-royal-gold`](./brands/09-royal-gold/) | Deep Dark | `#60A5FA` →<br>`#1E40AF` | `#2DD4BF` →<br>`#0F766E` | `#FCD34D` →<br>`#D97706` |
 
-### Default Theme Spotlight (`05-aurora-nordic`)
+### Default Theme Spotlight (`04-sunrise-warm`)
 
 <p align="center">
-  <a href="./brands/05-aurora-nordic/preview-sheet.png">
-    <img src="./brands/05-aurora-nordic/preview-sheet.png" alt="Aurora Nordic Default Brand Sheet" width="100%" />
+  <a href="./brands/04-sunrise-warm/preview-sheet.png">
+    <img src="./brands/04-sunrise-warm/preview-sheet.png" alt="Sunrise Warm Default Brand Sheet" width="100%" />
   </a>
 </p>
 
 <table>
   <tr>
     <td colspan="2" align="center">
-      <a href="./brands/05-aurora-nordic/png/banners/banner-reddit-desktop-2144x256.png">
-        <img src="./brands/05-aurora-nordic/png/banners/banner-reddit-desktop-1072x128.png" alt="Aurora Nordic Reddit Desktop Banner" width="100%" />
+      <a href="./brands/04-sunrise-warm/png/banners/banner-reddit-desktop-2144x256.png">
+        <img src="./brands/04-sunrise-warm/png/banners/banner-reddit-desktop-1072x128.png" alt="Sunrise Warm Reddit Desktop Banner" width="100%" />
       </a>
       <br><sub><b>Reddit Desktop Banner</b> - <code>1072x128</code> / <code>2144x256</code></sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <a href="./brands/05-aurora-nordic/png/banners/banner-reddit-mobile-2160x256.png">
-        <img src="./brands/05-aurora-nordic/png/banners/banner-reddit-mobile-1080x128.png" alt="Aurora Nordic Reddit Mobile Banner" width="100%" />
+      <a href="./brands/04-sunrise-warm/png/banners/banner-reddit-mobile-2160x256.png">
+        <img src="./brands/04-sunrise-warm/png/banners/banner-reddit-mobile-1080x128.png" alt="Sunrise Warm Reddit Mobile Banner" width="100%" />
       </a>
       <br><sub><b>Reddit Mobile Banner</b> - <code>1080x128</code> / <code>2160x256</code></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="./brands/05-aurora-nordic/badges/png/microsoft-en-GB-dark.png">
-        <img src="./brands/05-aurora-nordic/badges/png/microsoft-en-GB-dark.png" alt="Microsoft Store Badge" width="240" />
+      <a href="./brands/04-sunrise-warm/badges/png/microsoft-en-GB-dark.png">
+        <img src="./brands/04-sunrise-warm/badges/png/microsoft-en-GB-dark.png" alt="Microsoft Store Badge" width="240" />
       </a>
-      <a href="./brands/05-aurora-nordic/badges/png/github-en-GB-dark.png">
-        <img src="./brands/05-aurora-nordic/badges/png/github-en-GB-dark.png" alt="GitHub Releases Badge" width="240" />
+      <a href="./brands/04-sunrise-warm/badges/png/github-en-GB-dark.png">
+        <img src="./brands/04-sunrise-warm/badges/png/github-en-GB-dark.png" alt="GitHub Releases Badge" width="240" />
       </a>
     </td>
     <td width="50%" align="center">
-      <a href="./brands/05-aurora-nordic/badges/png/sourceforge-en-GB-dark.png">
-        <img src="./brands/05-aurora-nordic/badges/png/sourceforge-en-GB-dark.png" alt="SourceForge Badge" width="240" />
+      <a href="./brands/04-sunrise-warm/badges/png/sourceforge-en-GB-dark.png">
+        <img src="./brands/04-sunrise-warm/badges/png/sourceforge-en-GB-dark.png" alt="SourceForge Badge" width="240" />
       </a>
-      <a href="./brands/05-aurora-nordic/badges/png/sucrose-en-GB-dark.png">
-        <img src="./brands/05-aurora-nordic/badges/png/sucrose-en-GB-dark.png" alt="Official Sucrose Website Badge" width="240" />
+      <a href="./brands/04-sunrise-warm/badges/png/sucrose-en-GB-dark.png">
+        <img src="./brands/04-sunrise-warm/badges/png/sucrose-en-GB-dark.png" alt="Official Sucrose Website Badge" width="240" />
       </a>
     </td>
   </tr>
@@ -240,10 +240,10 @@ brands/01-satin-spectrum/
       <br><sub><b>Discord Monsters (36)</b> - <code>shared/discord/monsters/</code></sub>
     </td>
     <td width="50%" align="center">
-      <a href="./brands/05-aurora-nordic/png/banners/banner-1280x640.png">
-        <img src="./brands/05-aurora-nordic/png/banners/banner-1280x640.png" alt="Aurora Nordic App Social Banner" width="100%" />
+      <a href="./brands/04-sunrise-warm/png/banners/banner-1280x640.png">
+        <img src="./brands/04-sunrise-warm/png/banners/banner-1280x640.png" alt="Sunrise Warm App Social Banner" width="100%" />
       </a>
-      <br><sub><b>Aurora Nordic App Banner</b> - <code>brands/05-aurora-nordic/</code></sub>
+      <br><sub><b>Sunrise Warm App Banner</b> - <code>brands/04-sunrise-warm/</code></sub>
     </td>
   </tr>
 </table>
