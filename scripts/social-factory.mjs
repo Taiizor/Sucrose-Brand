@@ -205,16 +205,16 @@ export function buildSocialContactSheetSvg(items) {
         <rect x="16" y="16" width="${cardW * 0.5 - 22}" height="96" rx="12" fill="#F8F8F8" stroke="#E2E8F0"/>
         <image x="28" y="34" width="48" height="48" href="${it.pngUri}"/>
         <image x="90" y="42" width="32" height="32" href="${it.pngUri}"/>
-        <text x="24" y="102" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" fill="#475569">LIGHT 48 · 32</text>
+        <text x="24" y="102" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" fill="#475569">LIGHT 48 · 32</text>
         <!-- Dark Portal Surface (#202020) -->
         <rect x="${cardW * 0.5 + 6}" y="16" width="${cardW * 0.5 - 22}" height="96" rx="12" fill="#202020" stroke="#3F3F46"/>
         <image x="${cardW * 0.5 + 18}" y="34" width="48" height="48" href="${it.pngUri}"/>
         <image x="${cardW * 0.5 + 80}" y="42" width="32" height="32" href="${it.pngUri}"/>
-        <text x="${cardW * 0.5 + 14}" y="102" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" fill="#CBD5E1">DARK 48 · 32</text>
+        <text x="${cardW * 0.5 + 14}" y="102" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" fill="#CBD5E1">DARK 48 · 32</text>
         <!-- Metadata -->
-        <text x="18" y="144" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">${it.label}</text>
-        <text x="18" y="168" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#94A3B8">${it.target}</text>
-        <text x="18" y="196" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#7DD3FC">${it.id}.{svg,png}</text>
+        <text x="18" y="144" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">${it.label}</text>
+        <text x="18" y="168" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="11.5" fill="#94A3B8">${it.target}</text>
+        <text x="18" y="196" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#7DD3FC">${it.id}.{svg,png}</text>
       </g>`;
   });
 
@@ -222,8 +222,8 @@ export function buildSocialContactSheetSvg(items) {
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n` +
     `<rect width="${W}" height="${H}" fill="#090C14"/>\n` +
     `<rect width="${W}" height="${headH - 16}" fill="#0D111C"/>\n` +
-    `<text x="${padX}" y="44" font-family="'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">SUCROSE PORTAL — SOCIAL PLATFORM ICONS (${items.length})</text>\n` +
-    `<text x="${padX}" y="72" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">Architectural Kinetic Split-Plane icons for Sucrose.Portal/Assets/Social · Light (#F8F8F8) &amp; Dark (#202020) @ 48px / 32px</text>\n` +
+    `<text x="${padX}" y="44" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">SUCROSE PORTAL — SOCIAL PLATFORM ICONS (${items.length})</text>\n` +
+    `<text x="${padX}" y="72" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">Architectural Kinetic Split-Plane icons for Sucrose.Portal/Assets/Social · Light (#F8F8F8) &amp; Dark (#202020) @ 48px / 32px</text>\n` +
     `${cards}\n</svg>\n`
   );
 }

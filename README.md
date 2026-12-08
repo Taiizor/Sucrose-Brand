@@ -33,6 +33,7 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 ├── README.md                   # Brand manual & asset sync reference
 ├── bun.lock                    # Reproducible Bun dependency lockfile
 ├── favicon.ico                 # Default-theme multi-res GitHub Pages favicon
+├── fonts/                      # Bundled OFL fonts used by every render
 ├── index.html                  # Interactive offline Brand Kit & Explorer
 ├── overview-9-themes.png       # 3x3 high-res comparison grid (9 themes)
 ├── overview-9-themes.svg       # Pure-vector 3x3 comparison sheet
@@ -48,10 +49,11 @@ Built around the symmetric 3-arm woven glass **Kinetic Notch** mark in **9 coord
 │   ├── social-factory.mjs      # 7 Portal social media coin vectors
 │   ├── discord-factory.mjs     # 108 circle-safe Discord RPC vector assets
 │   ├── containers.mjs          # Native .ico (PNG/DIB) & .icns encoders
-│   ├── render-helper.mjs       # @resvg/resvg-js rasterizer & compositor
+│   ├── render-helper.mjs       # Rasterizer, text measuring & outlining
+│   ├── fonts.mjs               # Bundled font set & glyph coverage check
 │   ├── portal-builder.mjs      # Offline-capable index.html generator
 │   ├── verify.mjs              # Schema, SVG bbox, link & LF verifier
-│   ├── check-drift.mjs         # Fails when committed SVG/JSON/HTML are stale
+│   ├── check-drift.mjs         # Fails when any committed output is stale
 │   └── bundle.mjs              # Zero-dep ZIP packager for dist/ archives
 ├── shared/                     # Theme-independent shared assets
 │   ├── svg/                    # mark-mono.svg + dark/light/paused SVG
@@ -273,11 +275,11 @@ From the repository root (requires [Bun](https://bun.sh) and `@resvg/resvg-js`):
 bun install                  # installs @resvg/resvg-js (or set RESVG_PKG_PATH)
 bun run generate             # runs scripts/generate.mjs
 bun run verify               # validates schema, SVGs, links & LF endings
-bun run check:drift          # regenerates, fails on stale SVG/JSON/HTML
+bun run check:drift          # regenerates, fails on any stale output
 bun run bundle               # writes theme/shared/full ZIPs into dist/
 ```
 
-Raster outputs (PNG, ICO, ICNS) are rendered with system fonts (`Segoe UI`), so regenerate and commit them from Windows. CI runs `check:drift` on Linux and compares only the font-independent outputs: every SVG, every JSON file, and `index.html`.
+Output is byte-identical on Windows, macOS, and Linux because rendering depends only on the files in this repository (see [Fonts](#fonts)). CI runs `check:drift` on pull requests, on pushes to `develop`, and before releases, and fails if any committed asset differs from a fresh build.
 
 Partial rebuild targets:
 - `bun run scripts/generate.mjs --badges-only` - regenerates localized store SVG/PNG badges (`brands/*/badges/`) and `index.html`.
@@ -291,7 +293,30 @@ Partial rebuild targets:
 - `bun run scripts/generate.mjs --overview-only` - regenerates only `overview-9-themes.svg` & `overview-9-themes.png`.
 - `bun run scripts/generate.mjs --portal-only` - regenerates only `index.html`.
 
-Adding a new badge language (for example `es-ES`) requires only adding an entry under `rendering.badges.locales` in `tokens.json` using canonical BCP-47 `<lang>-<REGION>` format (`en-GB`, `ja-JP`, `tr-TR`, `zh-CN`, `es-ES`) and running `bun run scripts/generate.mjs --badges-only`.
+Adding a new badge language (for example `es-ES`) requires only adding an entry under `rendering.badges.locales` in `tokens.json` using canonical BCP-47 `<lang>-<REGION>` format (`en-GB`, `ja-JP`, `tr-TR`, `zh-CN`, `es-ES`) and running `bun run scripts/generate.mjs --badges-only`. Scripts that Inter does not cover (Japanese, Chinese, Korean, Arabic, and so on) also need a matching font in `fonts/`; see [Fonts](#fonts).
+
+### Fonts
+
+Every render uses only the fonts in [`fonts/`](./fonts/); system fonts are never loaded:
+
+| File | Family | Used for | License |
+|---|---|---|---|
+| `Inter-{Regular,Medium,SemiBold,Bold,ExtraBold}.ttf` | Inter 4.1 | All Latin text (weights 400-800) | [OFL 1.1](./fonts/LICENSE-Inter.txt) |
+| `CascadiaMono-{Regular,SemiBold}.ttf` | Cascadia Mono 2407.24 | Monospace labels on contact sheets | [OFL 1.1](./fonts/LICENSE-CascadiaMono.txt) |
+| `NotoSansJP-Medium-Subset.otf` | Noto Sans JP (subset) | `ja-JP` badge captions | [OFL 1.1](./fonts/LICENSE-NotoSansCJK.txt) |
+| `NotoSansSC-Medium-Subset.otf` | Noto Sans SC (subset) | `zh-CN` badge captions | [OFL 1.1](./fonts/LICENSE-NotoSansCJK.txt) |
+
+Layouts measure text with these fonts instead of estimating its width, and every `<text>` element in the written SVG files is converted to glyph outlines, so the SVGs look the same on machines without the fonts. The original string stays in the outline group's `aria-label`. Generation stops with an error when a text uses a character that none of the fonts can draw.
+
+The two CJK fonts are subsets that hold only the characters of the current badge captions. After adding or changing a Japanese or Chinese caption, rebuild the matching subset from the full font in [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk) (`Sans/SubsetOTF/JP/NotoSansJP-Medium.otf` or `Sans/SubsetOTF/SC/NotoSansSC-Medium.otf`) with [fontTools](https://github.com/fonttools/fonttools), passing every character that locale's captions use:
+
+```sh
+pyftsubset NotoSansJP-Medium.otf --text="から入手" \
+  --layout-features='*' --name-IDs='*' --name-languages='*' \
+  --notdef-outline --output-file=fonts/NotoSansJP-Medium-Subset.otf
+```
+
+Keep the two character sets disjoint. resvg picks a fallback glyph by font load order, so a Han character present in both subsets would always be drawn in its Japanese form.
 
 ---
 

@@ -4,6 +4,7 @@
  */
 
 import { DEFAULT_RENDERING } from './palettes.mjs';
+import { measureTextPx } from './render-helper.mjs';
 
 const CX = 512;
 const CY = 548;
@@ -207,8 +208,8 @@ export function getHorizontalWordmarkMetrics(typo = DEFAULT_RENDERING.typography
 
   const height = 280;
   const textX = 276;
-  const estTextW = Math.max(0, estimateTextPx(fullText, fs) * 0.9 + Math.max(0, fullText.length - 1) * ls);
-  const width = Math.max(1280, Math.ceil((textX + estTextW + 70) / 10) * 10);
+  const textW = measureTextPx(fullText, fs, { weight: 700, letterSpacing: ls, family: typo.fontFamily });
+  const width = Math.max(1280, Math.ceil((textX + textW + 70) / 10) * 10);
   return {
     width,
     height,
@@ -324,21 +325,19 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
   const visibleMarkW = 643 * markScale;
   const headlineFs = 114 * k;
   const headlineLs = -3 * k;
-  const headlineEstW = Math.max(
-    0,
-    estimateTextPx(bn.headline, headlineFs) * 0.9 + Math.max(0, bn.headline.length - 1) * headlineLs
-  );
+  const family = rendering.typography.fontFamily;
+  const headlineEstW = measureTextPx(bn.headline, headlineFs, { weight: 700, letterSpacing: headlineLs, family });
   const showSubtitle = bn.showSubtitle !== false && Boolean(bn.subtitle);
   const subtitleFs = 38 * k;
   const subtitleLs = -0.4 * k;
   const subtitleEstW = showSubtitle
-    ? Math.max(0, estimateTextPx(bn.subtitle, subtitleFs) * 0.88 + Math.max(0, bn.subtitle.length - 1) * subtitleLs)
+    ? measureTextPx(bn.subtitle, subtitleFs, { weight: 600, letterSpacing: subtitleLs, family })
     : 0;
   const taglineFs = 22 * k;
-  const taglineEstW = bn.tagline ? estimateTextPx(bn.tagline, taglineFs) * 0.88 : 0;
+  const taglineEstW = bn.tagline ? measureTextPx(bn.tagline, taglineFs, { weight: 400, family }) : 0;
 
   const platformLine = (bn.platforms || []).join(bn.platformSeparator ?? '  ·  ');
-  const pillW = Math.max(240, Math.round(platformLine.length * 10.8 + 44));
+  const pillW = Math.max(240, Math.round(measureTextPx(platformLine, 18, { weight: 600, letterSpacing: 0.8, family }) + 44));
   const alignTargetW = showSubtitle ? Math.max(subtitleEstW, 240 * k) : Math.max(taglineEstW, 260 * k);
   const barW = Math.max(240 * k, Math.min(headlineEstW, Math.max(alignTargetW, includePill && platformLine ? pillW * k : 0)));
   const colW = Math.max(headlineEstW, subtitleEstW, taglineEstW, barW);
@@ -405,7 +404,7 @@ function buildBanner(theme, uid, { width, height, showPlatformPill }, rendering 
   if (bn.showThemeLabel) {
     const label = `${theme.name}${bn.themeLabelSuffix ? ` ${bn.themeLabelSuffix}` : ''}`;
     const labelFs = 14 * k;
-    const labelEstW = estimateTextPx(label, labelFs) * 0.86;
+    const labelEstW = measureTextPx(label, labelFs, { weight: 600, family });
     const badgeH = 34 * k;
     const badgeW = Math.max(168 * k, Math.round(74 * k + labelEstW));
     const bx = width - 36 * k - badgeW;
@@ -484,17 +483,16 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
   const tagFs = (isDesktop ? 14.5 : 15) * k;
   const pillFs = (isDesktop ? 12 : 12.5) * k;
 
-  const headlineW = Math.max(0, estimateTextPx(headline, titleFs) * 0.9 + Math.max(0, headline.length - 1) * titleLs);
-  const subtitleW = subtitle
-    ? Math.max(0, estimateTextPx(subtitle, subFs) * 0.88 + Math.max(0, subtitle.length - 1) * (-0.2 * k))
-    : 0;
+  const family = rendering.typography.fontFamily;
+  const headlineW = measureTextPx(headline, titleFs, { weight: 700, letterSpacing: titleLs, family });
+  const subtitleW = subtitle ? measureTextPx(subtitle, subFs, { weight: 600, letterSpacing: -0.2 * k, family }) : 0;
   const leftTextW = Math.max(headlineW, subtitleW);
   const leftW = visibleMarkW + markGap + leftTextW;
 
   const pillW = platformLine
-    ? Math.max(156 * k, estimateTextPx(platformLine, pillFs) * 0.86 + Math.max(0, platformLine.length - 1) * (0.5 * k) + 34 * k)
+    ? Math.max(156 * k, measureTextPx(platformLine, pillFs, { weight: 600, letterSpacing: 0.5 * k, family }) + 34 * k)
     : 0;
-  const tagW = tagline ? estimateTextPx(tagline, tagFs) * 0.84 : 0;
+  const tagW = tagline ? measureTextPx(tagline, tagFs, { weight: 500, family }) : 0;
   const midW = Math.max(pillW, tagW);
   const hasMid = midW > 0;
   const divGap = (isDesktop ? 20 : 18) * k;
@@ -503,7 +501,7 @@ function buildRedditBanner(theme, uid, { width, height, variant = 'desktop' }, r
   const themeLabel = `0${theme.index} · ${theme.name}`;
   const themeLabelFs = 12 * k;
   const themeCardW = showThemeCard
-    ? Math.max(134 * k, Math.round(estimateTextPx(themeLabel, themeLabelFs) * 0.84 + 34 * k))
+    ? Math.max(134 * k, Math.round(measureTextPx(themeLabel, themeLabelFs, { weight: 600, family }) + 34 * k))
     : 0;
   const themeGap = showThemeCard ? 20 * k : 0;
 
@@ -697,20 +695,11 @@ const GITHUB_OCTOCAT_PATH =
 const SOURCEFORGE_PATH =
   'M9.998 1.4648c-.088 0-.1761.0395-.2402.1036L.1016 11.2148c-.1361.1281-.1361.3444 0 .4805l9.1523 9.1348c.064.072.1522.1054.2402.1054.0881 0 .1743-.0414.2383-.1054l1.3692-1.3848c.136-.128.136-.3444 0-.4805l-7.172-7.1738a.4682.4682 0 010-.664l9.0782-9.0782c.1201-.12.1123-.2728.0723-.377-.04-.096-.1444-.207-.3125-.207H9.998zm4.5313 1.5918c-.088 0-.1762.0415-.2402.1055l-1.3926 1.3926c-.1361.128-.1361.3444 0 .4805l7.1719 7.1816c.088.088.1367.208.1367.3281 0 .1201-.0487.24-.1367.3281l-9.0782 9.0782c-.12.12-.1123.2728-.0722.377.04.096.1443.207.3125.207v-.0079H14c.088 0 .1762-.0316.2402-.0957l9.6563-9.6543c.072-.064.1035-.1521.1035-.2402 0-.088-.0395-.1762-.1035-.2402l-9.127-9.1348c-.064-.072-.1521-.1055-.2402-.1055zM11.4336 6.213c-.1125.005-.2164.1007-.211.2383.1442 2.2176-2.6425 2.7635-2.6425 6.246v.0235c0 2.1216 1.6026 3.8418 3.58 3.8418 1.9775 0 3.5782-1.7202 3.5782-3.8418v-.0234c0-.9848-.3679-1.9225-.7442-2.627-.072-.136-.2896-.087-.2656.041.6725 2.9943-1.0156 4.8507-1.0156 2.545 0-3.931-1.3943-5.7162-2.1309-6.3887a.2072.2072 0 00-.1484-.0547Z';
 
-function estimateTextPx(str, fontSize) {
-  let w = 0;
-  for (const ch of String(str)) {
-    const code = ch.codePointAt(0);
-    const wide = (code >= 0x2e80 && code <= 0x9fff) || (code >= 0xf900 && code <= 0xfaff) || (code >= 0xff00 && code <= 0xffef);
-    w += wide ? fontSize * 1.02 : fontSize * 0.56;
-  }
-  return w;
-}
-
-function fitFontSize(str, baseFs, maxWidth, minFs) {
-  const est = estimateTextPx(str, baseFs);
-  if (est <= maxWidth || est === 0) return baseFs;
-  return Math.max(minFs, baseFs * (maxWidth / est));
+/** Shrinks `baseFs` proportionally (down to `minFs`) until the measured text fits `maxWidth`. */
+function fitFontSize(str, baseFs, maxWidth, minFs, textOpts = {}) {
+  const width = measureTextPx(str, baseFs, textOpts);
+  if (width <= maxWidth || width === 0) return baseFs;
+  return Math.max(minFs, baseFs * (maxWidth / width));
 }
 
 function renderProviderIcon(iconKind, cx, cy, size, inkColor, theme, uid, markCfg, dark = true) {
@@ -795,7 +784,8 @@ export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, ent
   const rx = (bCfg.radius ?? 22) * k;
   const dark = mode === 'dark';
   const uid = `b-${theme.id}-${providerId}-${locale}-${mode}`;
-  const fontAttr = escapeXml(bCfg.fontFamily || rendering.typography.fontFamily);
+  const family = bCfg.fontFamily || rendering.typography.fontFamily;
+  const fontAttr = escapeXml(family);
 
   const bgStops = dark ? theme.tileBg : ['#FFFFFF', '#F3F6FB'];
   const ink = dark ? '#F8FAFC' : '#0F172A';
@@ -855,14 +845,14 @@ export function buildStoreBadgeSvg(theme, { providerId, providerCfg, locale, ent
 
   let textSvg = '';
   if (entry.titleFirst) {
-    const tFs = fitFontSize(titleStr, 31 * k, maxTextW, 19 * k);
-    const cFs = fitFontSize(capStr, 20 * k, maxTextW, 14 * k);
+    const tFs = fitFontSize(titleStr, 31 * k, maxTextW, 19 * k, { weight: 700, letterSpacing: -0.4 * k, family });
+    const cFs = fitFontSize(capStr, 20 * k, maxTextW, 14 * k, { weight: 500, family });
     textSvg =
       `<text x="${f(textX)}" y="${f(H * 0.45)}" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="700" letter-spacing="${f(-0.4 * k)}" fill="${ink}">${escapeXml(titleStr)}</text>` +
       `<text x="${f(textX)}" y="${f(H * 0.71)}" font-family="${fontAttr}" font-size="${f(cFs)}" font-weight="500" fill="${subInk}">${escapeXml(capStr)}</text>`;
   } else {
-    const cFs = fitFontSize(capStr, 18.5 * k, maxTextW, 13 * k);
-    const tFs = fitFontSize(titleStr, 33 * k, maxTextW, 20 * k);
+    const cFs = fitFontSize(capStr, 18.5 * k, maxTextW, 13 * k, { weight: 500, family });
+    const tFs = fitFontSize(titleStr, 33 * k, maxTextW, 20 * k, { weight: 700, letterSpacing: -0.5 * k, family });
     textSvg =
       `<text x="${f(textX)}" y="${f(H * 0.37)}" font-family="${fontAttr}" font-size="${f(cFs)}" font-weight="500" fill="${subInk}">${escapeXml(capStr)}</text>` +
       `<text x="${f(textX)}" y="${f(H * 0.68)}" font-family="${fontAttr}" font-size="${f(tFs)}" font-weight="700" letter-spacing="${f(-0.5 * k)}" fill="${ink}">${escapeXml(titleStr)}</text>`;
@@ -906,7 +896,8 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
   const bn = rendering.banner || DEFAULT_RENDERING.banner;
   const msCfg = rendering.microsoftStore || DEFAULT_RENDERING.microsoftStore;
   const markCfg = rendering.mark || DEFAULT_RENDERING.mark;
-  const fontAttr = escapeXml(rendering.typography.fontFamily);
+  const family = rendering.typography.fontFamily;
+  const fontAttr = escapeXml(family);
   const uid = `ms-${theme.id}-${width}x${height}-${variant}`;
   const isClean = variant === 'clean';
 
@@ -945,8 +936,8 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
   if (!isClean && layout === 'compact-wide') {
     const tx = width * 0.425;
     const maxW = width * 0.50;
-    const hFs = fitFontSize(bn.headline, height * 0.28, maxW, 24);
-    const sFs = fitFontSize(bn.subtitle || '', height * 0.095, maxW, 12);
+    const hFs = fitFontSize(bn.headline, height * 0.28, maxW, 24, { weight: 700, letterSpacing: -width * 0.003, family });
+    const sFs = fitFontSize(bn.subtitle || '', height * 0.095, maxW, 12, { weight: 600, family });
     textBody =
       `<text x="${f(tx)}" y="${f(height * 0.50)}" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
       (bn.subtitle
@@ -958,9 +949,9 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
   } else if (!isClean && layout === 'portrait-poster') {
     const cx = width * 0.5;
     const maxW = width * 0.82;
-    const hFs = fitFontSize(bn.headline, width * 0.145, maxW, width * 0.08);
-    const sFs = fitFontSize(bn.subtitle || '', width * 0.052, maxW, width * 0.032);
-    const tFs = fitFontSize(bn.tagline || '', width * 0.036, maxW, width * 0.022);
+    const hFs = fitFontSize(bn.headline, width * 0.145, maxW, width * 0.08, { weight: 700, letterSpacing: -width * 0.004, family });
+    const sFs = fitFontSize(bn.subtitle || '', width * 0.052, maxW, width * 0.032, { weight: 600, family });
+    const tFs = fitFontSize(bn.tagline || '', width * 0.036, maxW, width * 0.022, { weight: 400, family });
     const barW = width * 0.24;
     const barH = Math.max(3.5, width * 0.005);
     textBody =
@@ -977,9 +968,9 @@ export function buildMicrosoftStoreSceneSvg(theme, { width, height, layout, vari
   } else if (!isClean && layout === 'box-landscape') {
     const cx = width * 0.5;
     const maxW = width * 0.84;
-    const hFs = fitFontSize(bn.headline, width * 0.118, maxW, width * 0.07);
-    const sFs = fitFontSize(bn.subtitle || '', width * 0.038, maxW, width * 0.024);
-    const tFs = fitFontSize(bn.tagline || '', width * 0.026, maxW, width * 0.016);
+    const hFs = fitFontSize(bn.headline, width * 0.118, maxW, width * 0.07, { weight: 700, letterSpacing: -width * 0.003, family });
+    const sFs = fitFontSize(bn.subtitle || '', width * 0.038, maxW, width * 0.024, { weight: 600, family });
+    const tFs = fitFontSize(bn.tagline || '', width * 0.026, maxW, width * 0.016, { weight: 400, family });
     const barW = width * 0.22;
     textBody =
       `<text x="${f(cx)}" y="${f(height * 0.685)}" text-anchor="middle" font-family="${fontAttr}" font-size="${f(hFs)}" font-weight="700" letter-spacing="${f(-width * 0.003)}" fill="${bn.headlineColor}">${escapeXml(bn.headline)}</text>` +
@@ -1085,7 +1076,8 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
       : '');
 
   const repoText = rb.repository || 'Taiizor/Sucrose-Brand';
-  const pillW = Math.max(220, Math.round(estimateTextPx(repoText, 15.5) + 64));
+  const family = rendering.typography.fontFamily;
+  const pillW = Math.max(220, Math.round(measureTextPx(repoText, 15, { weight: 700, letterSpacing: 0.4, family }) + 64));
   const pill =
     `<rect x="80" y="90" width="${pillW}" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>` +
     `<circle cx="102" cy="108" r="5" fill="${c0}"/>` +
@@ -1110,7 +1102,7 @@ export function buildRepoSocialBannerSvg({ meta, rendering, themes }) {
   let chipSvg = '';
   let chipX = 80;
   for (const chip of chips) {
-    const w = Math.max(106, Math.round(estimateTextPx(chip.label, 14) + 34));
+    const w = Math.max(106, Math.round(measureTextPx(chip.label, 14, { weight: 600, family }) + 43));
     chipSvg +=
       `<rect x="${chipX}" y="468" width="${w}" height="40" rx="11" fill="#131C32" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>` +
       `<circle cx="${chipX + 16}" cy="488" r="4.5" fill="${chip.dot}"/>` +

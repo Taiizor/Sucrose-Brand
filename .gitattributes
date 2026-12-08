@@ -32,3 +32,4 @@ LICENSE        text eol=lf
 *.gif          binary
 *.woff2        binary
 *.ttf          binary
+*.otf          binary

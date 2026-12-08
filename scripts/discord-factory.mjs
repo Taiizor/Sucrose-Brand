@@ -32,11 +32,13 @@ function sparkle(cx, cy, r, fill = '#FDE047', op = 0.92) {
 }
 
 function drawZzz(x, y) {
+  // Attributes sit on each <text> (not a parent <g>) so outlineSvgText() can convert them standalone.
+  const font = `font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-weight="800"`;
   return (
-    `<g fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-weight="800">` +
-    `<text x="${f(x)}" y="${f(y)}" font-size="30" opacity="0.95">Z</text>` +
-    `<text x="${f(x + 24)}" y="${f(y - 24)}" font-size="22" fill="#A78BFA" opacity="0.88">z</text>` +
-    `<text x="${f(x + 42)}" y="${f(y - 42)}" font-size="16" fill="#7BE3C4" opacity="0.8">z</text>` +
+    `<g>` +
+    `<text x="${f(x)}" y="${f(y)}" ${font} font-size="30" fill="#7DD3FC" opacity="0.95">Z</text>` +
+    `<text x="${f(x + 24)}" y="${f(y - 24)}" ${font} font-size="22" fill="#A78BFA" opacity="0.88">z</text>` +
+    `<text x="${f(x + 42)}" y="${f(y - 42)}" ${font} font-size="16" fill="#7BE3C4" opacity="0.8">z</text>` +
     `</g>`
   );
 }
@@ -1656,8 +1658,8 @@ export function buildDiscordContactSheetSvg(items, { title, subtitle } = {}) {
     `<rect width="${W}" height="${H}" fill="#090C14"/>`,
     `<rect width="${W}" height="88" fill="#0D111C"/>`,
     `<rect y="87" width="${W}" height="1" fill="#1E293B"/>`,
-    `<text x="${padX}" y="44" font-family="'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">${headTitle}</text>`,
-    `<text x="${padX}" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">${headSub}</text>`,
+    `<text x="${padX}" y="44" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">${headTitle}</text>`,
+    `<text x="${padX}" y="68" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">${headSub}</text>`,
   ];
 
   items.forEach((item, i) => {
@@ -1670,8 +1672,8 @@ export function buildDiscordContactSheetSvg(items, { title, subtitle } = {}) {
     parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#151A28" stroke="#222B42"/>`);
     parts.push(`<rect x="${x + 18}" y="${y + 14}" width="${w - 36}" height="132" rx="14" fill="#2B2D31"/>`);
     parts.push(`<image x="${x + (w - 116) * 0.5}" y="${y + 22}" width="116" height="116" href="${item.dataUri}"/>`);
-    parts.push(`<text x="${x + w * 0.5}" y="${y + 170}" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">${item.label}</text>`);
-    parts.push(`<text x="${x + w * 0.5}" y="${y + 189}" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7DD3FC">${item.id}.png</text>`);
+    parts.push(`<text x="${x + w * 0.5}" y="${y + 170}" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">${item.label}</text>`);
+    parts.push(`<text x="${x + w * 0.5}" y="${y + 189}" text-anchor="middle" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#7DD3FC">${item.id}.png</text>`);
   });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n${parts.join('\n')}\n</svg>\n`;

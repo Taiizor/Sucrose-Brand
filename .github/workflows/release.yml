@@ -26,6 +26,9 @@ jobs:
       - name: Verify Brand Kit
         run: bun run verify
 
+      - name: Check generated outputs are up to date
+        run: bun run check:drift
+
       - name: Build ZIP archives
         run: bun run bundle
 

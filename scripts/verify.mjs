@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { loadTokensConfig } from './palettes.mjs';
+import { RESVG_FONT_OPTIONS } from './fonts.mjs';
 import { getResvg } from './render-helper.mjs';
 
 const ROOT = join(import.meta.dir, '..');
@@ -59,12 +60,15 @@ function verifySvg(relPath, Resvg, errors, customCheck = null) {
     errors.push(`Missing viewBox in SVG: ${relPath}`);
     return;
   }
+  if (svg.includes('<text')) {
+    errors.push(`Live <text> left in SVG (generate outlines it): ${relPath}`);
+  }
   const width = Number(vb[1]);
   const height = Number(vb[2]);
   try {
     const instance = new Resvg(svg, {
       fitTo: { mode: 'width', value: Math.max(1, Math.round(width)) },
-      font: { loadSystemFonts: true, defaultFontFamily: 'Segoe UI' },
+      font: RESVG_FONT_OPTIONS,
     });
     const bbox = instance.getBBox();
     if (!bbox || bbox.width <= 0 || bbox.height <= 0) {
@@ -158,14 +162,14 @@ async function main() {
     for (const mode of ['light', 'dark']) {
       const wmRel = join(base, 'svg', `wordmark-horizontal-${mode}.svg`);
       verifySvg(wmRel, Resvg, errors, (svg, { width, height, bbox }) => {
-        const texts = [...svg.matchAll(/<text\b[^>]*font-size="(\d+(?:\.\d+)?)"[^>]*>([^<]*)<\/text>/g)];
-        if (texts.length !== 1 || texts[0][2] !== expectedHorizontal) {
-          errors.push(`Unexpected wordmark text in ${wmRel}: got "${texts[0]?.[2]}" (count=${texts.length})`);
+        const labels = [...svg.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
+        if (labels.length !== 1 || labels[0] !== expectedHorizontal) {
+          errors.push(`Unexpected wordmark text in ${wmRel}: got "${labels[0]}" (count=${labels.length})`);
         }
         if (bbox.x < 10 || bbox.y < 10 || bbox.y + bbox.height > height - 10) {
           errors.push(`Vertical or left clipped geometry in ${wmRel}`);
         }
-        if (process.platform === 'win32' && bbox.x + bbox.width > width - 10) {
+        if (bbox.x + bbox.width > width - 10) {
           errors.push(`Clipped right-edge geometry in ${wmRel}`);
         }
       });

@@ -34,7 +34,7 @@ import {
   buildSocialContactSheetSvg,
 } from './social-factory.mjs';
 import { encodeIco, encodeDibIco, encodeIcns, ICNS_SLOTS } from './containers.mjs';
-import { renderPng, renderRgba, renderSheet } from './render-helper.mjs';
+import { outlineSvgText, renderPng, renderRgba, renderSheet } from './render-helper.mjs';
 import { buildBrandPortalHtml } from './portal-builder.mjs';
 
 const ROOT = join(import.meta.dir, '..');
@@ -58,8 +58,10 @@ function ensureDirs(paths) {
   for (const p of paths) mkdirSync(p, { recursive: true });
 }
 
+/** Writes LF text; SVG deliverables get their `<text>` outlined so they render the same without the bundled fonts. */
 function writeUtf8(filePath, content) {
-  writeFileSync(filePath, content.replace(/\r\n/g, '\n'), 'utf8');
+  const text = filePath.endsWith('.svg') ? outlineSvgText(content) : content;
+  writeFileSync(filePath, text.replace(/\r\n/g, '\n'), 'utf8');
 }
 
 async function generateShared(rendering) {

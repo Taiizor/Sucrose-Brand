@@ -14,7 +14,7 @@ export const DEFAULT_META = {
 
 export const DEFAULT_RENDERING = {
   typography: {
-    fontFamily: "'Segoe UI', 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif",
+    fontFamily: "'Inter', 'Segoe UI', 'SF Pro Display', system-ui, -apple-system, sans-serif",
     wordmarkText: 'Sucrose',
     horizontalSubtitle: 'Wallpaper Engine',
     stackedSubtitle: 'WALLPAPER ENGINE',
@@ -120,7 +120,7 @@ export const DEFAULT_RENDERING = {
     size: [500, 148],
     pngWidth: 500,
     radius: 22,
-    fontFamily: "'Segoe UI', 'Microsoft YaHei UI', 'Yu Gothic UI', 'Malgun Gothic', 'Inter', system-ui, sans-serif",
+    fontFamily: "'Inter', 'Noto Sans JP', 'Noto Sans SC', 'Segoe UI', system-ui, sans-serif",
     borderOpacity: 0.72,
     glowOpacity: 0.22,
     showAccentBar: true,
